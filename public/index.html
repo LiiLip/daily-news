@@ -15,9 +15,10 @@
 }
 *{box-sizing:border-box;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
   font-size:16px;line-height:1.78;letter-spacing:.01em}
-.wrap{max-width:700px;margin:0 auto;padding:0 16px 64px}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom,0px))}
 a{color:inherit;text-decoration:none}
 
 /* 报头 */
@@ -30,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
 
 /* 导航 */
-.tabs{position:sticky;top:0;z-index:20;display:flex;background:rgba(245,244,241,.94);
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
   backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
   margin:0 0 6px;padding:0}
 .tabs a{flex:1;text-align:center;padding:13px 0 11px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent}
@@ -88,7 +89,8 @@ article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
 .dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
 
 /* 页脚 */
-.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;bottom:22px;width:40px;height:40px;border-radius:50%;
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;
   background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
   font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;backdrop-filter:blur(6px)}
 .totop.show{opacity:1;pointer-events:auto}
@@ -289,8 +291,8 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 </div>
 <div class='ai-item'>
 <div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>04</span></div>
-<h4>DeepSeek开源生产级升腾推理代码：新一代国产算力按最高标准提供AI推理服务的能力已在业务中得到验证</h4>
-<p>据财联社12月1日消息，DeepSeek正式开源其在华为升腾平台上的生产级推理代码DeepInfer。本次开源版本对核心算子、通信与内存管理、推理流程与任务调度等环节进行了系统性优化，使DeepInfer在升腾平台上达到全球第一梯队的低延迟与经济性水平，并已在生产环境中承接DeepSeek V4.1 Flash的大规模用户流量。实际运行数据显示，在平均98K Tokens的输入长度下，模型的P50首字时延为277ms，单流输出速度达到138 Tokens/s，按闲时价格折算每卡每小时收入约118元，在保障服务质量的同时实现了商业回报。</p>
+<h4>DeepSeek开源生产级昇腾推理代码：新一代国产算力按最高标准提供AI推理服务的能力已在业务中得到验证</h4>
+<p>据财联社12月1日消息，DeepSeek正式开源其在华为昇腾平台上的生产级推理代码DeepInfer。本次开源版本对核心算子、通信与内存管理、推理流程与任务调度等环节进行了系统性优化，使DeepInfer在昇腾平台上达到全球第一梯队的低延迟与经济性水平，并已在生产环境中承接DeepSeek V4.1 Flash的大规模用户流量。实际运行数据显示，在平均98K Tokens的输入长度下，模型的P50首字时延为277ms，单流输出速度达到138 Tokens/s，按闲时价格折算每卡每小时收入约118元，在保障服务质量的同时实现了商业回报。</p>
 <div class='src'>来源：财联社 电报</div>
 </div>
 <div class='ai-item'>
@@ -455,7 +457,7 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 </div></div>
 </section>
 <footer>
-数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-02 11:25<br>
+数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-02 11:59<br>
 英文内容已自动译为中文；报道以原站为准。
 </footer>
 <a class='totop' href='#' aria-label='回到顶部'>↑</a>
