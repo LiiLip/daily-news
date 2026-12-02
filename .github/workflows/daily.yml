@@ -1,0 +1,63 @@
+name: 每日新闻简报
+
+on:
+  schedule:
+    # UTC 00:20 = 北京时间 08:20（GitHub 定时可能延迟 5-15 分钟）
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 抓取新闻（失败重试 3 次）
+        run: |
+          for i in 1 2 3; do
+            python scripts/fetch_news.py /tmp/news.json && break
+            echo "第 $i 次失败，等待 30 秒重试"
+            sleep 30
+          done
+          python -c "import json,sys; n=len(json.load(open('/tmp/news.json'))['intl']); print('国际新闻条数:', n); sys.exit(0 if n>=15 else 1)"
+
+      - name: 生成页面
+        run: NEWS_OUT_DIR=public python scripts/gen_html.py /tmp/news.json
+
+      - name: 提交归档
+        run: |
+          git config user.name "news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public
+          git commit -m "chore: $(TZ=Asia/Shanghai date +%F) 简报" || echo "无变更"
+          git push || echo "推送失败，跳过归档"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
