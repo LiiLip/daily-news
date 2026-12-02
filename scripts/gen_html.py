@@ -274,6 +274,7 @@ def build(data):
     A("</footer>")
     A("<a class='totop' href='#' aria-label='回到顶部'>↑</a>")
     A("<script>window.addEventListener('scroll',function(){document.querySelector('.totop').classList.toggle('show',window.scrollY>600)},{passive:true});</script>")
+    A("<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>")
     A("</div></body></html>")
     return "\n".join(H)
 
