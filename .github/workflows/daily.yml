@@ -52,6 +52,16 @@ jobs:
         with:
           path: public
 
+      - name: 推送企业微信
+        env:
+          WEWORK_WEBHOOK: ${{ secrets.WEWORK_WEBHOOK }}
+        run: |
+          if [ -n "$WEWORK_WEBHOOK" ]; then
+            python scripts/notify_wechat.py public/index.html || echo "微信推送失败，不影响页面发布"
+          else
+            echo "未配置群机器人地址，跳过推送"
+          fi
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
