@@ -164,7 +164,13 @@ def build(data):
     A = H.append
     A('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">')
     A('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">')
-    A('<meta name="theme-color" content="#f5f4f1">')
+    A('<meta name="theme-color" content="#9c3b2e">')
+    A('<link rel="manifest" href="manifest.json">')
+    A('<link rel="apple-touch-icon" href="icon-180.png">')
+    A('<meta name="apple-mobile-web-app-capable" content="yes">')
+    A('<meta name="mobile-web-app-capable" content="yes">')
+    A('<meta name="apple-mobile-web-app-status-bar-style" content="default">')
+    A('<meta name="apple-mobile-web-app-title" content="简报">')
     A("<title>每日新闻 · %s</title>" % date_cn)
     A("<style>%s</style></head><body><div class='wrap'>" % CSS)
 
