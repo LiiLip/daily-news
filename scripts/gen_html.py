@@ -49,9 +49,10 @@ CSS = """
 }
 *{box-sizing:border-box;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
   font-size:16px;line-height:1.78;letter-spacing:.01em}
-.wrap{max-width:700px;margin:0 auto;padding:0 16px 64px}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom,0px))}
 a{color:inherit;text-decoration:none}
 
 /* 报头 */
@@ -64,7 +65,7 @@ a{color:inherit;text-decoration:none}
 .masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
 
 /* 导航 */
-.tabs{position:sticky;top:0;z-index:20;display:flex;background:rgba(245,244,241,.94);
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
   backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
   margin:0 0 6px;padding:0}
 .tabs a{flex:1;text-align:center;padding:13px 0 11px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent}
@@ -122,7 +123,8 @@ article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
 .dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
 
 /* 页脚 */
-.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;bottom:22px;width:40px;height:40px;border-radius:50%;
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;
   background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
   font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;backdrop-filter:blur(6px)}
 .totop.show{opacity:1;pointer-events:auto}
