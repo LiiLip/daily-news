@@ -17,6 +17,16 @@
 - 最新一期：https://liilip.github.io/daily-news/
 - 历史归档：`public/YYYY-MM-DD.html`
 
+## 添加到手机主屏幕
+
+页面已配置为可安装的 Web App（manifest + Service Worker），安装后全屏打开、无地址栏，图标为暗红底白「报」字。
+
+- **iPhone**：用 Safari 打开链接 → 底部「分享」→「添加到主屏幕」
+- **Android**：用 Chrome 打开链接 → 右上角菜单 →「添加到主屏幕」或「安装应用」
+- 微信内置浏览器不支持添加快捷方式，需先「在浏览器打开」
+
+Service Worker 采用网络优先策略：在线时始终取最新一期，离线时回退到上次成功缓存的内容。
+
 ## 本地运行
 
 ```bash
