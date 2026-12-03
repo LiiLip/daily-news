@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """每日新闻抓取：Spyglass(国际，按地区覆盖) + AI观潮(早报 + 热门事件)。"""
-import json, re, sys, datetime, urllib.request
+import json, re, sys, datetime, urllib.request, html as _html
 from opencc import OpenCC
 
 CC = OpenCC("t2s")
@@ -41,9 +41,9 @@ def get(url, timeout=40):
 def strip_tags(s):
     s = re.sub(r"<script.*?</script>", "", s, flags=re.S)
     s = re.sub(r"<[^>]+>", "", s)
-    for a, b in (("&nbsp;", " "), ("&amp;", "&"), ("&quot;", '"'), ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">")):
-        s = s.replace(a, b)
-    return re.sub(r"[ \t]+", " ", s).strip()
+    # 源站存在双重转义（如 &amp;#8217;），解两遍才能还原成 ’
+    s = _html.unescape(_html.unescape(s.replace("&nbsp;", " ")))
+    return re.sub(r"[ \t]+", " ", s.replace("\xa0", " ")).strip()
 
 
 def is_en(s):
@@ -296,6 +296,48 @@ def fetch_aiguanchao():
     return {"url": None, "items": [], "meta": {}, "tried": tried}
 
 
+def fetch_qbitai(limit=20):
+    """备用源：量子位首页。AI观潮当日早报为空时启用，保证 AI 部分有当日内容。"""
+    page = get("https://www.qbitai.com/")
+    out, seen = [], set()
+    for block in re.split(r'(?=<div class="picture_text")', page)[1:]:
+        m = re.search(r'<h4><a[^>]+href="([^"]+)"[^>]*>(.*?)</a></h4>', block, re.S)
+        if not m:
+            continue
+        url, title = m.group(1).strip(), strip_tags(m.group(2))
+        if not title or url in seen:
+            continue
+        seen.add(url)
+        pm = re.search(r'<p>\s*<p>(.*?)</p>', block, re.S)
+        tm = re.search(r'<span class="time">(.*?)</span>', block, re.S)
+        out.append({
+            "title": title,
+            "summary": strip_tags(pm.group(1)) if pm else "",
+            "time": strip_tags(tm.group(1)) if tm else "",
+            "url": url,
+            "page": url,
+            "source": "量子位",
+            "section": "AI 资讯",
+            "rank": len(out) + 1,
+        })
+        if len(out) >= limit:
+            break
+
+    # 首页摘要过短（有的只有一句副标题）时，取正文前两段补齐
+    for it in out:
+        if len(it["summary"]) >= 60:
+            continue
+        try:
+            art = get(it["url"])
+            ps = [strip_tags(x) for x in re.findall(r'<p[^>]*>(.*?)</p>', art, re.S)]
+            ps = [x for x in ps if len(x) >= 30]
+            if ps:
+                it["summary"] = "".join(ps[:2])[:200]
+        except Exception:
+            pass
+    return out
+
+
 def fetch_hot(limit=12):
     """AI观潮热门事件（48 小时内多家媒体报道，按热度排序）"""
     html = get("https://aiguanchao.com/hot")
@@ -335,10 +377,30 @@ if __name__ == "__main__":
         result["intl"] = []
         result["intl_error"] = str(e)
     try:
-        result["hot_daily"] = fetch_aiguanchao()
+        daily = fetch_aiguanchao()
     except Exception as e:
-        result["hot_daily"] = {"items": []}
+        daily = {"items": []}
         result["hot_daily_error"] = str(e)
+    # 源站当日为空（或只能拿到旧期次）时，切到备用源，避免"今天和昨天一样"
+    if not daily.get("is_today"):
+        try:
+            alt = fetch_qbitai()
+        except Exception as e:
+            alt = []
+            result["fallback_error"] = str(e)
+        if len(alt) >= 10:
+            daily = {
+                "items": alt,
+                "meta": {"date": datetime.datetime.now(TZ).strftime("%Y-%m-%d"),
+                         "edition": "morning"},
+                "is_today": True,
+                "stale_days": 0,
+                "fallback": True,
+                "fallback_source": "量子位",
+                "origin": {"meta": daily.get("meta"), "tried": daily.get("tried")},
+            }
+            result["fallback_used"] = True
+    result["hot_daily"] = daily
     try:
         result["events"] = fetch_hot()
         # 记录榜单里最新一条的时间，用于判断源站是否还在更新
