@@ -10,6 +10,7 @@ TZ = datetime.timezone(datetime.timedelta(hours=8))
 
 # 台湾译名/用语 -> 大陆常用说法（在 t2s 之后执行）
 TERMS = [
+    ("五角大厦", "五角大楼"), ("科隆尼哈尔", "科隆尼尔"),
     ("升腾", "昇腾"),
     ("华伦巴菲特", "沃伦·巴菲特"), ("波克夏海瑟威", "伯克希尔·哈撒韦"), ("波克夏", "伯克希尔"),
     ("泽伦斯基", "泽连斯基"), ("辉达", "英伟达"), ("川普", "特朗普"), ("蒲亭", "普京"),
@@ -280,11 +281,18 @@ def fetch_aiguanchao():
         except Exception as e:
             tried.append((url, str(e)))
             continue
-        if res and len(res["items"]) >= 5:
-            res["url"] = url
-            res["tried"] = tried
-            return res
-        tried.append((url, "empty"))
+        meta = (res or {}).get("meta") or {}
+        # 关键校验：期次日期必须与请求日期一致，且条目足够。
+        # AI观潮对"尚未生成"的期次会返回一个 published 但 total_items=0 的空壳，
+        # 若只看条数就会误抓；若只看 200 就会把空壳当成功。
+        if not res or meta.get("date") != day or len(res["items"]) < 15:
+            tried.append((url, "empty:%s/%s" % (meta.get("date"), len(res["items"]) if res else 0)))
+            continue
+        res["url"] = url
+        res["tried"] = tried
+        res["is_today"] = (day == now.strftime("%Y-%m-%d"))
+        res["stale_days"] = (now.date() - datetime.date(*map(int, day.split("-")))).days
+        return res
     return {"url": None, "items": [], "meta": {}, "tried": tried}
 
 
@@ -333,6 +341,9 @@ if __name__ == "__main__":
         result["hot_daily_error"] = str(e)
     try:
         result["events"] = fetch_hot()
+        # 记录榜单里最新一条的时间，用于判断源站是否还在更新
+        ts = [x.get("time") for x in result["events"] if x.get("time")]
+        result["events_latest"] = ts[0] if ts else ""
     except Exception as e:
         result["events"] = []
         result["events_error"] = str(e)
