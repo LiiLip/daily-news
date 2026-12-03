@@ -3,7 +3,7 @@ name: 每日新闻简报
 on:
   schedule:
     # UTC 00:20 / 01:20 / 02:20 = 北京时间 08:20 / 09:20 / 10:20
-    # GitHub 定时可能延迟甚至跳过，设三个时点 + 当日去重，保证一天只出一期
+    # GitHub 定时可能延迟甚至跳过，设三个时点；gate 保证内容已是今天就不再重跑
     - cron: "20 0,1,2 * * *"
   workflow_dispatch:
 
@@ -33,11 +33,14 @@ jobs:
           if [ "$EVENT" = "workflow_dispatch" ]; then
             echo "手动触发，强制生成"
             echo "skip=false" >> "$GITHUB_OUTPUT"
-          elif [ -f "public/$DAY.html" ]; then
-            echo "public/$DAY.html 已存在，今日已生成，跳过"
+          elif [ ! -f "public/$DAY.html" ]; then
+            echo "今日尚未生成，继续"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          elif grep -q "AI 观潮 · 今日" "public/$DAY.html"; then
+            echo "今日页面已生成且 AI 日报是当日内容，跳过"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
-            echo "今日尚未生成，继续"
+            echo "今日页面已生成，但 AI 日报非当日（源站早报尚未发布），再试一次"
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -67,12 +70,24 @@ jobs:
       - name: 生成页面
         run: NEWS_OUT_DIR=public python scripts/gen_html.py /tmp/news.json
 
-      - name: 提交归档
+      - name: 检测内容是否有变化
+        id: diff
         run: |
           git config user.name "news-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public
-          git commit -m "chore: $(TZ=Asia/Shanghai date +%F) 简报" || echo "无变更"
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "与已发布内容一致，跳过提交与推送"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "内容有更新"
+          fi
+
+      - name: 提交归档
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git commit -m "chore: $(TZ=Asia/Shanghai date +%F) 简报"
           git push || echo "推送失败，跳过归档"
 
       - uses: actions/upload-pages-artifact@v3
@@ -80,6 +95,7 @@ jobs:
           path: public
 
       - name: 推送企业微信
+        if: steps.diff.outputs.changed == 'true'
         env:
           WEWORK_WEBHOOK: ${{ secrets.WEWORK_WEBHOOK }}
         run: |
