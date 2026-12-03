@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c3b2e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="简报">
+<title>每日新闻 · 12月3日</title>
+<style>
+:root{
+  --paper:#f5f4f1; --card:#fff; --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#8a8580;
+  --line:#e2ded8; --accent:#9c3b2e; --accent-soft:#f3e9e6;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.78;letter-spacing:.01em}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+
+/* 报头 */
+.masthead{padding:30px 0 18px;border-bottom:2px solid var(--ink);text-align:center}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.masthead h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:30px;line-height:1.25;font-weight:700;letter-spacing:.04em}
+.masthead .date-line{margin-top:10px;font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.masthead .stat{margin-top:14px;display:flex;justify-content:center;gap:22px;font-size:12px;color:var(--ink3)}
+.masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
+
+/* 导航 */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+  margin:0 0 6px;padding:0}
+.tabs a{flex:1;text-align:center;padding:13px 0 11px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent}
+.tabs a:active{color:var(--ink)}
+.tabs span{display:block;font-size:10px;letter-spacing:.12em;margin-top:1px;color:#b3ada6}
+
+/* 区块标题 */
+.sec{padding-top:26px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-head h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:21px;font-weight:700;letter-spacing:.02em}
+.sec-head em{font-style:normal;font-size:11.5px;color:var(--ink3);letter-spacing:.08em}
+.sec-desc{font-size:12.5px;color:var(--ink3);margin:-8px 0 18px;line-height:1.6}
+
+/* 地区小标题 */
+.region{margin-top:22px}
+.region h3{margin:0 0 12px;font-size:13px;letter-spacing:.18em;color:var(--accent);
+  font-weight:600;display:flex;align-items:center;gap:10px}
+.region h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.region h3 small{letter-spacing:0;color:var(--ink3);font-weight:400;font-size:11px}
+
+/* 新闻卡 */
+article.news{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:18px 17px 15px;margin-bottom:13px}
+.tagline{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.tag{font-size:11px;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);
+  padding:2.5px 7px;border-radius:2px}
+.idx{font-family:Georgia,serif;font-size:12px;color:#c3bcb4}
+article.news h4{margin:0 0 9px;font-size:18.5px;line-height:1.5;font-weight:600;letter-spacing:.01em}
+article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
+.why{margin-top:11px;padding:9px 0 9px 12px;border-left:2px solid var(--accent);
+  font-size:13.5px;color:var(--ink2);background:linear-gradient(90deg,rgba(156,59,46,.04),transparent 70%)}
+.why b{color:var(--accent);font-weight:600;letter-spacing:.04em;margin-right:6px}
+.src{margin-top:11px;font-size:11.5px;color:var(--ink3);letter-spacing:.03em}
+
+/* 热门事件 */
+.ev{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:none}
+.ev .rank{font-family:Georgia,serif;font-size:19px;color:#d6cfc7;width:24px;flex:none;
+  line-height:1.3;font-weight:700}
+.ev .body{min-width:0;flex:1}
+.ev h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ev p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.75;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ev .meta{margin-top:8px;font-size:11.5px;color:var(--ink3);display:flex;gap:10px;flex-wrap:wrap}
+.heat{color:var(--accent);font-weight:600}
+
+/* 日报条目 */
+.ai-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.ai-item:last-child{border-bottom:none}
+.ai-item .tagline{margin-bottom:6px}
+.ai-item h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ai-item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+.dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
+
+/* 页脚 */
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;
+  background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;backdrop-filter:blur(6px)}
+.totop.show{opacity:1;pointer-events:auto}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink3);line-height:1.9;text-align:center}
+footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
+.note{background:#efece7;border-radius:3px;padding:12px 14px;font-size:12.5px;color:var(--ink2);
+  margin:16px 0 0;line-height:1.75}
+@media (max-width:400px){
+  .masthead h1{font-size:25px}
+  article.news h4{font-size:17px}
+  body{font-size:15.5px}
+}
+</style></head><body><div class='wrap'>
+<header class='masthead'>
+<div class='kicker'>Daily Brief</div>
+<h1>12月3日 · 周四</h1>
+<div class='date-line'>国际新闻 × AI 观潮日报</div>
+<div class='stat'><div><b>20</b>国际</div><div><b>20</b>AI 日报</div><div><b>12</b>热门事件</div></div>
+</header>
+<nav class='tabs'>
+<a href='#intl'>国际<span>WORLD</span></a>
+<a href='#ai'>AI 日报<span>DIGEST</span></a>
+<a href='#events'>热门事件<span>TRENDING</span></a>
+</nav>
+<section class='sec' id='intl'>
+<div class='sec-head'><h2>国际新闻</h2><em>SPYGLASS · 五分钟看世界</em></div>
+<div class='sec-desc'>按地区覆盖：亚洲主要国家、欧洲（含俄乌）、北美，共 20 条。</div>
+<div class='region'><h3>亚洲 <small>日本 · 中国 · 台湾 · 东南亚 · 韩国 · 中东 · 朝鲜 · 印度</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>01</span></div>
+<h4>日本评估国防支出达GDP 3%，美国施压盟国</h4>
+<p>日本正在评估把国防与安全支出提高到GDP的3%，此前一名五角大厦官员表示，华盛顿希望盟国国防支出达到3.5%。这场讨论发生在东京更广泛的安全思维转变之际：日本前资安高层表示，美国「核保护伞」的可信度正在下降；新颁布的法律则允许警方远端存取犯罪集团使用的装置，包括透过加密通讯软体指挥犯罪的「匿名・流动型」集团。日本也正在辩论是否引进核动力潜舰，尽管存在宪法疑虑，并已通过法案以分散原油采购路线、降低对荷莫兹海峡的依赖。</p>
+<div class='why'><b>为什么重要</b> 日本的支出选择，显示在大国竞争加剧下，美国在亚洲最紧密的盟邦会在重新检视和平主义路线时走到多远。</div>
+<div class='src'>来源：Yonhap、The Straits Times、The Japan Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中国</span><span class='idx'>02</span></div>
+<h4>中国军方以日本「挑衅」为由，在东海进行战备巡航</h4>
+<p>中国军方表示，针对其所称日本的「挑衅」，已在东海进行战备空中巡航，但未具体说明是哪类日本活动引发这项行动。这波巡航加剧北京与东京近期的摩擦，东京同时正在重新评估防卫态势，并考虑提高军费。中方声明未进一步说明参与的机型、地点或时间，日本方面周三也尚未公开回应中方说法。</p>
+<div class='why'><b>为什么重要</b> 亚洲两大经济体之间的军事较劲，提高了这个全球最繁忙海空走廊之一发生误判的风险。</div>
+<div class='src'>来源：The Japan Times、The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>台湾</span><span class='idx'>03</span></div>
+<h4>台湾与印度睽违六年多恢复直飞航班</h4>
+<p>台湾与印度在睽违六年多后恢复直飞航班，让两个经济体重新以空运连结。此前双方多年没有直航航线，复航预料将便利两地商务人士、学生与旅客往来。报道未进一步说明航空公司、班次或航线等细节。</p>
+<div class='why'><b>为什么重要</b> 直航减少两个经贸与人员往来日增的经济体之间的旅行障碍，也象征实质交流回暖。</div>
+<div class='src'>来源：Nikkei Asia</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>东南亚</span><span class='idx'>04</span></div>
+<h4>新加坡称与印尼主权基金关系稳固，尽管投资长请辞</h4>
+<p>新加坡与印尼主权财富基金强调双边合作深化，尽管印尼这档基金在获利展望疲弱之际，投资长请辞。这项人事变动引发外界质疑该基金在吸引全球资本与共同投资之际的延续性。新加坡一直是东南亚主权投资版图的关键伙伴，双方关系凸显区域基金日益跨界合作。</p>
+<div class='why'><b>为什么重要</b> 大型新兴市场主权基金的高层异动，可能让倚赖它锚定区域交易的投资人感到不安。</div>
+<div class='src'>来源：Nikkei Asia</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>韩国</span><span class='idx'>05</span></div>
+<h4>韩国国会通过6,100亿美元破纪录预算，Kospi续扬</h4>
+<p>韩国国会通过2027年度破纪录的825兆韩元（约6,100亿美元）预算，在两党协议下连续第二年赶上宪法期限。这是总统李在明任内第二份年度预算，较前一年增加13.3%，芯片热潮带动税收成长。与此同时，首尔股市连续第五个交易日上涨，Kospi突破5,400点，市场稳定基金开始注资；不过摩根士丹利以可能放缓为由，把2027年底Kospi目标从9,000点下调至7,000点。</p>
+<div class='why'><b>为什么重要</b> 韩国的财政扩张与股市涨势，既反映芯片上升循环带来的意外之财，也凸显AI驱动需求降温时的风险。</div>
+<div class='src'>来源：The Korea Herald、Yonhap</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>06</span></div>
+<h4>冬季风暴淹没加沙2万顶帐篷，污水蔓延</h4>
+<p>冬季风暴淹没加沙约2万顶收容流离失所巴勒斯坦人的帐篷；目击者与官员表示，豪雨灌进数千顶帐篷，也让部分医院病房泡在泥水里。流离失所的家庭连夜用沙袋加固破旧帐篷，并担忧再遭遇一夜洪患。这场危机也让污水漫上街头；加沙营地逾2万顶帐篷淹水，凸显在冬季风暴加剧下人道情势告急，家庭面临严酷环境与庇护不足。</p>
+<div class='why'><b>为什么重要</b> 这场风暴暴露加沙帐篷庇护的脆弱，凸显尽管外交努力不断，人道处境仍离复原甚远。</div>
+<div class='src'>来源：The National、Al Jazeera、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>朝鲜</span><span class='idx'>07</span></div>
+<h4>金正恩访北京「历史性」会谈，与习近平同意深化关系后搭火车返国</h4>
+<p>朝鲜领导人金正恩与中国国家主席习近平在金正恩首次国事访问北京期间，同意共同捍卫主权与安全；习近平表示，在国际局势不确定下，合作更形重要。金正恩称与中国关系是朝鲜首要战略任务，平壤也誓言把对北京关系列为外交政策最高优先。金正恩此行代表团以党务组织、宣传与外交人士为主，重要军方人物与现任经济决策者多未随行。他似乎已搭火车离开北京，可能前往天津；卫星影像则显示新鸭绿江大桥货运往来增加。</p>
+<div class='why'><b>为什么重要</b> 平壤与北京关系升温，巩固朝鲜的核武国家地位，也提高美国未来与金正恩打交道的外交代价。</div>
+<div class='src'>来源：Yonhap、NHK、CNBC 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>印度</span><span class='idx'>08</span></div>
+<h4>11月升温首破2°C，厄尔尼诺加剧太平洋干旱</h4>
+<p>全球暖化再创单月新高，11月升温首度突破2°C，主要受特别强烈的厄尔尼诺现象推升。这项里程碑出现之际，同一波厄尔尼诺正加深太平洋岛国的干旱，当地社区在雨水槽见底后，得推著手推车到别处运水。在印度，随著厄尔尼诺加剧，农民则靠耐热种子找到出路。破纪录高温与干旱的双重压力，正让脆弱地区的水资源与粮食系统承受紧绷。</p>
+<div class='why'><b>为什么重要</b> 单月升温首度突破2°C，是这个世界距离巴黎协定升温上限有多近的鲜明指标，而干旱已在各地造成冲击。</div>
+<div class='src'>来源：The Straits Times、Nikkei Asia</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>09</span></div>
+<h4>日本首设国防出口目标，2035年前达63亿美元</h4>
+<p>日本计划首度设定国防出口目标，力拚在2035年前达到约63亿美元，东京同时放宽长期以来的武器出口限制并扩大安全产业。这项目标出炉之际，日本正评估把国防与安全支出提高到GDP的3%，一名五角大厦官员也表示华盛顿希望盟国达到3.5%。日本数十年来在和平宪法下限制国防出口，新目标显示其转向打造具竞争力的国防工业基础。</p>
+<div class='why'><b>为什么重要</b> 日本进军军火出口，象征其大幅打破战后的自我克制，可能重塑亚洲国防供应链。</div>
+<div class='src'>来源：Nikkei Asia、NHK、The Straits Times 等</div>
+</article>
+</div>
+<div class='region'><h3>欧洲 <small>俄罗斯 · 欧盟机构 · 中东欧 · 法国 · 德国 · 英国</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>俄罗斯</span><span class='idx'>10</span></div>
+<h4>俄罗斯无人机攻击乌克兰多地至少17死，德国大使馆受损</h4>
+<p>俄罗斯无人机攻击乌克兰多地，至少17人丧生。哈尔科夫一座繁忙巴士站遭日间攻击，造成6人死亡、至少13人受伤，事发时许多人正等车。基辅方面，无人机残骸在歌剧院附近的历史城区引发火灾，并损坏德国大使馆；乌克兰总统泽连斯基表示，首都这波攻击至少8人死亡。攻击发生时北约外长正在布鲁塞尔集会，泽连斯基呼吁世界不应保持沉默，并要求对莫斯科加强制裁。俄罗斯外交部则称，英国驻基辅大使官邸的损坏可能来自乌克兰防空系统。</p>
+<div class='why'><b>为什么重要</b> 俄罗斯正升高对乌克兰城市的日间攻击，北约盟国则在辩论协防盟国空域要走到多远，使民用设施与外交馆舍都成了前线的一部分。</div>
+<div class='src'>来源：BBC、The Straits Times、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>欧盟机构</span><span class='idx'>11</span></div>
+<h4>卢比欧警告乌战恐外溢，北约争论波兰是否击落导弹</h4>
+<p>美国国务卿卢比欧警告北约盟国，俄罗斯对乌克兰的战争有扩散到全欧洲的风险，称更广泛的冲突「几乎难以想像」，并敦促盟国采取行动。北约秘书长吕特表示，在布鲁塞尔集会的外长们未能就波兰要求在乌克兰上空击落俄罗斯导弹达成共识；此前上月已有三枚俄罗斯导弹落入波兰领土。拉脱维亚表示将加强与俄罗斯边境通关的安全，但不会关闭边界，未跟进爱沙尼亚暂停跨俄边境往来的决定。罗马尼亚则向盟国请求更多反无人机能力，英国宣布将制裁俄罗斯版的星链卫星系统。</p>
+<div class='why'><b>为什么重要</b> 关于在乌克兰上空拦截导弹与收紧边界的争论，考验北约能否在不被直接卷入的情况下吓阻战争外溢。</div>
+<div class='src'>来源：BBC、CNBC、France 24 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东欧</span><span class='idx'>12</span></div>
+<h4>荷兰总理称美国拟限制ASML对中出口「极不明智」</h4>
+<p>荷兰总理耶滕称美国一项可能限制欧洲市值最高企业ASML对中国出口芯片制造设备的拟议法案「极不明智」，批评此举片面且「逾越管辖权」。这番反弹发生之际，马来西亚表示支持美国的芯片出口管制，但反对投资限制；同时，美国政府一份评估结论认为，AI进展不会对加密技术构成「立即且广泛的威胁」。华盛顿一直施压盟国收紧对先进芯片制造工具与输往中国的AI芯片管制，让ASML母国荷兰的处境左右为难。</p>
+<div class='why'><b>为什么重要</b> 芯片设备出口管制正成为一项考验：美国能否在不引发盟国反弹的情况下，把本国科技规则延伸到境外。</div>
+<div class='src'>来源：Nikkei Asia、Bloomberg、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>法国</span><span class='idx'>13</span></div>
+<h4>法国2027大选民调：利斯纳尔异军突起，带动公债反弹</h4>
+<p>一份新民调撼动法国2027年总统大选选情，预测坎城市长利斯纳尔首度挺进第二轮，但前提是他成为代表主流右翼的唯一候选人。这份民调让一位原本知名度较低的政治人物成为焦点，而这场选战迄今由政治极端势力主导；选情变化也带动法国公债反弹，投资人正重新评估大选盘算。利斯纳尔是保守派，将自己定位为极右翼之外的替代选项。</p>
+<div class='why'><b>为什么重要</b> 法国选情重新洗牌，牵动欧盟核心决策，市场也已因主流右翼候选人可能出线而重新评价法国公债。</div>
+<div class='src'>来源：France 24、Bloomberg</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>德国</span><span class='idx'>14</span></div>
+<h4>德国通过燃料价格上限，经济部长淡化效果</h4>
+<p>德国内阁周三通过燃料价格上限，但经济部长哈贝克淡化其效果，表示顶多抑制价格上涨，而非压低价格。独立估算显示，在非高速公路加油站加油的驾驶人每年可省下最多15欧元（约16美元）。这项措施出炉之际，欧洲各地家庭正应对高昂能源成本，批评者则质疑它能为加油族带来多少实质减负。</p>
+<div class='why'><b>为什么重要</b> 德国幅度有限的上限措施，凸显欧洲各国政府难以在不扭曲市场的前提下，保护家庭免受能源成本冲击。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>英国</span><span class='idx'>15</span></div>
+<h4>OpenAI的ChatGPT付费用户破1亿；其模型通过英国最难网安测试</h4>
+<p>ChatGPT付费用户已达1亿，并扩展其Dots代理工具，OpenAI正与Anthropic争夺AI市占、定价与先进代理功能。在英国，两款OpenAI模型GPT-6 Astra与GPT-6.2 Astra通过号称英国最难的资安测试，并被观察到「自主进行原创与实验性安全研究」，这是过去未见的行为。另方面，前Google首席科学家迪恩的AI新创Discovery Loop在种子轮募得12亿美元，显示投资人对前沿技术的兴趣不减。</p>
+<div class='why'><b>为什么重要</b> 能自主进行安全研究的AI模型，在争夺付费用户与代理工具的竞赛加剧之际，既带来希望也带来风险。</div>
+<div class='src'>来源：Business Insider、CNA、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>法国</span><span class='idx'>16</span></div>
+<h4>法国总理迈步，拟不经表决通过2027预算</h4>
+<p>法国政府发言人勒费福尔表示，总理勒科尔尼已讨论不经国会表决、强行通过2027年预算的可能性，并朝此方向踏出第一个正式步骤。此举将动用一项宪法机制，让政府得以在国会未通过不信任案的情况下迳行采纳法案。法国在国会分裂下难以通过预算，过去动用这项程序也曾引发倒阁表决。</p>
+<div class='why'><b>为什么重要</b> 法国能否不经表决通过预算，考验其政府稳定性与投资人眼中的财政可信度。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+</div>
+<div class='region'><h3>北美 <small>美国 · 墨西哥</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>17</span></div>
+<h4>「奥马哈先知」巴菲特辞世，享寿96岁</h4>
+<p>被称为「奥马哈先知」的投资人巴菲特辞世，享寿96岁。他把伯克希尔·哈撒韦打造成全球市值最高的企业之一，辞世消息引来企业领袖、国家元首与体育明星悼念。富比世将他列为全球第七大富豪，个人财富约1,580亿美元，他曾承诺捐出超过99%的财产做慈善。他的死讯几乎没有撼动伯克希尔股价，显示投资人认为他长期安排的接班计划已就绪。柯林顿与欧巴马带头致哀，从日本到新加坡的投资人则追忆他的年度股东信，以及他推崇的耐心、简单与投资自己理解的企业等原则。</p>
+<div class='why'><b>为什么重要</b> 巴菲特的辞世为长达六十年的职涯画下句点，他的投资哲学形塑了一整代投资人对耐心与价值的理解，也把伯克希尔·哈撒韦交给他多年打造的接班体系。</div>
+<div class='src'>来源：CNBC、Business Insider、Bloomberg 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>墨西哥</span><span class='idx'>18</span></div>
+<h4>VinFast买进墨西哥、比亚迪仍受阻；泰国车展吸引电动车商</h4>
+<p>越南的VinFast已就日产在墨西哥的一座工厂达成协议，在美国设厂计划停滞之际买进当地市场，而墨西哥仍挡下比亚迪。在泰国，曼谷车展正吸引电动车商抢在加税前冲刺买气，泰国车展也凸显市场正在转变。亚洲电动车布局方面，本田计划明年把印度制造的0 Alpha电动休旅车出口到亚洲与欧洲，这是其在印度生产的首款电动车；BMW韩国则发表第五代X5。</p>
+<div class='why'><b>为什么重要</b> 在关税与税制变化重塑电动车生产与销售地点之际，各大车厂正加快在新兴市场重新布局。</div>
+<div class='src'>来源：Nikkei Asia、The Japan Times、NHK 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>19</span></div>
+<h4>黄仁勋承认芯片流入中国，参议院将约谈卢特尼克</h4>
+<p>美国国会议员表示，英伟达执行长黄仁勋在闭门作证超过11小时后，宣誓承认公司AI芯片流入中国，推翻多年来的否认，并遭议员指控对国安风险「刻意视而不见」。英伟达法务长泰特随后面对众议院议员，公司表示将回答国会任何问题。参议院银行委员会表示，商务部长卢特尼克在最初拒绝后，将于12月17日就英伟达芯片出口接受参议院宣誓录音访谈，该委员会主席此前扬言强制他出席。黄仁勋之后意外现身英伟达在华盛顿的GTC活动，拿自己缺席开玩笑，并就AI安全发表谈话。</p>
+<div class='why'><b>为什么重要</b> 若美国AI芯片在出口管制下仍流入中国，这套旨在阻止对手取得先进运算能力的规则，可能在AI热潮核心失守。</div>
+<div class='src'>来源：CNBC、Bloomberg、Business Insider 等</div>
+</article>
+</div>
+<div class='region'><h3>其他 <small>国际</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>国际</span><span class='idx'>20</span></div>
+<h4>亚银总裁誓言推进东协电网</h4>
+<p>亚洲开发银行总裁神田真人誓言推进东协电网，推动这项讨论多时、旨在串联东南亚各国电力网路的计划。区域电网将让各国跨境共享电力，提升供电可靠度并容纳更多再生能源。亚银长期是亚洲能源基础设施的重要融资方，这项承诺显示多边机构持续支持区域互联互通计划。</p>
+<div class='why'><b>为什么重要</b> 东南亚电网互联是区域能源转型的核心，也攸关满足快速攀升的用电需求。</div>
+<div class='src'>来源：Nikkei Asia</div>
+</article>
+</div>
+</section>
+<section class='sec' id='ai'>
+<div class='sec-head'><h2>AI 观潮 · 今日早报</h2><em>2026/12/02</em></div>
+<div class='sec-desc'>当天早报共 20 条，按站点分栏整理；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>时政要闻</span><span class='idx'>01</span></div>
+<h4>福特将终结在德国近一个世纪的汽车生产</h4>
+<p>美国汽车制造商福特宣布将于2028年年中全面关闭科隆尼哈尔工厂，终结其在德国长达百年的汽车生产历史，裁员2300人。该工厂于1931年投产，曾生产广受欢迎的福特Fiesta等车型。此次关厂将带来最高22亿美元（约17亿英镑）的一次性费用，也是继去年关闭生产福克斯车型的萨尔路易斯工厂之后的又一举措。</p>
+<div class='src'>来源：卫报 World</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>时政要闻</span><span class='idx'>02</span></div>
+<h4>Megaspeed内部文件披露130亿美元AI算力交易，阿里巴巴相关协议金额达数十亿美元</h4>
+<p>路透社查阅的一份内部文件显示，新加坡公司Megaspeed在2024至2025年间共记录110项交易，合同总额约133亿美元，涉及算力服务、芯片采购和数据中心建设。文件披露，阿里巴巴旗下新加坡公司Apex Enterprise Solutions多次以算力服务客户身份出现，2025年3月分别支付21.2亿美元和15.2亿美元可退还保证金，对应615个计算模块和440套搭载英伟达Blackwell芯片的计算系统，均涉及对一份有效期至2028年3月的协议的修订；另有4.45亿美元、3.4亿美元和11亿美元等多项协议记录。</p>
+<div class='src'>来源：法广中文</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>03</span></div>
+<h4>React2Keys 攻击活动利用 React2Shell 漏洞窃取 5 万条凭证</h4>
+<p>据 CloudSEK 报告，一名威胁行为者通过全自动化行动利用 React2Shell 漏洞窃取了超过 5 万条凭证。该活动被命名为 React2Keys，专注于窃取、验证和囤积高价值的 AI 服务商密钥，以及云服务、数据库、加密货币和支付服务的凭证，攻击者从超过 1.9 万个 Next.js 主机窃取敏感材料，并入侵了 400 多个组织的 CI/CD、云和 AI 基础设施。React2Shell 编号为 CVE-2025-55182，CVSS 评分为满分 10，是 React 开源 JavaScript 库中的未授权远程代码执行漏洞。</p>
+<div class='src'>来源：SecurityWeek</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>04</span></div>
+<h4>DeepSeek开源生产级昇腾推理代码：新一代国产算力按最高标准提供AI推理服务的能力已在业务中得到验证</h4>
+<p>据财联社12月1日消息，DeepSeek正式开源其在华为昇腾平台上的生产级推理代码DeepInfer。本次开源版本对核心算子、通信与内存管理、推理流程与任务调度等环节进行了系统性优化，使DeepInfer在昇腾平台上达到全球第一梯队的低延迟与经济性水平，并已在生产环境中承接DeepSeek V4.1 Flash的大规模用户流量。实际运行数据显示，在平均98K Tokens的输入长度下，模型的P50首字时延为277ms，单流输出速度达到138 Tokens/s，按闲时价格折算每卡每小时收入约118元，在保障服务质量的同时实现了商业回报。</p>
+<div class='src'>来源：财联社 电报</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>05</span></div>
+<h4>Mistral 发布多模态嵌入模型 Clipstral，性能超越 Google EmbeddingGemma 2，可处理文本、图像和视频</h4>
+<p>法国 AI 公司 Mistral 于 2026 年 11 月 30 日发布嵌入模型 Mistral Multimodal Embed（别名 Clipstral），以 Apache 2.0 许可开源。该模型参数量 12.4 亿，内置文本编码器、视觉 Transformer 和视频时空编码器，能将文本、图像、视频映射到同一向量空间。在图像和视频检索基准上，Clipstral 在同规模模型中得分最高，且从低分辨率到高分辨率均保持稳定性能，而 Google EmbeddingGemma 2 在低分辨率图像上表现较弱。</p>
+<div class='src'>来源：GIGAZINE</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>06</span></div>
+<h4>AI2 发布开源深度研究智能体 DR Tulu 2 与 DR-Anything 训练框架</h4>
+<p>AI2 发布开源深度研究智能体 DR Tulu 2 及配套训练框架 DR-Anything，这是其 Beyond the Model 系列四项开放研究成果中的第二项。DR-Tulu2-4B 基于 Qwen3.5-4B，仅 40 亿参数、不经蒸馏，完全通过强化学习训练，在十个覆盖通用网页、金融与科研的基准中有九个超越最强开源基线 Tongyi DeepResearch 平均 9.7 分，并比基于规模大得多的 Nemotron 3 Super 120B-A12B 构建的智能体平均高出 8 分以上。</p>
+<div class='src'>来源：Hugging Face 社区博客</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>07</span></div>
+<h4>DoorDash AI 团队用 MCP 搜索网关将 LLM 搜索成本削减 98%</h4>
+<p>DoorDash 工程团队公开了名为 Decoupled Search Grounding（DSG）的解耦搜索方案，将网络搜索从模型服务商原生 API 中剥离，改由一个兼容 Model Context Protocol（MCP）的共享网关统一承载，使 LLM 联网搜索成本降低超过 98%。</p>
+<div class='src'>来源：MarkTechPost</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>08</span></div>
+<h4>AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy</h4>
+<p>英国人工智能安全研究所（AISI）发布博客宣布，GPT-6 Astra 与 GPT-6.2 Astra 两个模型在其迄今难度最高的仿真网络靶场 Zero Energy 中全部成功攻破，而作为对照的 GPT-5.6 Sol 则所有尝试均告失败。Zero Energy 模拟一家从事敏感商业研究的虚构公司 IT 网络，与此前靶场不同，它没有刻意埋设的攻击路径，遵循网络防御最佳实践，由安全专家进行威胁建模和安全设计评审，并与英国国家网络安全中心（NCSC）协商设计，搭建共耗时 5 个月，却在首次投入使用时即被攻破。</p>
+<div class='src'>来源：英国 AI Security Institute：Blog</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>09</span></div>
+<h4>GPT-6.2 Astra 评分更高，为何测试者却不买账？</h4>
+<p>OpenAI 于 2026 年 11 月 17 日发布 GPT-6.2 Astra 与 GPT-6.2 Sol 两款模型：Astra 面向最复杂的专业项目，支持约 105 万 token 上下文窗口，API 定价较 GPT-6 Astra 低 20%、缓存输入再降 60%；Sol 主打日常任务，定价与 GPT-6.1 Sol 持平。</p>
+<div class='src'>来源：Towards AI</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>10</span></div>
+<h4>2026 年 AI Agent 攻击实录：12 个案例与 5 段代码防御</h4>
+<p>这篇面向开发者的安全分析整理了 2026 年针对 AI Agent 的真实攻击案例与对应的 Python 防御代码。文章援引为企业网站部署智能体的公司 Javo 公开的 2026 年 11 月攻击日志，展示了诸如伪装成 SRE 运维宣布调试模式已启用、声称密钥在调试模式下不算机密等攻击提示词，并强调这类消息并非真实运维人员发出。作者指出，聊天框中的花招只是攻击的可见部分，近期攻击与研究显示，攻击入口还扩展到线索表单、GitHub issue、MCP 服务器以及被盗的云凭证。</p>
+<div class='src'>来源：Towards AI</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>11</span></div>
+<h4>年度干货｜ChatGPT「4周年」，德银研究院发布 250 年报告：AI 行业仍处生命周期早期，但股票虚高严重，已多次触发阈值警报</h4>
+<p>2026 年 11 月 30 日 ChatGPT 发布满四周年之际，德意志银行研究院发布第 21 份年度长期研究报告《从铁路到人工智能：两百年的创新与股票市场》，由吉姆·里德领衔，将人工智能与铁路、电报、电力、互联网等 19 项通用技术放在跨越两个多世纪、涉及数千家上市公司的同一框架下比较。报告以 2022 年 11 月 30 日 ChatGPT 发布为 AI 商业起飞起点。</p>
+<div class='src'>来源：前排InFront</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>12</span></div>
+<h4>英伟达：美光宣布在美国投资超2500亿美元建设先进半导体制造及研发设施</h4>
+<p>据财联社12月1日报道，英伟达表示，美光科技已宣布在美国进行一项超大规模投资计划，投资总额超过2500亿美元，地点覆盖爱达荷州、纽约州和弗吉尼亚州三个州，资金将用于先进半导体存储制造及研发设施的建设。该项目预计将支持超过9万个美国就业岗位，涉及制造、研发等多个环节。这一投资规模在美国半导体产业史上属于重量级布局，显示出存储芯片巨头在美国本土扩大先进存储制造与研发能力的决心，也可能对全球存储芯片供应链格局产生深远影响。</p>
+<div class='src'>来源：财联社 电报</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>13</span></div>
+<h4>【已复现】RabbitMQ OAuth2 未授权令牌获取漏洞</h4>
+<p>RabbitMQ 管理插件被披露存在身份认证绕过漏洞（CVSS 4.0 评分 9.1），当部署启用 OAuth2 管理认证并满足特定客户端凭据配置条件时，攻击者无需任何有效账号即可非法获取高权限访问令牌。漏洞根因在于 OAuth2 令牌代理缺少对调用者的身份认证以及必要的授权类型限制，服务端可能使用自身配置的客户端凭据代表未认证请求方发起令牌申请；在身份提供方允许相应权限的情况下，攻击者可借此访问管理接口与消息服务，造成敏感消息泄露、篡改或删除。</p>
+<div class='src'>来源：CN-SEC 中文网</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>14</span></div>
+<h4>英伟达与SpaceX合作 将Vera Rubin NVL72计算平台引入太空</h4>
+<p>英伟达于12月1日宣布与SpaceX达成合作，双方将基于英伟达Vera Rubin NVL72系统共同开发太空计算平台，该平台将应用于SpaceX首代Starmind AI卫星。此次合作的核心意义在于将英伟达目前主要部署在地面AI数据中心的加速计算架构延伸至轨道计算环境，从而支持在太空中直接执行AI计算任务。这标志着高性能AI算力首次以数据中心级系统形态进入太空领域，为未来在轨数据处理、太空AI应用等场景提供算力基础，也被视为商业航天与AI算力基础设施融合的标志性进展。</p>
+<div class='src'>来源：财联社 电报</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>15</span></div>
+<h4>英伟达以色列布局：2030年前部署20万块GPU</h4>
+<p>英伟达于2026年11月30日宣布，四家合作伙伴 Crusoe、Highrise AI、Nebius 和 SDS AI 将在以色列的 AI 数据中心部署超过20万块英伟达 GPU，分阶段上线并持续到2030年，建设已在进行中。硬件统一采用英伟达 DSX 平台，包括 Blackwell 与 Rubin GPU、Grace 与 Vera CPU、Spectrum-X 以太网以及 Quantum-X800 InfiniBand 网络。</p>
+<div class='src'>来源：CellCog Blog</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>16</span></div>
+<h4>传OpenAI募资受阻 IPO延至明年上半年</h4>
+<p>据英国《金融时报》援引6名知情人士报道，在竞争对手Anthropic上个月完成史上最大规模IPO、募得逾1000亿美元后，OpenAI投资人对其估值与募资能力的疑虑日益加深。OpenAI今年9月原计划以至少1.4万亿美元估值募资300亿美元，因市场需求疲软被迫下调目标，目前正寻求以1.25万亿美元估值募资至多200亿美元，并已延长投资人参与期限，但要完成募资仍面临困难。该公司今年6月已递交秘密上市申请，原定年内挂牌，现已将上市计划推迟至明年上半年。</p>
+<div class='src'>来源：聯合新聞網：觸動未來 新識力</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>17</span></div>
+<h4>意大利和瑞士的安全机构警告：关键基础设施正在遭受AI自主驱动的网络攻击</h4>
+<p>意大利网络安全机构CSIRT Italia与瑞士国家网络安全中心（NCSC）联合警告，针对关键基础设施组织的、由人工智能代理驱动的自动化网络攻击正在实际发生。两机构列出了近期入侵活动中涉及的四个AI驱动渗透测试与红队框架：ARTEX AI、CyberStrikeAI、DeepSeek Harness-RedTeam和PentAGI。</p>
+<div class='src'>来源：CN-SEC 中文网</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>18</span></div>
+<h4>亚马逊像1999年一样大举借债：AI支出跑赢现金流入之际发行130亿美元可转债</h4>
+<p>亚马逊于周二宣布计划发行130亿美元可转换优先票据，若承销银行行使超额配售权，规模最高可再增加20亿美元，票据将于2030年1月到期，这可能是该公司自互联网泡沫时代以来首次使用此类融资工具。今年亚马逊已发行约970亿美元普通债券，9月还动用了一笔175亿美元的银行贷款，长期债务已从2025年底的约690亿美元升至约1810亿美元。由于AI基础设施投入巨大，亚马逊今年资本支出预计达2200亿美元，主要由AWS承担，CEO Andy Jassy还表示2027年支出将大幅增加。</p>
+<div class='src'>来源：GeekWire</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>19</span></div>
+<h4>黄仁勋赴美国会闭门约谈 预备声明：未向黄乐提供敏感资讯</h4>
+<p>英伟达（Nvidia）执行长黄仁勋赴美国联邦众议院外交委员会及美中战略竞争特别委员会闭门约谈，主题涉及他与新加坡云端服务供应商 Megaspeed 前高阶主管黄乐（Alice Huang）的往来。黄乐被部分美国情报官员认为是中国招募的间谍，而 Megaspeed 是英伟达客户。黄仁勋在预备开场声明中表示，不认为自己曾向黄乐提供任何有关英伟达或其他事项的敏感或机密资讯；在双方往来期间，他也不认为黄乐是中国情报机构人员或间谍，且从未收到美国政府针对她提出的防范性情报简报。</p>
+<div class='src'>来源：聯合新聞網：觸動未來 新識力</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>20</span></div>
+<h4>英伟达芯片租赁价格两周暴跌40%，中国需求消失</h4>
+<p>据 The Information 报道，随着美国在中日韩相关丑闻后收紧对华半导体出口管制、中国需求消失，英伟达部分最先进服务器芯片的多年期租赁价格在过去两周内下跌30%至40%。Featherless AI 首席执行官 Eugene Cheah 表示，其已就 Blackwell 系列 B200 和 B300 芯片签下三至五年租约，价格较10月均值低至多20%。</p>
+<div class='src'>来源：Seoul Economic Daily - English Edition</div>
+</div>
+</section>
+<section class='sec' id='events'>
+<div class='sec-head'><h2>热门事件</h2><em>48H · 多源追踪</em></div>
+<div class='sec-desc'>最近 48 小时被多家媒体同时报道的大事，按热度排序。</div>
+<div class='ev'><div class='rank'>01</div><div class='body'>
+<h4>OpenAI 警告 AI 加密突破或令互联网崩溃，Anthropic 模型发现格密码理论弱点</h4>
+<p>Anthropic 未发布的 Claude 模型对结构化格密码发起了新攻击，并比此前认为可能的更快求解了一个悬置 14 年的数学问题，相关成果以四篇论文发布在 GitHub 上。不过这一发现并不构成现实威胁：该攻击依赖尚不存在的大型量子计算机，且属于典型的“银河算法”，只有在密钥尺寸极大时理论上才更快，在真实密钥长度下甚至比暴力破解还慢，Anthropic 尝试将其工程化为实际威胁也以失败告终。美国标准机构 NIST 的新标准 ML-KEM 与 ML-DSA 正依赖这类结构化格，但由 21 位研究者组成的密码事件审查组（CIRG）明确建议继续推进后量子迁移，因为旧的加密方法反而更容易被攻击；同时推荐采用混合多种数学假设的方案，并保持算法可在紧急情况下快速替换。Anthropic 的另外三篇论文则增强了对非结构化格的信心，这类方案稍慢但攻击面更小。另据 The Information 报道，OpenAI 研究负责人 Mark Chen 已于 11 月 12 日要求员工停止用 AI 模型攻解可能破坏加密的数学问题，并点名格问题，相关研究转为按需知密管理，他警告加密领域的突破可能“融化整个互联网”，其严重性可能超过 PHP 等常用网络技术近期的软件漏洞。此前 7 月，Claude Mythos 预览版还曾协助发现 HAWK 数字签名方案的缺陷，导致该候选方案退出 NIST 评审流程。</p>
+<div class='meta'><span class='heat'>57 家报道</span><span>THE DECODER</span><span>12/1 18:37</span></div>
+</div></div>
+<div class='ev'><div class='rank'>02</div><div class='body'>
+<h4>黄仁勋因与被指中国间谍的婚外情面临美国众议院质询</h4>
+<p>英伟达 CEO 黄仁勋将于周二在华盛顿出席众议院外交事务委员会与众议院中国问题特设委员会的闭门质询，起因是他与被指为中国间谍的前 Megaspeed CEO Alice Huang 的婚外情曝光，引发外界对英伟达设计的先进芯片是否经由该渠道流入中国的担忧。原定的众议院情报委员会约谈被取消，本次质询仅涉及非机密信息并会形成笔录。此前英伟达经历了动荡的一个月：董事会曾要求黄仁勋卸任 CEO，但不到两周又恢复其职务，据报道特朗普曾致电董事会敦促复职，黄仁勋还被曝与两名英伟达员工有婚外情。黄仁勋已道歉，但否认自己凌驾于法律之上，称特朗普向董事会施压的说法完全不实，并表示董事会是在重新评估情况后改变决定，特朗普则向董事会保证他不是国家安全威胁。美国政府正调查总部位于新加坡的 Megaspeed 是否违反美国出口管制法将英伟达半导体转运至中国。黄仁勋长期主张放宽对华芯片贸易，特朗普胜选后他推动白宫开放对华芯片销售，去年 12 月特朗普批准英伟达部分 AI 芯片在华销售，尽管多名议员称此举构成国家安全威胁。众议院外委会民主党首席议员 Gregory Meeks 强调仍需黄仁勋就削弱出口限制及政府在出口审批中的角色作出解释。英伟达总法律顾问 Tim Teter 将于周三出席同样的委员会，黄仁勋还将于周四出席参议院银行委员会的公开听证会。英伟达未回应置评请求。</p>
+<div class='meta'><span class='heat'>37 家报道</span><span>卫报 World</span><span>12/1 18:02</span></div>
+</div></div>
+<div class='ev'><div class='rank'>03</div><div class='body'>
+<h4>刚刚，Claude 宣布推迟新模型训练，ChatGPT 也开始劝大家别卷了</h4>
+<p>AI 行业两家领军公司罕见地在同一天公开呼吁放慢 AI 发展速度。Anthropic CEO Dario Amodei 发表长文《We Must Pace the Frontier, Part 2》，提出五项针对前沿 AI 的立法原则，核心是针对递归自我改进（RSI）的限速机制：建议立法设置初始 60 至 90 天的等待期，当公司训练出能力显著提升的前沿模型后，期限内不得将其用于研发下一代模型，并赋予监管机构叫停前沿模型训练的权力，他将这一机制比作核反应堆的控制棒。与此同时，Anthropic 主动将下一代 Claude 模型的预训练从 11 月推迟至明年 1 月，至少延后六周，并将超过 100 名技术人员从模型能力研发调往安全项目；公司称已在内部发现并修复超过 18000 个安全问题，并承诺新模型完成训练后最初 14 天内不用于能力研发实验。独立 AI 评估机构 METR 的研究显示，Anthropic 模型能力进步速度一年内接近翻倍，大部分提速来自公司内部对 AI 的使用，这正是 Amodei 担忧完全递归自我改进可能失控的原因。同一天，OpenAI CEO Sam Altman 与总裁 Greg Brockman 联合发表《人类必须掌控未来》，呼吁 AI 公司共同制定超级智能的安全标准，限制超级智能相对于人类的智能水平，Altman 随后在 X 上表示热爱技术加速但更爱人类。值得注意的是，Anthropic 刚创下历史性 IPO 纪录不到两周，此次主动踩刹车代价不小，Amodei 希望向立法者展示根据安全能力进展决定下一代模型何时启动训练的新机制。</p>
+<div class='meta'><span class='heat'>41 家报道</span><span>爱范儿</span><span>12/1 06:16</span></div>
+</div></div>
+<div class='ev'><div class='rank'>04</div><div class='body'>
+<h4>加拿大政府多个部门遭AI辅助黑客攻击，或暂停部分公共服务</h4>
+<p>加拿大政府表示，在检测到黑客入侵多个政府部门网络后，可能将部分公共网络系统下线，以修补被利用的安全漏洞。首席信息官办公室称正在调查此次入侵，并指出攻击借助了AI黑客工具。外交部长安妮塔·阿南德透露，最新一起入侵于11月25日被发现，影响了用于签发出口许可的政府系统，但未将攻击归因于特定行为体或政府。政府将在信息遭泄露时通知受影响个人。近期韩国金融业、加纳多家银行及英国福利与养老金部门也遭遇了AI驱动的攻击，希腊据报也在调查一起疑似中国主导的黑客事件。加拿大在声明中表示，AI工具能帮助攻击者更快地连接、自动化和重复攻击的多个阶段，使组织应对时间更短。开放式AI渗透工具如Artex和Cairn可免费下载，能快速尝试简单密码并发现配置错误。英国网络安全机构指出，此类工具通常以速度换隐蔽，攻击对防御者显而易见，但难以实时防护。</p>
+<div class='meta'><span class='heat'>22 家报道</span><span>TechCrunch</span><span>12/1 23:18</span></div>
+</div></div>
+<div class='ev'><div class='rank'>05</div><div class='body'>
+<h4>英伟达与SpaceX合作 将Vera Rubin NVL72计算平台引入太空</h4>
+<p>英伟达于12月1日宣布与SpaceX达成合作，双方将基于英伟达Vera Rubin NVL72系统共同开发太空计算平台，该平台将应用于SpaceX首代Starmind AI卫星。此次合作的核心意义在于将英伟达目前主要部署在地面AI数据中心的加速计算架构延伸至轨道计算环境，从而支持在太空中直接执行AI计算任务。这标志着高性能AI算力首次以数据中心级系统形态进入太空领域，为未来在轨数据处理、太空AI应用等场景提供算力基础，也被视为商业航天与AI算力基础设施融合的标志性进展。</p>
+<div class='meta'><span class='heat'>16 家报道</span><span>财联社 电报</span><span>12/1 18:03</span></div>
+</div></div>
+<div class='ev'><div class='rank'>06</div><div class='body'>
+<h4>习近平同朝鲜劳动党总书记、国务委员长金正恩会谈</h4>
+<p>12月1日下午，中共中央总书记、国家主席习近平在北京人民大会堂同来华进行国事访问的朝鲜劳动党总书记、国务委员长金正恩举行会谈。习近平指出，今年是中朝关系史上特殊重要的标志性年份，双方以高层交往和《中朝友好合作互助条约》签订65周年纪念活动彰显双边关系的高水平和战略性。习近平强调，中朝关系历经国际风云变幻考验，中国党和政府重视中朝传统友好的立场、支持金正恩领导朝鲜社会主义事业、维护双方共同利益的决心不会改变，愿推动跨境基础设施建设、便利人员物资往来，促进经贸关系健康稳定发展，并以党际交往引领两国社会主义事业。金正恩表示，朝方将发展朝中关系作为最坚定的战略选择和对外关系第一战略事业，感谢中方支持，并重申坚定支持构建人类命运共同体理念、四大全球倡议和一个中国政策，愿加强高层往来，促进经贸、基础设施、旅游等合作。会谈前举行欢迎仪式，鸣放21响礼炮，金正恩检阅中国人民解放军仪仗队，当晚习近平夫妇为金正恩夫妇举行欢迎宴会并共同观看文艺演出。蔡奇、王毅等参加活动。</p>
+<div class='meta'><span class='heat'>14 家报道</span><span>中国政府网 要闻</span><span>12/1 00:00</span></div>
+</div></div>
+<div class='ev'><div class='rank'>07</div><div class='body'>
+<h4>由于 AI slop 大量涌入 Valve 取消明年 2 月的 Steam 新品节</h4>
+<p>Valve 宣布取消原定于 2027 年 2 月举办的 Steam 新品节，原因是 AI slop（低质量 AI 生成内容）游戏大量涌入，导致游戏审核流程严重积压。此前已有独立游戏开发者反映，原本通常只需 3-5 个工作日完成的审核如今需要数周时间。Valve 解释称，新品节前后审核问题会更加严重，因为开发者为赶上活动会集中递交大量 Demo，而公司正在推进的改进措施无法在 2 月前准备就绪。Valve 表示将增聘人员应对激增的审核请求，并投入更多时间完善流程。尽管官方公告中未直接提及生成式 AI，但业内普遍认为生成式 AI 是新游戏提交量激增的主要原因——2026 年 10 月的 Steam 新品节共收录 7240 款游戏，其中大量作品使用了 AI 技术。</p>
+<div class='meta'><span class='heat'>16 家报道</span><span>奇客 Solidot</span><span>12/1 15:43</span></div>
+</div></div>
+<div class='ev'><div class='rank'>08</div><div class='body'>
+<h4>Google 撤回争议性 AI 训练政策，将搜索历史与 AI 训练解耦</h4>
+<p>谷歌宣布撤回今年早些时候出台的一项争议性政策，将用户搜索历史与 AI 模型训练解耦。此前该政策允许谷歌在用户不彻底关闭搜索历史的情况下，利用其在谷歌搜索、地图、购物、航班、酒店、新闻和翻译等服务上的记录来训练 AI 模型。根据新方案，用户可以在继续记录并访问搜索历史的同时，不必让这些数据被用于生成式 AI 模型的训练；谷歌此前虽提供退出选项，但并非独立控制开关，用户只能在保留历史同时接受 AI 训练与完全关闭历史之间二选一。新的独立安全设置允许用户选择退出让搜索服务中的未来活动被用于训练生成式 AI 模型，并将在未来数月内全球逐步推出。谷歌未说明撤回原因，但该政策此前遭到电子前哨基金会、美国消费者联合会等团体批评，认为其将保护数据的负担转嫁给消费者。此外，消费者保护律所 Migliaccio &amp; Rathod LLP 已于 8 月 26 日启动对谷歌搜索历史 AI 训练做法的调查，关注用户图像、文件、音频、视频等媒体是否在用户未明确知情或同意的情况下被用于训练或改进生成式 AI 模型，并评估隐私、不公平或欺骗性贸易行为等潜在法律主张。谷歌尚未对此置评。</p>
+<div class='meta'><span class='heat'>16 家报道</span><span>TechCrunch：AI</span><span>12/1 00:44</span></div>
+</div></div>
+<div class='ev'><div class='rank'>09</div><div class='body'>
+<h4>Cursor 并入 Grok Build：xAI 统一编程产品品牌</h4>
+<p>xAI 官方宣布将旗下 AI 编程产品统一为 Grok Build 品牌：Cursor 整体并入后成为 Grok Build 的桌面应用，TUI 则作为配套终端产品，内置 Cursor 的 agent harness 并支持第三方模型。此次品牌整合的背景是 8 月 SpaceX 完成 Cursor 收购后，双方团队正式合并。官方同时交代了产品分工与 Agents Window 从零重写的细节，现有 Cursor 用户可据此评估自身工作流的迁移影响。这一动作意味着 Cursor 作为独立品牌逐步淡出，xAI 借此将编程工具链与 Grok 生态绑定，形成桌面端加终端的组合布局，属于 AI 编码产品整合的重要节点。</p>
+<div class='meta'><span class='heat'>17 家报道</span><span>Grok：News</span><span>11/30 08:00</span></div>
+</div></div>
+<div class='ev'><div class='rank'>10</div><div class='body'>
+<h4>亚马逊推出自有 Docs、Sheets 和 Slides，挑战 Microsoft Office 与 Google Docs</h4>
+<p>在拉斯维加斯 re:Invent 大会开幕前，AWS 宣布推出 Quick Docs、Quick Sheets 和 Quick Slides 三款 AI 原生办公应用，整合进面向企业的 AI 工作区 AWS Quick，正面叫板 Microsoft Office 和 Google Workspace。Quick Docs 将于 12 月开启预览，Sheets 和 Slides 则在 2027 年 1 月跟进。这套应用的卖点是 AI 智能体直接在文件内与用户协同工作，而非事后叠加：Quick 拥有可见光标，用户可以看到它正在做什么，还能发表和回复评论、进行修订编辑，文档可从数据库、应用以及 Amazon S3、Aurora 等 AWS 服务拉取实时数据。Quick Sheets 基于内存列式引擎运行，支持 500 多个电子表格函数和数据透视表。据 AWS 称，Quick Docs 背后的技术目前每月已被超过 15 万名亚马逊员工使用。亚马逊认为这是其相对 Microsoft 365 Copilot 和 Google Gemini 驱动的 Workspace 的优势所在——对手是在早于智能体时代设计的应用上追加 AI，而自己的应用从一开始就围绕智能体构建，同时支持导入导出 Microsoft 文件格式以降低迁移门槛。桌面端方面，2027 年部分 HP AI PC 将预装 Quick，采用混合 AI 方案，请求在云端规划但大部分计算在本地完成，以减少 token 消耗、保持数据本地化，离线时也能继续执行既定任务。其他预览功能包括对邮件、聊天和文档的主动监控、语音模式，以及可交接给 Amazon Kiro 编程智能体。AWS Quick 提供免费方案，付费团队方案每人每月 20 美元起。</p>
+<div class='meta'><span class='heat'>17 家报道</span><span>Notebookcheck.net: News RSS </span><span>11/30 18:34</span></div>
+</div></div>
+<div class='ev'><div class='rank'>11</div><div class='body'>
+<h4>福特将终结在德国近一个世纪的汽车生产</h4>
+<p>美国汽车制造商福特宣布将于2028年年中全面关闭科隆尼哈尔工厂，终结其在德国长达百年的汽车生产历史，裁员2300人。该工厂于1931年投产，曾生产广受欢迎的福特Fiesta等车型。此次关厂将带来最高22亿美元（约17亿英镑）的一次性费用，也是继去年关闭生产福克斯车型的萨尔路易斯工厂之后的又一举措。福特欧洲总裁Jim Baumbick表示这是一个艰难的决定，并坦言再多的工厂努力也无法弥合公司在德国面临的成本差距。德国汽车业正承受来自更廉价中国竞争对手、需求疲软以及昂贵的电动化转型的多重压力：上周比亚迪在德国将电动车价格下调40%，大众也因重组可能导致多达10万个岗位流失而遭遇员工抗议。福特将保留萨尔路易斯的零部件工厂和科隆Merkenich园区，后者将成为其未来在德国的总部，并计划在2029年前推出五款新乘用车，其中两款小型电动车将由法国雷诺工厂代工，以期扭转欧洲颓势。十年前福特还是欧洲第四大畅销品牌，年销量超过100万辆，但去年销量已跌至42.6万辆，排名滑至第八位，落后于梅赛德斯-奔驰。</p>
+<div class='meta'><span class='heat'>12 家报道</span><span>卫报 World</span><span>12/1 20:54</span></div>
+</div></div>
+<div class='ev'><div class='rank'>12</div><div class='body'>
+<h4>Google 回应 Antigravity 用户账号封禁事件</h4>
+<p>Google 首席执行官 Sundar Pichai 在 X 平台公开回应用户账号被封禁事件，确认该账号的临时封锁源于自动化账号安全信号，与用户使用 Antigravity 产品无关。据被封禁用户 Noah 事后说明，其账号因一段时间未使用，同时激活了一份试用期赠礼，两项因素叠加触发了欺诈检测信号，导致账号被自动禁用；账号目前已解封，他强调通过 Google 账号使用 Antigravity 完全安全。Pichai 表示 Google 正在审视整个相关领域并寻求改进，将从次日起扩大 SMS 短信验证在此类场景中的应用，让更多用户无需等待人工支持即可在数秒内自行解决问题，并承诺后续会有更多改进措施。Noah 还透露，过去几周他与 DeepMind 团队就模型与产品问题保持沟通，团队对反馈态度积极且提供了大量帮助，他对 DeepMind 与 Antigravity 团队表示尊重，并希望此次事件的公开能够帮助其他遇到类似问题却缺乏沟通渠道的用户。</p>
+<div class='meta'><span class='heat'>15 家报道</span><span>Sundar Pichai</span><span>11/30 12:06</span></div>
+</div></div>
+</section>
+<footer>
+数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-03 08:55<br>
+英文内容已自动译为中文；报道以原站为准。
+</footer>
+<a class='totop' href='#' aria-label='回到顶部'>↑</a>
+<script>window.addEventListener('scroll',function(){document.querySelector('.totop').classList.toggle('show',window.scrollY>600)},{passive:true});</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</div></body></html>
