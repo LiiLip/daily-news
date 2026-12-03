@@ -86,6 +86,10 @@ article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
 .ai-item .tagline{margin-bottom:6px}
 .ai-item h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
 .ai-item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+.stale{margin:18px 0 0;padding:11px 13px;background:#f6efe2;border:1px solid #e6d8c0;
+  border-left:3px solid #b08341;border-radius:2px;font-size:12.5px;line-height:1.7;color:#6b5433}
+.stale b{color:#8a5a1e;font-weight:600}
+.stale div+div{margin-top:4px}
 .dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
 
 /* 页脚 */
@@ -111,6 +115,7 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 <div class='date-line'>国际新闻 × AI 观潮日报</div>
 <div class='stat'><div><b>20</b>国际</div><div><b>20</b>AI 日报</div><div><b>12</b>热门事件</div></div>
 </header>
+<div class='stale'><div><b>AI 日报用的是 12月2日早报</b>：AI观潮今日（12月3日）早报已标记发布但内容为空，只能取到 1 天前的期次，不是今天的新内容。</div><div><b>热门事件榜单未滚动</b>：源站最新一条仍是 12/1 18:37，此后没有新增报道，所以与上一期相同。</div></div>
 <nav class='tabs'>
 <a href='#intl'>国际<span>WORLD</span></a>
 <a href='#ai'>AI 日报<span>DIGEST</span></a>
@@ -123,7 +128,7 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 <article class='news'>
 <div class='tagline'><span class='tag'>日本</span><span class='idx'>01</span></div>
 <h4>日本评估国防支出达GDP 3%，美国施压盟国</h4>
-<p>日本正在评估把国防与安全支出提高到GDP的3%，此前一名五角大厦官员表示，华盛顿希望盟国国防支出达到3.5%。这场讨论发生在东京更广泛的安全思维转变之际：日本前资安高层表示，美国「核保护伞」的可信度正在下降；新颁布的法律则允许警方远端存取犯罪集团使用的装置，包括透过加密通讯软体指挥犯罪的「匿名・流动型」集团。日本也正在辩论是否引进核动力潜舰，尽管存在宪法疑虑，并已通过法案以分散原油采购路线、降低对荷莫兹海峡的依赖。</p>
+<p>日本正在评估把国防与安全支出提高到GDP的3%，此前一名五角大楼官员表示，华盛顿希望盟国国防支出达到3.5%。这场讨论发生在东京更广泛的安全思维转变之际：日本前资安高层表示，美国「核保护伞」的可信度正在下降；新颁布的法律则允许警方远端存取犯罪集团使用的装置，包括透过加密通讯软体指挥犯罪的「匿名・流动型」集团。日本也正在辩论是否引进核动力潜舰，尽管存在宪法疑虑，并已通过法案以分散原油采购路线、降低对荷莫兹海峡的依赖。</p>
 <div class='why'><b>为什么重要</b> 日本的支出选择，显示在大国竞争加剧下，美国在亚洲最紧密的盟邦会在重新检视和平主义路线时走到多远。</div>
 <div class='src'>来源：Yonhap、The Straits Times、The Japan Times 等</div>
 </article>
@@ -179,7 +184,7 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 <article class='news'>
 <div class='tagline'><span class='tag'>日本</span><span class='idx'>09</span></div>
 <h4>日本首设国防出口目标，2035年前达63亿美元</h4>
-<p>日本计划首度设定国防出口目标，力拚在2035年前达到约63亿美元，东京同时放宽长期以来的武器出口限制并扩大安全产业。这项目标出炉之际，日本正评估把国防与安全支出提高到GDP的3%，一名五角大厦官员也表示华盛顿希望盟国达到3.5%。日本数十年来在和平宪法下限制国防出口，新目标显示其转向打造具竞争力的国防工业基础。</p>
+<p>日本计划首度设定国防出口目标，力拚在2035年前达到约63亿美元，东京同时放宽长期以来的武器出口限制并扩大安全产业。这项目标出炉之际，日本正评估把国防与安全支出提高到GDP的3%，一名五角大楼官员也表示华盛顿希望盟国达到3.5%。日本数十年来在和平宪法下限制国防出口，新目标显示其转向打造具竞争力的国防工业基础。</p>
 <div class='why'><b>为什么重要</b> 日本进军军火出口，象征其大幅打破战后的自我克制，可能重塑亚洲国防供应链。</div>
 <div class='src'>来源：Nikkei Asia、NHK、The Straits Times 等</div>
 </article>
@@ -269,12 +274,12 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 </div>
 </section>
 <section class='sec' id='ai'>
-<div class='sec-head'><h2>AI 观潮 · 今日早报</h2><em>2026/12/02</em></div>
-<div class='sec-desc'>当天早报共 20 条，按站点分栏整理；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>
+<div class='sec-head'><h2>AI 观潮 · 12月2日早报</h2><em>2026/12/02</em></div>
+<div class='sec-desc'>今日源站未生成内容，以下为 2026/12/02 的早报，共 20 条。<b>不是今天的新内容。</b></div>
 <div class='ai-item'>
 <div class='tagline'><span class='tag'>时政要闻</span><span class='idx'>01</span></div>
 <h4>福特将终结在德国近一个世纪的汽车生产</h4>
-<p>美国汽车制造商福特宣布将于2028年年中全面关闭科隆尼哈尔工厂，终结其在德国长达百年的汽车生产历史，裁员2300人。该工厂于1931年投产，曾生产广受欢迎的福特Fiesta等车型。此次关厂将带来最高22亿美元（约17亿英镑）的一次性费用，也是继去年关闭生产福克斯车型的萨尔路易斯工厂之后的又一举措。</p>
+<p>美国汽车制造商福特宣布将于2028年年中全面关闭科隆尼尔工厂，终结其在德国长达百年的汽车生产历史，裁员2300人。该工厂于1931年投产，曾生产广受欢迎的福特Fiesta等车型。此次关厂将带来最高22亿美元（约17亿英镑）的一次性费用，也是继去年关闭生产福克斯车型的萨尔路易斯工厂之后的又一举措。</p>
 <div class='src'>来源：卫报 World</div>
 </div>
 <div class='ai-item'>
@@ -393,27 +398,27 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 </div>
 </section>
 <section class='sec' id='events'>
-<div class='sec-head'><h2>热门事件</h2><em>48H · 多源追踪</em></div>
-<div class='sec-desc'>最近 48 小时被多家媒体同时报道的大事，按热度排序。</div>
+<div class='sec-head'><h2>热门事件</h2><em>截至 12/1 18:37</em></div>
+<div class='sec-desc'>源站榜单自 12/1 18:37 后无新增，以下条目与上一期相同；有新事件入库后会自动更新。</div>
 <div class='ev'><div class='rank'>01</div><div class='body'>
 <h4>OpenAI 警告 AI 加密突破或令互联网崩溃，Anthropic 模型发现格密码理论弱点</h4>
 <p>Anthropic 未发布的 Claude 模型对结构化格密码发起了新攻击，并比此前认为可能的更快求解了一个悬置 14 年的数学问题，相关成果以四篇论文发布在 GitHub 上。不过这一发现并不构成现实威胁：该攻击依赖尚不存在的大型量子计算机，且属于典型的“银河算法”，只有在密钥尺寸极大时理论上才更快，在真实密钥长度下甚至比暴力破解还慢，Anthropic 尝试将其工程化为实际威胁也以失败告终。美国标准机构 NIST 的新标准 ML-KEM 与 ML-DSA 正依赖这类结构化格，但由 21 位研究者组成的密码事件审查组（CIRG）明确建议继续推进后量子迁移，因为旧的加密方法反而更容易被攻击；同时推荐采用混合多种数学假设的方案，并保持算法可在紧急情况下快速替换。Anthropic 的另外三篇论文则增强了对非结构化格的信心，这类方案稍慢但攻击面更小。另据 The Information 报道，OpenAI 研究负责人 Mark Chen 已于 11 月 12 日要求员工停止用 AI 模型攻解可能破坏加密的数学问题，并点名格问题，相关研究转为按需知密管理，他警告加密领域的突破可能“融化整个互联网”，其严重性可能超过 PHP 等常用网络技术近期的软件漏洞。此前 7 月，Claude Mythos 预览版还曾协助发现 HAWK 数字签名方案的缺陷，导致该候选方案退出 NIST 评审流程。</p>
-<div class='meta'><span class='heat'>57 家报道</span><span>THE DECODER</span><span>12/1 18:37</span></div>
+<div class='meta'><span class='heat'>53 家报道</span><span>THE DECODER</span><span>12/1 18:37</span></div>
 </div></div>
 <div class='ev'><div class='rank'>02</div><div class='body'>
 <h4>黄仁勋因与被指中国间谍的婚外情面临美国众议院质询</h4>
 <p>英伟达 CEO 黄仁勋将于周二在华盛顿出席众议院外交事务委员会与众议院中国问题特设委员会的闭门质询，起因是他与被指为中国间谍的前 Megaspeed CEO Alice Huang 的婚外情曝光，引发外界对英伟达设计的先进芯片是否经由该渠道流入中国的担忧。原定的众议院情报委员会约谈被取消，本次质询仅涉及非机密信息并会形成笔录。此前英伟达经历了动荡的一个月：董事会曾要求黄仁勋卸任 CEO，但不到两周又恢复其职务，据报道特朗普曾致电董事会敦促复职，黄仁勋还被曝与两名英伟达员工有婚外情。黄仁勋已道歉，但否认自己凌驾于法律之上，称特朗普向董事会施压的说法完全不实，并表示董事会是在重新评估情况后改变决定，特朗普则向董事会保证他不是国家安全威胁。美国政府正调查总部位于新加坡的 Megaspeed 是否违反美国出口管制法将英伟达半导体转运至中国。黄仁勋长期主张放宽对华芯片贸易，特朗普胜选后他推动白宫开放对华芯片销售，去年 12 月特朗普批准英伟达部分 AI 芯片在华销售，尽管多名议员称此举构成国家安全威胁。众议院外委会民主党首席议员 Gregory Meeks 强调仍需黄仁勋就削弱出口限制及政府在出口审批中的角色作出解释。英伟达总法律顾问 Tim Teter 将于周三出席同样的委员会，黄仁勋还将于周四出席参议院银行委员会的公开听证会。英伟达未回应置评请求。</p>
-<div class='meta'><span class='heat'>33 家报道</span><span>卫报 World</span><span>12/1 18:02</span></div>
+<div class='meta'><span class='heat'>31 家报道</span><span>卫报 World</span><span>12/1 18:02</span></div>
 </div></div>
 <div class='ev'><div class='rank'>03</div><div class='body'>
 <h4>刚刚，Claude 宣布推迟新模型训练，ChatGPT 也开始劝大家别卷了</h4>
 <p>AI 行业两家领军公司罕见地在同一天公开呼吁放慢 AI 发展速度。Anthropic CEO Dario Amodei 发表长文《We Must Pace the Frontier, Part 2》，提出五项针对前沿 AI 的立法原则，核心是针对递归自我改进（RSI）的限速机制：建议立法设置初始 60 至 90 天的等待期，当公司训练出能力显著提升的前沿模型后，期限内不得将其用于研发下一代模型，并赋予监管机构叫停前沿模型训练的权力，他将这一机制比作核反应堆的控制棒。与此同时，Anthropic 主动将下一代 Claude 模型的预训练从 11 月推迟至明年 1 月，至少延后六周，并将超过 100 名技术人员从模型能力研发调往安全项目；公司称已在内部发现并修复超过 18000 个安全问题，并承诺新模型完成训练后最初 14 天内不用于能力研发实验。独立 AI 评估机构 METR 的研究显示，Anthropic 模型能力进步速度一年内接近翻倍，大部分提速来自公司内部对 AI 的使用，这正是 Amodei 担忧完全递归自我改进可能失控的原因。同一天，OpenAI CEO Sam Altman 与总裁 Greg Brockman 联合发表《人类必须掌控未来》，呼吁 AI 公司共同制定超级智能的安全标准，限制超级智能相对于人类的智能水平，Altman 随后在 X 上表示热爱技术加速但更爱人类。值得注意的是，Anthropic 刚创下历史性 IPO 纪录不到两周，此次主动踩刹车代价不小，Amodei 希望向立法者展示根据安全能力进展决定下一代模型何时启动训练的新机制。</p>
-<div class='meta'><span class='heat'>34 家报道</span><span>爱范儿</span><span>12/1 06:16</span></div>
+<div class='meta'><span class='heat'>27 家报道</span><span>爱范儿</span><span>12/1 06:16</span></div>
 </div></div>
 <div class='ev'><div class='rank'>04</div><div class='body'>
 <h4>加拿大政府多个部门遭AI辅助黑客攻击，或暂停部分公共服务</h4>
 <p>加拿大政府表示，在检测到黑客入侵多个政府部门网络后，可能将部分公共网络系统下线，以修补被利用的安全漏洞。首席信息官办公室称正在调查此次入侵，并指出攻击借助了AI黑客工具。外交部长安妮塔·阿南德透露，最新一起入侵于11月25日被发现，影响了用于签发出口许可的政府系统，但未将攻击归因于特定行为体或政府。政府将在信息遭泄露时通知受影响个人。近期韩国金融业、加纳多家银行及英国福利与养老金部门也遭遇了AI驱动的攻击，希腊据报也在调查一起疑似中国主导的黑客事件。加拿大在声明中表示，AI工具能帮助攻击者更快地连接、自动化和重复攻击的多个阶段，使组织应对时间更短。开放式AI渗透工具如Artex和Cairn可免费下载，能快速尝试简单密码并发现配置错误。英国网络安全机构指出，此类工具通常以速度换隐蔽，攻击对防御者显而易见，但难以实时防护。</p>
-<div class='meta'><span class='heat'>22 家报道</span><span>TechCrunch</span><span>12/1 23:18</span></div>
+<div class='meta'><span class='heat'>23 家报道</span><span>TechCrunch</span><span>12/1 23:18</span></div>
 </div></div>
 <div class='ev'><div class='rank'>05</div><div class='body'>
 <h4>英伟达与SpaceX合作 将Vera Rubin NVL72计算平台引入太空</h4>
@@ -423,7 +428,7 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 <div class='ev'><div class='rank'>06</div><div class='body'>
 <h4>Google 撤回争议性 AI 训练政策，将搜索历史与 AI 训练解耦</h4>
 <p>谷歌宣布撤回今年早些时候出台的一项争议性政策，将用户搜索历史与 AI 模型训练解耦。此前该政策允许谷歌在用户不彻底关闭搜索历史的情况下，利用其在谷歌搜索、地图、购物、航班、酒店、新闻和翻译等服务上的记录来训练 AI 模型。根据新方案，用户可以在继续记录并访问搜索历史的同时，不必让这些数据被用于生成式 AI 模型的训练；谷歌此前虽提供退出选项，但并非独立控制开关，用户只能在保留历史同时接受 AI 训练与完全关闭历史之间二选一。新的独立安全设置允许用户选择退出让搜索服务中的未来活动被用于训练生成式 AI 模型，并将在未来数月内全球逐步推出。谷歌未说明撤回原因，但该政策此前遭到电子前哨基金会、美国消费者联合会等团体批评，认为其将保护数据的负担转嫁给消费者。此外，消费者保护律所 Migliaccio &amp; Rathod LLP 已于 8 月 26 日启动对谷歌搜索历史 AI 训练做法的调查，关注用户图像、文件、音频、视频等媒体是否在用户未明确知情或同意的情况下被用于训练或改进生成式 AI 模型，并评估隐私、不公平或欺骗性贸易行为等潜在法律主张。谷歌尚未对此置评。</p>
-<div class='meta'><span class='heat'>14 家报道</span><span>TechCrunch：AI</span><span>12/1 00:44</span></div>
+<div class='meta'><span class='heat'>13 家报道</span><span>TechCrunch：AI</span><span>12/1 00:44</span></div>
 </div></div>
 <div class='ev'><div class='rank'>07</div><div class='body'>
 <h4>习近平同朝鲜劳动党总书记、国务委员长金正恩会谈</h4>
@@ -433,17 +438,17 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 <div class='ev'><div class='rank'>08</div><div class='body'>
 <h4>由于 AI slop 大量涌入 Valve 取消明年 2 月的 Steam 新品节</h4>
 <p>Valve 宣布取消原定于 2027 年 2 月举办的 Steam 新品节，原因是 AI slop（低质量 AI 生成内容）游戏大量涌入，导致游戏审核流程严重积压。此前已有独立游戏开发者反映，原本通常只需 3-5 个工作日完成的审核如今需要数周时间。Valve 解释称，新品节前后审核问题会更加严重，因为开发者为赶上活动会集中递交大量 Demo，而公司正在推进的改进措施无法在 2 月前准备就绪。Valve 表示将增聘人员应对激增的审核请求，并投入更多时间完善流程。尽管官方公告中未直接提及生成式 AI，但业内普遍认为生成式 AI 是新游戏提交量激增的主要原因——2026 年 10 月的 Steam 新品节共收录 7240 款游戏，其中大量作品使用了 AI 技术。</p>
-<div class='meta'><span class='heat'>16 家报道</span><span>奇客 Solidot</span><span>12/1 15:43</span></div>
+<div class='meta'><span class='heat'>14 家报道</span><span>奇客 Solidot</span><span>12/1 15:43</span></div>
 </div></div>
 <div class='ev'><div class='rank'>09</div><div class='body'>
-<h4>Google 回应 Antigravity 用户账号封禁事件</h4>
-<p>Google 首席执行官 Sundar Pichai 在 X 平台公开回应用户账号被封禁事件，确认该账号的临时封锁源于自动化账号安全信号，与用户使用 Antigravity 产品无关。据被封禁用户 Noah 事后说明，其账号因一段时间未使用，同时激活了一份试用期赠礼，两项因素叠加触发了欺诈检测信号，导致账号被自动禁用；账号目前已解封，他强调通过 Google 账号使用 Antigravity 完全安全。Pichai 表示 Google 正在审视整个相关领域并寻求改进，将从次日起扩大 SMS 短信验证在此类场景中的应用，让更多用户无需等待人工支持即可在数秒内自行解决问题，并承诺后续会有更多改进措施。Noah 还透露，过去几周他与 DeepMind 团队就模型与产品问题保持沟通，团队对反馈态度积极且提供了大量帮助，他对 DeepMind 与 Antigravity 团队表示尊重，并希望此次事件的公开能够帮助其他遇到类似问题却缺乏沟通渠道的用户。</p>
-<div class='meta'><span class='heat'>16 家报道</span><span>Sundar Pichai</span><span>11/30 12:06</span></div>
+<h4>福特将终结在德国近一个世纪的汽车生产</h4>
+<p>美国汽车制造商福特宣布将于2028年年中全面关闭科隆尼尔工厂，终结其在德国长达百年的汽车生产历史，裁员2300人。该工厂于1931年投产，曾生产广受欢迎的福特Fiesta等车型。此次关厂将带来最高22亿美元（约17亿英镑）的一次性费用，也是继去年关闭生产福克斯车型的萨尔路易斯工厂之后的又一举措。福特欧洲总裁Jim Baumbick表示这是一个艰难的决定，并坦言再多的工厂努力也无法弥合公司在德国面临的成本差距。德国汽车业正承受来自更廉价中国竞争对手、需求疲软以及昂贵的电动化转型的多重压力：上周比亚迪在德国将电动车价格下调40%，大众也因重组可能导致多达10万个岗位流失而遭遇员工抗议。福特将保留萨尔路易斯的零部件工厂和科隆Merkenich园区，后者将成为其未来在德国的总部，并计划在2029年前推出五款新乘用车，其中两款小型电动车将由法国雷诺工厂代工，以期扭转欧洲颓势。十年前福特还是欧洲第四大畅销品牌，年销量超过100万辆，但去年销量已跌至42.6万辆，排名滑至第八位，落后于梅赛德斯-奔驰。</p>
+<div class='meta'><span class='heat'>12 家报道</span><span>卫报 World</span><span>12/1 20:54</span></div>
 </div></div>
 <div class='ev'><div class='rank'>10</div><div class='body'>
-<h4>福特将终结在德国近一个世纪的汽车生产</h4>
-<p>美国汽车制造商福特宣布将于2028年年中全面关闭科隆尼哈尔工厂，终结其在德国长达百年的汽车生产历史，裁员2300人。该工厂于1931年投产，曾生产广受欢迎的福特Fiesta等车型。此次关厂将带来最高22亿美元（约17亿英镑）的一次性费用，也是继去年关闭生产福克斯车型的萨尔路易斯工厂之后的又一举措。福特欧洲总裁Jim Baumbick表示这是一个艰难的决定，并坦言再多的工厂努力也无法弥合公司在德国面临的成本差距。德国汽车业正承受来自更廉价中国竞争对手、需求疲软以及昂贵的电动化转型的多重压力：上周比亚迪在德国将电动车价格下调40%，大众也因重组可能导致多达10万个岗位流失而遭遇员工抗议。福特将保留萨尔路易斯的零部件工厂和科隆Merkenich园区，后者将成为其未来在德国的总部，并计划在2029年前推出五款新乘用车，其中两款小型电动车将由法国雷诺工厂代工，以期扭转欧洲颓势。十年前福特还是欧洲第四大畅销品牌，年销量超过100万辆，但去年销量已跌至42.6万辆，排名滑至第八位，落后于梅赛德斯-奔驰。</p>
-<div class='meta'><span class='heat'>12 家报道</span><span>卫报 World</span><span>12/1 20:54</span></div>
+<h4>Google 回应 Antigravity 用户账号封禁事件</h4>
+<p>Google 首席执行官 Sundar Pichai 在 X 平台公开回应用户账号被封禁事件，确认该账号的临时封锁源于自动化账号安全信号，与用户使用 Antigravity 产品无关。据被封禁用户 Noah 事后说明，其账号因一段时间未使用，同时激活了一份试用期赠礼，两项因素叠加触发了欺诈检测信号，导致账号被自动禁用；账号目前已解封，他强调通过 Google 账号使用 Antigravity 完全安全。Pichai 表示 Google 正在审视整个相关领域并寻求改进，将从次日起扩大 SMS 短信验证在此类场景中的应用，让更多用户无需等待人工支持即可在数秒内自行解决问题，并承诺后续会有更多改进措施。Noah 还透露，过去几周他与 DeepMind 团队就模型与产品问题保持沟通，团队对反馈态度积极且提供了大量帮助，他对 DeepMind 与 Antigravity 团队表示尊重，并希望此次事件的公开能够帮助其他遇到类似问题却缺乏沟通渠道的用户。</p>
+<div class='meta'><span class='heat'>14 家报道</span><span>Sundar Pichai</span><span>11/30 12:06</span></div>
 </div></div>
 <div class='ev'><div class='rank'>11</div><div class='body'>
 <h4>Chris Van Hollen 称自己已握有“超过15票”，距参议院领袖选举仅数日</h4>
@@ -451,13 +456,13 @@ footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
 <div class='meta'><span class='heat'>12 家报道</span><span>卫报 World</span><span>11/30 02:35</span></div>
 </div></div>
 <div class='ev'><div class='rank'>12</div><div class='body'>
-<h4>Cursor 并入 Grok Build：xAI 统一编程产品品牌</h4>
-<p>xAI 官方宣布将旗下 AI 编程产品统一为 Grok Build 品牌：Cursor 整体并入后成为 Grok Build 的桌面应用，TUI 则作为配套终端产品，内置 Cursor 的 agent harness 并支持第三方模型。此次品牌整合的背景是 8 月 SpaceX 完成 Cursor 收购后，双方团队正式合并。官方同时交代了产品分工与 Agents Window 从零重写的细节，现有 Cursor 用户可据此评估自身工作流的迁移影响。这一动作意味着 Cursor 作为独立品牌逐步淡出，xAI 借此将编程工具链与 Grok 生态绑定，形成桌面端加终端的组合布局，属于 AI 编码产品整合的重要节点。</p>
-<div class='meta'><span class='heat'>15 家报道</span><span>Grok：News</span><span>11/30 08:00</span></div>
+<h4>亚马逊透露 AI 驱动的字处理和电子表格应用挑战微软</h4>
+<p>亚马逊宣布推出 AI 驱动的字处理软件 Quick Docs 和电子表格应用 Quick Sheets，直接挑战微软的 Word、Excel 和 PowerPoint。此举的背景是 Azure 营收占 AWS 营收的比例从两年前的 58% 升至如今的 72%。AWS 副总裁 Swami Sivasubramanian 透露，这些应用是在 AI 智能体辅助下开发的，将首先提供在线版本，并计划针对惠普设备推出原生版本。亚马逊与惠普合作，让较低需求的任务在 AI PC 上本地运行，更复杂的请求发送至云端，以降低运营成本。企业可免费为员工部署这些新应用，但员工须订阅 AWS Quick 才能使用；用户可将微软 Word、Excel 和 PowerPoint 文件导入亚马逊的对应应用，也能导出为微软文件格式。Quick Docs 将于 12 月开启预览，随后向更多用户开放；Quick Sheets 和 Quick Slides 则计划于 2027 年 1 月开启预览。</p>
+<div class='meta'><span class='heat'>12 家报道</span><span>奇客 Solidot</span><span>12/1 16:58</span></div>
 </div></div>
 </section>
 <footer>
-数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-03 09:00<br>
+数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-03 09:31<br>
 英文内容已自动译为中文；报道以原站为准。
 </footer>
 <a class='totop' href='#' aria-label='回到顶部'>↑</a>
