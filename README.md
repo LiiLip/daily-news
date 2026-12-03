@@ -14,8 +14,19 @@
 
 ## 访问
 
-- 最新一期：https://liilip.github.io/daily-news/
+- 每日简报：https://liilip.github.io/daily-news/
+- 实时快讯：https://liilip.github.io/daily-news/live/
 - 历史归档：`public/YYYY-MM-DD.html`
+
+## 快讯站（每 2 小时）
+
+除了每天早上的 20+20 条简报，另有一条轻量快讯线，跟进源站每 2 小时的滚动更新：
+
+- **频率**：北京时间 08:10 / 10:10 / … / 次日 06:10，每 2 小时重建一次页面
+- **内容**：AI Agent Space 最新 160 条，按小时分组的时间线，带分类、来源、时间与摘要
+- **增量标记**：对比上一次的 URL 清单（`public/live-seen.json`），本轮新增的条目加 `NEW` 与左侧红竖线
+- **推送**：只在**有新增**且处于 **08:00–22:00** 时推企业微信，每条一行「时间 + 分类 + 标题」，最多 12 条；夜里只更新页面不打扰
+- **幂等**：页面里的时间全部取自新闻时间而非运行时间，无新增时生成的 HTML 与上次完全一致，不产生空提交
 
 ## 添加到手机主屏幕
 
@@ -42,8 +53,15 @@ Service Worker 采用网络优先策略：在线时始终取最新一期，离�
 
 ```bash
 pip install -r requirements.txt
+
+# 每日简报
 python scripts/fetch_news.py /tmp/news.json
 NEWS_OUT_DIR=public python scripts/gen_html.py /tmp/news.json
+
+# 快讯
+python scripts/fetch_live.py /tmp/live.json
+NEWS_OUT_DIR=public python scripts/gen_live.py /tmp/live.json
+python scripts/notify_live.py public/live/_new.json   # 需 WEWORK_WEBHOOK
 ```
 
 ## 说明
