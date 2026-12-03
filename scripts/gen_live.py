@@ -248,9 +248,11 @@ window.addEventListener('scroll',function(){
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "/tmp/live.json"
     data = json.load(open(src, encoding="utf-8"))
-    out_dir = os.path.join(os.environ.get("NEWS_OUT_DIR", "public"), "live")
-    state_dir = os.environ.get("NEWS_OUT_DIR", "public")
+    base = os.environ.get("NEWS_OUT_DIR", "public")
+    out_dir = os.path.join(base, "live")
+    state_dir = os.environ.get("LIVE_STATE_DIR", "data")
     os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(state_dir, exist_ok=True)
 
     seen_path = os.path.join(state_dir, "live-seen.json")
     old = load_seen(seen_path)
@@ -269,7 +271,7 @@ def main():
 
     # 状态：保留最近 900 条，避免文件无限增长
     merged = list(OrderedDict.fromkeys(urls + sorted(old)))
-    json.dump({"updated": data.get("fetched_at"), "urls": merged[:900]},
+    json.dump({"updated": (items[0].get("time") if items else ""), "urls": merged[:900]},
               open(seen_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
     # 供推送使用：本轮新增的完整条目（只取最近 3 小时，防止补跑时推旧闻）
@@ -285,10 +287,10 @@ def main():
         except Exception:
             pass
         fresh_items.append(it)
+    new_path = os.environ.get("LIVE_NEW_PATH", "/tmp/live_new.json")
     json.dump({"fetched_at": data.get("fetched_at"), "first_run": first_run,
                "items": fresh_items[:12]},
-              open(os.path.join(out_dir, "_new.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
+              open(new_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     stats = {"html_bytes": len(doc.encode("utf-8")), "items": len(items),
              "today": len([x for x in items if (x.get("time") or "").startswith(
                  now.strftime("%Y-%m-%d"))]),
