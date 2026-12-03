@@ -63,6 +63,8 @@ a{color:inherit;text-decoration:none}
 .masthead .date-line{margin-top:10px;font-size:13px;color:var(--ink3);letter-spacing:.06em}
 .masthead .stat{margin-top:14px;display:flex;justify-content:center;gap:22px;font-size:12px;color:var(--ink3)}
 .masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
+.feed-link{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--accent);
+  border:1px solid #dcc9c4;border-radius:12px;padding:3px 11px;letter-spacing:.04em}
 
 /* 导航 */
 .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
@@ -200,6 +202,7 @@ def build(data):
     A("<div class='kicker'>Daily Brief</div>")
     A("<h1>%s · 周%s</h1>" % (date_cn, weekday))
     A("<div class='date-line'>国际新闻 × AI 观潮日报</div>")
+    A("<a class='feed-link' href='live/'>实时快讯 · 每 2 小时更新 →</a>")
     A("<div class='stat'><div><b>%d</b>国际</div><div><b>%d</b>AI 日报</div><div><b>%d</b>热门事件</div></div>" % (
         len(intl), len(items), len(events)))
     A("</header>")
