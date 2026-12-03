@@ -163,6 +163,8 @@ def build(data):
         except Exception:
             return d
 
+    fb = bool(daily.get("fallback"))
+    fb_src = daily.get("fallback_source") or ""
     ed_is_today = daily.get("is_today")
     if ed_is_today is None:
         ed_is_today = (ed_date == now.strftime("%Y-%m-%d"))
@@ -204,6 +206,10 @@ def build(data):
 
     # 数据新鲜度提示：源站未更新时明确告知，避免读者误以为是今天的内容
     warns = []
+    if fb and items:
+        warns.append("<div><b>今天的 AI 日报用了备用源</b>：AI观潮今日（%s）早报已标记发布但内容为空，"
+                     "自动改用 %s 的当日 AI 新闻补齐 %d 条，均带正文摘要与时间。</div>" % (
+                         now.strftime("%-m月%-d日"), fb_src, len(items)))
     if items and not ed_is_today:
         warns.append("<div><b>AI 日报用的是 %s%s</b>：AI观潮今日（%s）%s已标记发布但内容为空，"
                      "只能取到 %d 天前的期次，不是今天的新内容。</div>" % (
@@ -258,11 +264,18 @@ def build(data):
 
     # AI 日报
     A("<section class='sec' id='ai'>")
-    ai_title = "AI 观潮 · 今日%s" % edition if ed_is_today else "AI 观潮 · %s%s" % (
-        md_cn(ed_date), edition)
+    if fb:
+        ai_title = "AI 日报 · %s" % fb_src
+    elif ed_is_today:
+        ai_title = "AI 观潮 · 今日%s" % edition
+    else:
+        ai_title = "AI 观潮 · %s%s" % (md_cn(ed_date), edition)
     A("<div class='sec-head'><h2>%s</h2><em>%s</em></div>" % (
         ai_title, ed_date.replace("-", "/")))
-    if ed_is_today:
+    if fb:
+        A("<div class='sec-desc'>AI观潮当日早报为空，改用备用源 %s，共 %d 条当日 AI 新闻；"
+          "与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>" % (fb_src, len(items)))
+    elif ed_is_today:
         A("<div class='sec-desc'>当天%s共 %d 条，按站点分栏整理；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>" % (
             edition, len(items)))
     else:
@@ -280,7 +293,8 @@ def build(data):
         if it.get("summary"):
             A("<p>%s</p>" % esc(zh(it["summary"])))
         if it.get("source"):
-            A("<div class='src'>来源：%s</div>" % esc(it["source"]))
+            extra = (" · " + esc(it["time"])) if it.get("time") else ""
+            A("<div class='src'>来源：%s%s</div>" % (esc(it["source"]), extra))
         A("</div>")
     A("</section>")
 
