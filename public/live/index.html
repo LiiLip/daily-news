@@ -1,0 +1,1096 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="快讯">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>快讯 · 12月3日</title>
+<style>
+:root{
+  --paper:#f5f4f1; --card:#fff; --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#8a8580;
+  --line:#e2ded8; --accent:#9c3b2e; --accent-soft:#f3e9e6; --live:#b3402f;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.75;letter-spacing:.01em}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(56px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+
+.masthead{padding:26px 0 16px;border-bottom:2px solid var(--ink);text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--accent);text-transform:uppercase;
+  margin-bottom:9px;display:flex;align-items:center;justify-content:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--live);display:inline-block;
+  box-shadow:0 0 0 0 rgba(179,64,47,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(179,64,47,.45)}
+  70%{box-shadow:0 0 0 7px rgba(179,64,47,0)}100%{box-shadow:0 0 0 0 rgba(179,64,47,0)}}
+.masthead h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:29px;line-height:1.25;font-weight:700;letter-spacing:.06em}
+.masthead .date-line{margin-top:8px;font-size:12.5px;color:var(--ink3);letter-spacing:.04em}
+.masthead .stat{margin-top:13px;display:flex;justify-content:center;gap:24px;font-size:11.5px;color:var(--ink3)}
+.masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;
+  gap:6px;background:rgba(245,244,241,.95);backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);padding:9px 0;margin-bottom:2px}
+.fbtn{flex:none;font-size:12.5px;padding:5px 12px;border:1px solid var(--line);border-radius:14px;
+  background:transparent;color:var(--ink3);font-family:inherit;cursor:pointer}
+.fbtn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar .upd{margin-left:auto;font-size:11px;color:var(--ink3);letter-spacing:.02em}
+
+.day{margin-top:22px}
+.day-head{display:flex;align-items:baseline;gap:9px;border-bottom:1px solid var(--ink);padding-bottom:7px}
+.day-head h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:19px;font-weight:700}
+.day-head span{font-size:11.5px;color:var(--ink3);letter-spacing:.06em}
+.hour{margin-top:4px}
+.hour h3{margin:16px 0 0;font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:600;
+  display:flex;align-items:center;gap:9px}
+.hour h3:after{content:"";flex:1;height:1px;background:var(--line)}
+
+.it{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);position:relative}
+.it:last-child{border-bottom:none}
+.it .t{width:40px;flex:none;font-family:Georgia,serif;font-size:11.5px;color:#b3ada6;
+  padding-top:3px;letter-spacing:.02em}
+.it .c{flex:1;min-width:0}
+.it .meta{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.cat{font-size:10.5px;letter-spacing:.08em;padding:1.5px 6px;border-radius:2px;
+  background:#efece7;color:var(--ink2)}
+.cat.hot{background:var(--accent-soft);color:var(--accent)}
+.cat.tech{background:#e8eeee;color:#3c5c5c}
+.cat.cn{background:#f0eae4;color:#7a5a3a}
+.src{font-size:11px;color:var(--ink3)}
+.new{font-size:9.5px;letter-spacing:.1em;color:#fff;background:var(--live);padding:1px 4px;border-radius:2px}
+.it h4{margin:0;font-size:16px;line-height:1.5;font-weight:600}
+.it p{margin:5px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.7;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.it.fresh{background:linear-gradient(90deg,rgba(156,59,46,.045),transparent 60%);
+  box-shadow:inset 2px 0 0 var(--live);padding-left:9px;margin-left:-9px}
+.it.fresh h4{color:#7d2f24}
+
+.empty{padding:36px 0;text-align:center;color:var(--ink3);font-size:13px}
+.note{background:#efece7;border-radius:3px;padding:11px 13px;font-size:12.5px;color:var(--ink2);
+  margin:16px 0 0;line-height:1.7}
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));width:38px;height:38px;border-radius:50%;
+  background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30}
+.totop.show{opacity:1;pointer-events:auto}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink3);line-height:1.9;text-align:center}
+footer a{text-decoration:underline;text-underline-offset:2px}
+.tobrief{display:inline-block;margin-bottom:6px;font-size:12px;color:var(--accent);
+  border:1px solid #dcc9c4;border-radius:14px;padding:4px 12px}
+@media (max-width:400px){.masthead h1{font-size:25px}.it h4{font-size:15.5px}.bar .upd{display:none}}
+</style></head><body><div class='wrap'>
+<header class='masthead'>
+<div class='kicker'><span class='dot'></span>Live Feed</div>
+<h1>快讯</h1>
+<div class='date-line'>12月3日 周四 · 每 2 小时更新</div>
+<div class='stat'><div><b>160</b>收录</div><div><b>0</b>本轮新增</div><div><b>11:27</b>最新</div></div>
+</header>
+<div class='bar'>
+<button class='fbtn on' data-k='all'>全部</button>
+<button class='fbtn' data-k='tech'>科技</button>
+<button class='fbtn' data-k='hot'>要闻</button>
+<span class='upd'>最新 11:27</span>
+</div>
+<section class='day'>
+<div class='day-head'><h2>今天 · 12月3日</h2><span>最近 160 条</span></div>
+<div class='hour'><h3>11:00</h3>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/na-kamchatke-vertolet-vyvez-passazhirov-iz-podtoplennyh-tilichikov.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:27</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>在堪察加半岛，一架直升机将乘客带出被洪水淹没的蒂利奇基</h4>
+<p>在堪察加地区，一架直升机将 15 名乘客从堪察加半岛的蒂利奇基村运送到堪察加彼得巴甫洛夫斯克并返回。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-pfo/promzona-nizhnekamska-poluchila-povrezhdeniia-pri-atake-bpla-na-tatarstan.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:22</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>下卡姆斯克工业区在无人机袭击鞑靼斯坦期间受损</h4>
+<p>乌克兰武装部队昨晚对鞑靼斯坦发动大规模袭击，导致下卡姆斯克工业区遭到破坏。</p>
+</div></a>
+<a class='it' href='https://tass.ru/ekonomika/28379135' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:21</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>在朝鲜民主主义人民共和国，2026年成为自由经济区内投资的最佳年份</h4>
+<p>该地区经济发展部长德米特里·克拉斯诺夫表示，64家企业成为居民</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/us/politics/trump-calls-schumer.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>11:20</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>特朗普致电舒默，暗示新国会可能达成协议</h4>
+<p>总统在当选多数党领袖后致电参议员查克·舒默，讨论潜在的妥协领域，包括医疗保健和移民。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/boec-nemec-pod-artobstrelom-vsu-spas-zhizn-shesterym-ranenym-sosluzhivcam.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:17</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>一名德国战斗机在乌克兰武装部队的炮火下拯救了六名受伤同事的生命</h4>
+<p>一名呼号为涅梅特的俄罗斯军人在乌克兰武装部队的炮击中拯救了六名受伤战友的生命。他本人在接受塔斯社采访时谈到了这一点。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdC1NQzBjZUZNdXY3MG9WMW1mbVZTemJvX2kzeG5reU5TemhCTC1CTjJQUmFuRnAxV1gxU3V5RnBYZ3h0cVZndXlxSjM0ZWlOODgwa0xnMW1OcmtQeF9GaEZjaUw5akc2UkVKbHBuSExnWWR4Nk9UT3BZRUVaQjhuR3FqUzUybVkyanlOQWY4OHU1ZFRSSS0xZ3BmeWJTTmZYQ1NiLUhzeXNna0U?oc=5' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:16</div><div class='c'>
+<div class='meta'><span class='cat world'>国际</span><span class='src'>Washington Post World via Google News</span></div>
+<h4>基辅袭击造成 10 人死亡，另一座欧洲外交大楼受损</h4>
+<p>基辅袭击造成 10 人死亡，另一座欧洲外交大楼受损 - 华盛顿邮报</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-sibfo/omskij-sportsmen-ustanovil-tri-mirovyh-rekorda-po-stritliftingu.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:15</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>鄂木斯克运动员创下街头举重三项世界纪录</h4>
+<p>鄂木斯克居民阿列克谢·里亚博克利亚奇 (Alexey Ryaboklyach) 在街头举重比赛中创造了三项世界纪录，成为绝对的世界冠军。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/ai-chip-loan-worth-3-1-billion-stalls-despite-nvidia-backstop' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>11:14</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>尽管有英伟达的支持，价值 31 亿美元的 AI 芯片贷款仍被搁置</h4>
+<p>由英伟达公司支持的 31 亿美元芯片贷款在向贷方推销时遇到了障碍，推迟了此前被视为相对安全的债务的出售。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/byd-says-china-is-a-tough-gym-before-competing-abroad-video' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>11:12</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>比亚迪表示，在海外竞争之前，中国是一个“艰难的健身房”</h4>
+<p>比亚迪首席投资官李谦表示，中国竞争激烈的汽车市场是一次严峻的考验，可以增强比亚迪的全球竞争力。李说，比亚迪是少数在中国赚钱的汽车制造商之一，将这一地位归因于其技术领先、规模和不断改进的技术</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379123' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:11</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>房地产经纪人告诉谁最常成为住房欺诈的受害者</h4>
+<p>AREA 董事会成员 Grigory Ashikhmin 表示，首先，我们谈论的是 30-70 岁、拥有昂贵房地产的单身人士</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/business/trump-media-loans-coinbaise-blockchain.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:11</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>New York Times Business</span></div>
+<h4>为了偿还债务，特朗普媒体转向坚定的盟友：加密货币公司</h4>
+<p>Truth Social 的母公司表示，已从 Coinbase 和 Blockchain.com 获得 4.5 亿美元贷款</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/china-central-bank-chief-touts-sound-financing-for-nation-s-ai' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>11:11</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>Bloomberg Economics</span></div>
+<h4>中国央行行长表示为国家人工智能提供良好的融资</h4>
+<p>中国央行行长表示，随着人们对美国人工智能竞争对手带来的债务和金融市场风险的担忧加剧，中国的人工智能领军企业拥有相对健康的融资基础。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVnlGbllVcmFqaHI5VVJaeTVBamtaLTEzZlpMNEp2bmt4VWpCczV5VFpkV2FYLUp2bmFQc040LXFjOXBzbng4OTBsX0dnWlhzc1g0NGNxX2VNblQxS013YXZ3UnBlQWhlYmxlY1lfMVFYREhiRHFyMWVvTU95NE5qdF9xS3ZVZThQVVk5bzI4M2ROR3ZtSEdkaTl2QnRTcklybEQtVU1acXA?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>11:10</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>联邦法官限制 ICE 在马里兰州的无证逮捕</h4>
+<p>联邦法官限制 ICE 在马里兰州的无证逮捕 - 华盛顿邮报</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/v-zabajkale-pri-pozhare-pogib-66-letnij-muzhchina.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:09</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>一名 66 岁男子在外贝加尔地区火灾中丧生</h4>
+<p>据俄罗斯紧急情况部负责该地区的新闻部门报道，一名跨贝加尔湖居民在亚斯纳亚车站一所房屋的火灾中丧生。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/otkaz-ot-mehanizmov-gchp-mozhet-privesti-k-potere-do-29-trln-rublej-investicij.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:07</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>拒绝 PPP 机制可能导致高达 29 万亿卢布的投资损失</h4>
+<p>对于新的投资周期来说，重要的是不仅要吸引更多资金进入经济，还要为资金在项目之间的有效再分配创造条件。当一个设施达到运营阶段时，资金可以用于资助下一个投资目标。</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379105' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:06</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>专家扎尔科夫给出冬季行车建议</h4>
+<p>赛车运动硕士候选人特别建议，经验不足的驾驶员如果被困在雪中，应毫不犹豫地向其他道路使用者寻求帮助</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379097' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:05</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>动物学家西特尼科娃：生态管道的建设将有助于增加俄罗斯联邦的野牛数量</h4>
+<p>专家认为，多亏了他，俄罗斯中部的自由野牛种群才能与布良斯克森林自然保护区的牛群结合起来</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMivAFBVV95cUxNLTNlT0wxOUFJaHdTZGl2Vlo0cHBNdW1vak9YaDhGQmtMZ1NTNFhHRER1TU5RZGpnU1Z2X1VPaUxqMVFwUUQwTlVyTHJqTXFKRVlPWkV6MjVxZnREWGFSS25UMXRfQWpVMm5iLVRKX2lvenc1eEtuZ25NV1gxeUVHcXlWb21lQkJHX2pFNkVXeWd5TUcxTDlyZ19IekNxYURueTR6TkxraWJUWVd0ZjVzX0VQYmlUMGRzSGptQg?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>11:04</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>特朗普致电舒默祝贺他当选参议院多数党领袖</h4>
+<p>特朗普致电舒默祝贺他当选参议院多数党领袖 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://tass.ru/armiya-i-opk/28379109' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>11:03</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>Sever 组织一夜之间摧毁了乌克兰武装部队的四个机器人系统</h4>
+<p>俄罗斯武装部队士兵还消灭了一门155毫米M114榴弹炮和一个敌方火力组</p>
+</div></a>
+<a class='it' href='https://tass.ru/armiya-i-opk/28379115' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:02</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>副司令加里克报告乌克兰武装部队约10架大黄蜂无人机被击落</h4>
+<p>这名军人指出，俄罗斯战斗机摧毁了哈尔科夫地区的目标</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/astronom-sanakoev-obiasnil-pochemu-poiavliaiutsia-svetovye-stolby-zimoj.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:01</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>天文学家萨纳科耶夫解释了为什么光柱出现在冬天</h4>
+<p>大气中的急剧冷却和冰晶的形成会导致太阳两侧出现亮点以及彩色光柱。乌尔联邦大学教育天文台工程师弗拉迪伦·萨纳科耶夫向塔斯社讲述了此事。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/v-chite-13-chelovek-obvinili-v-hishchenii-84-millionov-rublej-matkapitala.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:01</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>在赤塔，13人被指控盗窃8400万卢布的产妇资金。</h4>
+<p>在赤塔，检察官办公室要求法院将一起涉及盗窃 8400 万卢布产妇资金的刑事案件的被告移送至殖民地。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/ko-dniu-neizvestnogo-soldata-poiskoviki-nazvali-cifru-najdennyh-bojcov.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:00</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>无名烈士日，搜索引擎公布了发现的战斗机数量</h4>
+<p>在俄罗斯，12 月 3 日被庆祝为无名战士日。这个日期是悲伤而庄严的。 60 年前，一名普通步兵在克里姆林宫围墙内找到了平静，而迄今为止，这里只埋葬着指挥官和政治人物。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/deputat-gd-voropaeva-mintrud-prorabotaet-izmeneniia-v-naznachenii-detskih-posobij.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:00</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>国家杜马副议员沃罗帕耶娃：劳动部将制定儿童福利分配的改革方案</h4>
+<p>俄罗斯劳动部将修改统一儿童福利的分配规则，以支持天才儿童的家庭。该主题请求的发起人、自民党国家杜马副议长玛丽亚·沃罗帕耶娃 (Maria Voropaeva) 参考该部的回应向 RG 报告了这一情况。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-cfo/shchelkunchik-k-novomu-godu-kak-popast-na-spektakl-v-gorodah-rossii-i-skolko-eto-stoit.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:00</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>新年《胡桃夹子》：如何前往俄罗斯城市观看演出以及费用是多少</h4>
+<p>找出这个假期可以在哪里观看《胡桃夹子》芭蕾舞剧。俄罗斯主要城市的演出、票价、演出的替代版本——冰上表演、交响乐演绎和马戏表演。</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28376869' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>11:00</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>红帐篷的遗产。破冰船如何向游客开放北极</h4>
+<p>俄罗斯于12月3日庆祝核动力破冰船队日。1959年的这一天，世界上第一艘核动力破冰船“列宁”号上升起了苏联国旗。如今，它永久停泊在摩尔曼斯克，是决定喜欢温暖的游客的主要景点之一</p>
+</div></a>
+</div>
+<div class='hour'><h3>10:00</h3>
+<a class='it' href='https://rg.ru/2026/12/03/ria-novosti-v-rf-zafiksirovana-samaia-nizkaia-bezrabotica-sredi-stran-g20.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:58</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>俄新社：俄罗斯失业率是G20国家中最低的</h4>
+<p>第三季度，俄罗斯的失业率是全球最大经济体中最低的。俄新社参考俄罗斯统计局的数据对此进行了报道。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMivwFBVV95cUxPZ3p5Yk9YdDNJTmtEUGNPX3EwX21Ec0ZOVzR4THk3cUZReERnNExUcmhBQ0NXdm9CTG5iQ0RGeV9SRWp4ZW9lcTVjNnV2QWFUOU1kNzcxWEFWbk9CbWNjdllUeGYxRU9JWnROa2EzVV9odEl3RldGNTRlb1ZQTG5KRnF3VVlQOXdJb2JWX19CNXhFZ3FaRUxEOXdNWGwza245X2RPY1lpRG4tanpTbGhCZXVkcUdMdmJsSDlGeFFoQQ?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>10:57</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>据称与黄仁勋有染的英伟达高管正在休假</h4>
+<p>据称与黄仁勋有染的英伟达高管正在休假 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://tass.ru/ekonomika/28379083' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:50</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>央行解释为什么人们有时不相信官方通胀</h4>
+<p>俄罗斯银行奥伦堡地区分行经理亚历山大·斯塔赫纽克指出，俄罗斯人经常通过他们最常购买的商品成本的变化来判断价格上涨。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/us-snubs-imf-world-bank-chiefs-from-trump-s-g20-leaders-summit' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:47</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>Bloomberg Economics</span></div>
+<h4>美国拒绝出席特朗普 G20 领导人峰会</h4>
+<p>特朗普政府将国际货币基金组织和世界银行的负责人排除在即将在佛罗里达州南部举行的二十国集团峰会之外，这打破了邀请这两个总部位于华盛顿的多边贷款机构领导人参加该论坛的长期惯例。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/nvidia-s-huang-vows-to-get-to-the-bottom-of-chip-diversion' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>10:46</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>英伟达黄仁勋誓言要“彻底查清”芯片转移问题</h4>
+<p>英伟达公司首席执行官黄仁勋表示，该芯片制造商“希望查清真相”，有报道称一家重要的亚洲客户将受限制的半导体转移到中国，并在国会公开听证会之前采取了更加合作的语气。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/teter-had-concerns-over-huang-s-return-as-ceo-us-lawmaker-says' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>10:46</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>美国议员称泰特对黄重任首席执行官表示担忧</h4>
+<p>据参加简报会的一位民主党议员称，英伟达公司总法律顾问蒂姆·泰特 (Tim Teter) 告诉美国众议院委员会领导人，他对黄仁勋重新担任首席执行官持保留态度。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/nvidia-hearing-adds-fuel-to-fire-for-china-hawks-video' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>10:38</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>英伟达听证会为中国鹰火上浇油</h4>
+<p>英伟达首席执行官黄仁勋在参议院银行委员会的露面可能会影响唐纳德·特朗普总统对这家芯片制造商的支持，并推动国会​​加强对中国人工智能硬件出口管制的努力。彭博经济研究公司的尼尔·托马斯 (Neil Thomas) 还提供了更多信息。 （来源：彭博社）</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379077' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:38</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>国家杜马提议仅允许折扣 5% 或以上的促销价格标签</h4>
+<p>国家杜马代表鲍里斯·切尔尼绍夫认为，折扣应根据卖家在可比条件下在同一商店提供相同产品的最低价格计算</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/newsletters/2026-12-03/india-share-sales-pick-up-despite-rbi-rate-hike-fears' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:38</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>尽管担心印度央行加息，印度股市销量仍有所回升</h4>
+<p>今年迄今为止，股票销售总额约为 360 亿美元，但距离 2024 年 450 亿美元的峰值仍差 90 亿美元。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-sibfo/v-kuzbasse-pacientu-peresadili-kozhu-golovy-chtoby-spasti-ot-redkoj-bolezni.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:37</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>在库兹巴斯，一名患者接受了头皮移植手术，以免受一种罕见疾病的困扰</h4>
+<p>库兹巴斯医生挽救了一名 20 岁男子的罕见疾病——霍夫曼破坏性毛囊炎。</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379071' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:36</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>来自蒙古的气旋可能会给西伯利亚带来12月的过量降雨</h4>
+<p>预报涉及哈卡斯、图瓦、伊尔库茨克地区以及克拉斯诺亚尔斯克边疆区中部和南部地区</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>10:36</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>立法者称，黄仁勋和英伟达律师 Tim Teter 提供了相互矛盾的信息</h4>
+<p>该公司首席执行官黄先生和总法律顾问蒂姆·泰特本周受到两个众议院委员会长达数小时的盘问。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQmlkZks3dzJSWGV2SzJOV0I0ZTdmZFFuN3U0Z3VEN2laV2RPMUJFSzR3cmVXaG1Yd181Zk9Jd0tsMm5KUUQ3Y2dHdFBFS1R0a2FkOUF1OFZSTlN6SmQxNmZzb2RRY2FwUjNRTVNuU1ZsMkR3cDVHRklSV2gyY2MwYmgyMjd4cDljdHRSdWkwNTdETEVNNEduV3AxZE1DUDI5SzZjSDRFQ1RhTWRZY1c3OTZId09aVWo0MDdpQk5kby1sRWRfSmJFRzUzSVA3MzdObFBrZQ?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>10:32</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>共和党人称英伟达首席律师没有解决对其出口的安全担忧</h4>
+<p>共和党人称英伟达首席律师未能解决对其出口的安全担忧 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://tass.ru/armiya-i-opk/28379073' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:31</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>无人机“Severa”击中了乌克兰武装部队的2400多个物体</h4>
+<p>该组织报告称，其中包括敌方无人机、车辆和军事装备的控制站。</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379069' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:30</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>特鲁特涅夫：俄罗斯联邦将创建志愿者和环保组织平台</h4>
+<p>俄罗斯联邦总统助理指出，对于年轻人的活动，将给予评分，这将提供更多的教育机会</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMizAFBVV95cUxPNUowVXNYNE11anlrc21JNkNSaWk1OVZpSXd3S1lkbjY0aEFxdG9yNi1rRFE2SEFpZ19RZUp5MTQ3VFE5WWtSaEE4b001RDlKZEtrZVl2VlJMaXV0Y1VZdjVoSlFvMjlXaVVEVkRJWDJrcGV4cTZncmxhUExnODNhdmt4cWhOUm1Ecm1taWpHamtwWUpvUFJhdmM1NjVOekoxdlFBTXpFM1o3ZFZVeFBxbUs1SGgzVnJWM0lSZWxDdjlGZ24zaGhfblFlZUY?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>10:29</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>司法部称学校必须与家长分享性别认同记录</h4>
+<p>司法部称学校必须与家长分享性别身份记录 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/samolet-ruhnul-na-dom-v-shtate-tehas-nachalsia-pozhar.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:29</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>福克斯：飞机撞向德克萨斯州一栋住宅楼并引发火灾</h4>
+<p>一架小型飞机坠毁在美国德克萨斯州达拉斯市的一所房屋上。福克斯新闻报道了这一消息。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/v-primore-nashli-podrostka-streliavshego-v-14-letniuiu-devochku-iz-pnevmatiki.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:29</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>滨海边疆区一名青少年被发现用气动枪射击一名 14 岁女孩的头部</h4>
+<p>滨海边疆区警方拘留了一名枪杀女孩的青少年。弹道检验奠定了气手枪的品牌</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/news/world/middle-east/article/3376649/riyadh-office-tower-damaged-4-injured-latest-houthi-missile-attack' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:26</div><div class='c'>
+<div class='meta'><span class='cat world'>国际</span><span class='src'>South China Morning Post World</span></div>
+<h4>利雅得办公楼在最近的胡塞导弹袭击中受损，4人受伤</h4>
+<p>沙特民防部门表示，在也门胡塞武装与伊朗结盟组织之间的战斗不断升级之际，周四早些时候，也门胡塞武装发射的一枚被拦截的导弹的弹片落在沙特首都利雅得的一座办公楼上，造成四人受伤。伤者包括两名沙特人</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMixAFBVV95cUxPdlNyT19RUy1zVHhGMjJnWFZCQWRDZ0syc2ZDX3hJMHdWMElLNHRES1lmVl9LeWx2dHowWk9FVGczMlI3NGx2cWlLaFpzVHFDYWVrTnQwQURMM2JOdFJOYV9WRXh4SlFGUURhb1JqNTlNbGlsOHVEZmVGY1g2U1hVSHJPaGNkQjgyOHZ6YkRlaGJ6UWVFa0FsY1F2U3gzS1hjdXMyMFYyLVZBQ0F4dkw3MUZWZzRmaTJxb1pQcW4wZkI4MGRQ?oc=5' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:26</div><div class='c'>
+<div class='meta'><span class='cat world'>国际</span><span class='src'>Washington Post World via Google News</span></div>
+<h4>黎巴嫩逮捕了在叙利亚拘留失踪记者奥斯汀·泰斯的前官员</h4>
+<p>黎巴嫩逮捕了在叙利亚拘留失踪记者奥斯汀·泰斯的前官员 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/-60-billion-money-manager-investcorp-on-japan-s-appeal-video' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:25</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>600 亿美元资金管理公司 Investcorp 就日本的上诉</h4>
+<p>Investcorp 是中东最大的另类资产管理公司之一，管理着超过 600 亿美元的资产，其执行主席穆罕默德·阿拉尔迪 (Mohammed Alardhi) 解释了日本为何对投资者有吸引力。他在 2026 年彭博投资东京大会上发表讲话。（来源：彭博社）</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTklhNGNTXzJNT2JIeE81NjgzN0FCZVJzYzZVTmZuUWt0NTE5LWpINklZMTZMZE4xX0RBZTBGZFNFQnY0MzVzRTNuano3NVY4UnIwelZMU05STHY4SUJVY2hJTHl0UkhpSmJ0RG1QM3QyZGVjcjBoNHlzcE40WFc0em5PTjJFSE5aMk1IYXNnc1RjNGtoZnpFSGk4TDFTY3N6NUZPc0hnNkZGMG9TbWZCalJCRmxrTUw5dUg0WC1FUThGQQ?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>10:20</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>德克萨斯州参议院向在洪水中丧生的神秘营辅导员授予肖像奖</h4>
+<p>得克萨斯州参议院向在洪水中丧生的神秘营辅导员授予肖像奖 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRWFXRE1lN09GaG1zelVxSVhhc2VTWlI3UEEya2Vfd2lpUF85cUdveHFFRk53UzZyV19md1AtYjVSd3RvaHVQTUVadkhLem5kTmdYSVVEQVBxYy1zRUloWnBMWWlSQkU0amZ0YXBrLXVFbl81cXRoZTMyaGR3d0MwVERUc05ORC1DUjBsNElLYVVIbi04VFc2YTMzZWNsN3l5a08wXzRuRVliQQ?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>10:20</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>中期选举将首次在国会带来耆那教代表</h4>
+<p>中期选举将首次在国会带来耆那教代表 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/nazvany-lekarstva-kotorye-nelzia-prinimat-voditeliam-pered-poezdkoj.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:18</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>驾驶员在出行前不应服用的指定药物</h4>
+<p>有一份完整的清单列出了驾驶员在出行前不应服用的药物。俄罗斯联邦公共控制和公民诉求委员会公共商会副主席叶夫根尼·马沙罗夫告诉俄新社，其中包括治疗咳嗽和感冒的药物。</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379065' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:16</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>内政部告知哪些信息绝对不能泄露</h4>
+<p>该部指出，其中包括网上银行密码、短信代码和CVV代码</p>
+</div></a>
+<a class='it' href='https://tass.ru/proisshestviya/28379063' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:14</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>七架乌克兰无人机在图拉地区被击落</h4>
+<p>州长德米特里·米利亚耶夫 (Dmitry Milyaev) 表示，没有人员受伤</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/zapasy-ischerpany-rubio-zaiavil-chto-nigde-v-mire-net-lishnih-raket-dlia-sistem-pvo.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:10</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>“储备已耗尽”：卢比奥解释为何世界防空导弹耗尽</h4>
+<p>世界上用于防空系统的拦截导弹储备已经耗尽。美国国务卿卢比奥在美国全国广播公司新闻台上这样表示。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/hong-kong-asset-manager-sees-shift-in-japan-investment-video' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:08</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>香港资产管理公司看到日本投资的转变</h4>
+<p>南方东英资产管理公司首席执行官陈鼎在彭博投资东京2026峰会期间表示，随着公司治理改革以及日本公司在人工智能相关行业的定位，日本已从战术投资转变为建设性市场机会。 （来源</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/vietnam-trade-surplus-narrows-as-us-trade-talks-hang-in-balance-inflation-slows' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:08</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>美国贸易谈判悬而未决、通胀放缓，越南贸易顺差收窄</h4>
+<p>越南的出口增幅为二十年来最大，进口激增，突显该国经济对贸易的依赖，因为该国寻求与美国达成协议并避免更高的关税。通胀放缓幅度远超预期。</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379049' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:08</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>分析人士发现，俄罗斯人认为哪些新年菜肴是劳动密集型的</h4>
+<p>根据在线零售商 Samokat 和 Rambler&amp;Co 控股媒体的一项研究，我们谈论的是肉冻鸭、果冻鸭和烤鸭。</p>
+</div></a>
+<a class='it' href='https://tass.ru/politika/28379057' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:07</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>联邦委员会将欧盟政客针对俄罗斯的行为比作秋千</h4>
+<p>联邦委员会国际事务委员会第一副主席阿列克谢·梅什科夫表示，他们要么宣布准备与莫斯科对话，要么拒绝双边接触</p>
+</div></a>
+<a class='it' href='https://tass.ru/obschestvo/28379027' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:06</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>库什纳祖父的小队在战争期间炸毁了一座桥梁，扰乱了德国的后勤</h4>
+<p>根据新格鲁多克历史和当地传说博物馆保存的一份文件，约瑟夫·贝尔科维奇的游击队中还包括美国总统特使拉亚·库什纳的祖母</p>
+</div></a>
+<a class='it' href='https://tass.ru/armiya-i-opk/28379055' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:05</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>阿加玛警官讲述了 Giatsint-B 炮组人员的工作</h4>
+<p>军方表示，在一年的时间里，武装分子拦截了坦克纵队并摧毁了乌克兰武装部队的控制中心</p>
+</div></a>
+<a class='it' href='https://tass.ru/nedvizhimost/28379051' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:05</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>房地产经纪人表示，鲁布廖夫卡的豪宅开始被紧凑型住房取代</h4>
+<p>豪华房地产机构协会的代表报告称，此类房屋的所有者通常是居住在两个国家或已离开俄罗斯联邦的公民</p>
+</div></a>
+<a class='it' href='https://tass.ru/armiya-i-opk/28379031' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:04</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>东方集团一天内击毁乌克兰武装部队61架无人机</h4>
+<p>俄罗斯武装部队士兵还消灭了17个敌方无人机控制中心</p>
+</div></a>
+<a class='it' href='https://tass.ru/mezhdunarodnaya-panorama/28379045' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:04</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>TASS</span></div>
+<h4>巴拉圭前总统夫妇被控非法集资</h4>
+<p>据调查人员称，圣地亚哥·佩纳低估了在亚松森建造房屋的成本，并在安排新住所时使用现金，以使非法获得的资金合法化并使其难以追查</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/news/world/united-states-canada/article/3376646/magnificent-masterpiece-trump-relishes-gifted-rug-bearing-his-face' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:03</div><div class='c'>
+<div class='meta'><span class='cat world'>国际</span><span class='src'>South China Morning Post World</span></div>
+<h4>“宏伟的杰作”：特朗普喜欢印有他头像的精美地毯</h4>
+<p>如今，美国总统唐纳德·特朗普脸上的笑容不止一种。这位以谄媚着称的领导人在一张超大的编织地毯上滔滔不绝地讲着，地毯上印着他的笑脸，这是来访的阿塞拜疆领导人送给他的。 “我要感谢你的伟大</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/malaysian-students-to-retake-major-exams-following-papers-leak' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:00</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>试卷泄露后马来西亚学生将重新参加主要考试</h4>
+<p>据当地媒体报道，马来西亚全国中学考试涉及超过 40 万名学生，在泄密后将要求重新参加六个科目的试卷。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/desantniki-otslezhivaiut-na-peredovoj-kazhdyj-shag-ukrainskih-boevikov.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:00</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>伞兵在前线追踪乌克兰武装分子的每一步</h4>
+<p>中央部队普斯科夫近卫空降部队的 FPV 无人机机组摧毁了北部军区第聂伯罗彼得罗夫斯克方向一个定居点内的一处乌克兰武装部队强化设施和人员。</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/business/china-business/article/3376639/how-buffetts-blockbuster-byd-and-petrochina-bets-shaped-generation-chinese-investors' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:00</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>South China Morning Post Business</span></div>
+<h4>巴菲特的重磅投资比亚迪和中石油如何塑造了一代中国投资者</h4>
+<p>沃伦·巴菲特通过押注比亚迪和中石油，为中国投资者留下了价值投资方法论的遗产，这些投资产生了数倍的回报，也提出了一个关于它们是否可以重复的悬而未决的问题。巴菲特的大规模投资帮助中国</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/pochemu-direktor-shkoly-iz-mahachkaly-reshil-ne-ostavatsia-v-storone-ot-svo.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>10:00</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>为什么马哈奇卡拉的学校校长决定不远离 SVO</h4>
+<p>负责军事政治工作的副营长，呼号为“爱国者”，在中央部队的一个编队中服役。在与俄罗斯联邦国防部签订合同之前，他曾担任马哈奇卡拉第49学校的校长。此外，他还是国际格斗运动大师和</p>
+</div></a>
+</div>
+<div class='hour'><h3>09:00</h3>
+<a class='it' href='https://www.nytimes.com/2026/12/02/us/politics/supreme-court-semiautomatic-rifles.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>09:59</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>最高法院似乎对禁止 AR-15 式步枪持怀疑态度</h4>
+<p>第二修正案的两个重大案例考验了州和地方法律的合宪性，其中包括桑迪胡克小学大规模枪击事件后通过的康涅狄格州法律。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/dayone-cuts-ties-with-megaspeed-unit-following-us-chip-curbs' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>09:59</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>英伟达芯片争议导致 DayOne 切断与 Megaspeed 的联系</h4>
+<p>DayOne Data Centers Ltd. 将终止与 Megaspeed International Pte 旗下子公司的合同，Megaspeed International Pte 是最新一家与这家围绕英伟达公司芯片走私争议的新加坡公司保持距离的计算公司。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/v-habarovskom-krae-predprinimatel-zaplatil-svyshe-10-mln-rub-za-porchu-zemli.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:53</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>在哈巴罗夫斯克边疆区，一位企业家用铅和汞污染了土壤</h4>
+<p>哈巴罗夫斯克边疆区已就土地损坏案件立案。一名个体户在霍尔村非法存放生产废料9700多平方米。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/nvidia-s-teter-contradicted-huang-lawmaker-says-video' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>09:52</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>立法者称英伟达泰特与黄相矛盾</h4>
+<p>美国众议院代表布莱恩·马斯特 (Brian Mast) 表示，英伟达总法律顾问蒂姆·泰特 (Tim Teter) 的闭门证词与首席执行官黄仁勋 (Jensen Huang) 关于公司决策和芯片转移的声明相矛盾。 （来源：彭博社）</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-pfo/ochevidcy-sniali-obstanovku-v-nizhnekamske-na-kotoryj-idet-ataka-bespilotnikov-vsu.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:48</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>目击者拍摄下卡姆斯克遭到乌克兰武装部队无人机袭击的情况</h4>
+<p>下卡姆斯克周四晚上遭受乌克兰武装部队无人机大规模袭击的视频出现在互联网上。它们由当地 MAX 频道“Svetly Nizhnekamsk”发布。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/v-primore-dvum-muzhchinam-grozit-do-8-let-lisheniia-svobody-za-sbyt-chastej-tigra.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:47</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>在滨海边疆区，两名男子因出售老虎器官而面临最高 8 年监禁</h4>
+<p>在滨海边疆区，一起非法销售东北虎器官的刑事案件已提交法院审理。据地区检察官办公室 Max-channel 报道，两名当地居民已被指控，将面临最高 8 年的监禁。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMivwFBVV95cUxPMEZnNGxBd0pONUlLOUwwdEJTTzd1ZURyelJJLUg3NnNIZTkwRkJRR3NDZHhzNUh1SkdlVHRzcU1xUFd1bWVMN0haLTNaY2txVTRuRkRrNFd1d2p0czMwOElhNzFpLXQ3SUFsUlY4XzRMM0JnbmZhck1WNVpVbVZGTTl6ODdHMGFIVzdEWmM3OEpMNzFlSTZ3bzR1UDJKU05nRF9CZC04WUVPRnV3V29vTW80X19YSTdjd19GR3J2UQ?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>09:46</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>白宫历史集团对他的改变保持沉默后，特朗普大肆宣传</h4>
+<p>白宫历史集团对他的改变保持沉默后，特朗普大肆宣传《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/investors-must-diversify-beyond-ai-trade-nuveen-cio-video' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>09:37</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>投资公司 Nuveen 首席信息官表示，投资者必须在人工智能贸易之外实现多元化</h4>
+<p>资产规模达数万亿美元的基金管理公司 Nuveen 的首席投资官 Saira Malik 表示，多元化现在至关重要，并预计 2027 年市场将继续保持韧性。她建议投资者在技术领域保持选择性，重点关注能够缓解人工智能相关瓶颈的公司。 （酸的</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/stala-izvestna-prichina-vzryva-i-dyma-v-centre-er-riiada.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:30</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>利雅得市中心爆炸和烟雾的原因已为人所知</h4>
+<p>沙特阿拉伯领导的联军拦截了也门胡塞武装向该国首都发射的弹道导弹。这是该联盟官方代表图尔基·马利基宣布的。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/zhitelnicu-primoria-moshenniki-lishili-avtomobilia-i-krupnoj-summy-deneg.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:23</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>滨海边疆区一居民被骗子抢走一辆车和一大笔钱</h4>
+<p>据该地区内务部 Max-channel 报道，滨海边疆区纳霍德卡市的一名居民被电话诈骗者以将储蓄转入“安全账户”为借口，剥夺了一大笔钱和一辆汽车。</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/us/politics/democrats-shutdown-fight-iran-war.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>09:20</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>民主党人冷静地结束有关取消伊朗战争资金的斗争</h4>
+<p>尽管该党团结一致结束冲突，但许多民主党参议员似乎不愿因切断战争资金的提议而迫使政府关门。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/big-take-the-future-of-berkshire-hathaway-and-buffett-s-billions' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:19</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>大观点：伯克希尔哈撒韦公司的未来和巴菲特的数十亿美元</h4>
+<p>传奇投资家兼首席执行官沃伦·巴菲特去世，享年 96 岁。他塑造了一代又一代的投资者，并为慈善事业留下了数十亿美元——而他的成年子女现在需要将这些资金分散出去。另外，伯克希尔哈撒韦公司接下来会发生什么。 （来源：彭博社）</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/news/asia/southeast-asia/article/3376640/elderly-malaysian-man-faces-10-years-jail-groping-us-tourist' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:10</div><div class='c'>
+<div class='meta'><span class='cat world'>亚洲</span><span class='src'>South China Morning Post Asia</span></div>
+<h4>马来西亚年长男子猥亵美国游客 面临最高10年监禁</h4>
+<p>一名马来西亚老年男子承认使用刑事武力意图侮辱一名美国女游客的谦虚，因此面临最高 10 年的监禁。 69 岁的林玉山 (Lim Yeok Shan) 在</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/v-primore-spasli-devochku-s-tiazheloj-travmoj-bedrennoj-arterii.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:09</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>一名股动脉严重受伤的女孩在滨海边疆区获救</h4>
+<p>据滨海边疆区纳霍德卡市卫生部 Max 频道报道，滨海边疆区纳霍德卡市一家医院的医生救出了一名股动脉严重受伤的女孩。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/na-kamchatke-iz-za-sejsmoaktivnosti-vyrosla-veroiatnost-shoda-lavin.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:07</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>在堪察加半岛，由于地震活动，发生雪崩的可能性增加</h4>
+<p>堪察加地区地震活动的增加增加了该地区的雪崩危险。堪察加水文气象局报告了这一情况。</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/news/china/military/article/3376594/new-compact-ballistic-missile-could-give-chinas-export-j-10-jets-major-boost' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:00</div><div class='c'>
+<div class='meta'><span class='cat cn'>中国</span><span class='src'>South China Morning Post China</span></div>
+<h4>新型紧凑型弹道导弹可能会给中国歼10喷气式飞机的出口带来重大推动</h4>
+<p>中国将于下周的珠海航展上推出似乎是战斗机发射的弹道导弹，用于出口，分析人士称，此举表明北京正在推动将其J-10喷气式飞机作为综合武器包的一部分而不是单独的飞机出售。照片于周二出现</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/india-s-rbi-set-for-a-second-consecutive-interest-rate-hike' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>09:00</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>印度储备银行将连续第二次加息</h4>
+<p>印度央行可能会在本周连续第二次会议加息，以遏制不断扩大的物价压力，投资者正在关注更大幅度的加息是否会提前结束紧缩周期。</p>
+</div></a>
+</div>
+<div class='hour'><h3>08:00</h3>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/alleged-chinese-spy-asked-huang-for-an-nvidia-job-lawmaker-says' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>08:55</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>立法者称，被指控的中国间谍向黄寻求英伟达的工作</h4>
+<p>美国众议员格雷戈里·米克斯 (Gregory Meeks) 援引英伟达总法律顾问的证词称，与英伟达公司有染的前 Megaspeed International 高管爱丽丝·黄 (Alice Huang) 曾向首席执行官提出政府关系工作的要求。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/monash-ivf-halts-trading-over-unauthorized-data-access' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:53</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>莫纳什 IVF 因“未经授权的数据访问”而停止交易</h4>
+<p>Monash IVF Group Ltd. 在意识到“重大未经授权的数据访问”后请求暂停交易，这是这家澳大利亚生殖保健先驱公司的最新挫折。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/nol-chempionstv-12-trenerov-ugroza-vyleta-chto-proishodit-s-velikim-miu.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:53</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>“零冠军，12位教练，降级威胁。”伟大的曼联发生了什么？</h4>
+<p>曼联遭遇联赛第三场失利，第13轮以1:2不敌纽卡斯尔联，继续处于降级区。这支伟大俱乐部的问题比看上去要深刻得多。</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/us/politics/nidal-hasan-execution-death-sentence.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>08:51</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>法院推翻了延迟处决胡德堡枪手尼达尔·哈桑的决定</h4>
+<p>前少校尼达尔·马利克·哈桑 (Nidal Malik Hasan) 因 2009 年在德克萨斯州胡德堡杀害 13 人而被定罪。美国公民自由联盟表示，计划向最高法院提出上诉。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMizAFBVV95cUxQSC1SS1FUTUY5NUhIZ3hKbWMzelBpeDJfYXJvRS1mMm4zRlAxOGpZRGdpSnVrQUtvYlQzcGpSTTdBQXVBa1hOejNsSlE2YS1nSzhVMHVERHMzUmI0bWJ0elRfRGZPY29iOEs0MGFKd1FuNk5aeTh0bmVOeFo1SFNDWE4za1UzeUd3cjBCb1pKdmsza204M2FydV8wYUdKUmNaVTVjX0FIRElReWpXZGx5UENUQ19acTkxaUhwZDNxM0VuRDBmSEhyeGhJcDQ?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>08:49</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>股票交易禁令、“梦想家”移民、食品券福利成为美国众议院民主党议程的首要议题</h4>
+<p>股票交易禁令、“梦想家”移民、食品券福利成为美国众议院民主党议程的首要议题 路透</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/triller-gaia-richi-zhena-i-pes-s-kamberbetchem-poluchil-dublirovannyj-trejler.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:46</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>盖·里奇与康伯巴奇合作的惊悚片《妻子与狗》获得配音预告片</h4>
+<p>本尼迪克特·康伯巴奇（《奇异博士》）在盖·里奇的《妻子与狗》（18 岁以上）的配音预告片中展示了他的格斗技巧。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/citigroup-says-s-p-500-to-climb-12-by-end-of-next-year-to-8-300' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:45</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>花旗集团表示标准普尔 500 指数到明年年底将上涨 12% 至 8,300 点</h4>
+<p>花旗集团 (Citigroup Inc.) 的 Scott Chronert 为标准普尔 500 指数设定了 2027 年年底目标为 8,300 点，他表示，即使盈利增长放缓，半导体股票仍有上涨空间，因为投资者已经消化了黯淡的前景。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/rossijskij-zhurnalist-akinchenko-zaderzhan-v-ssha.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:42</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>俄罗斯记者阿金琴科在美国被拘留：目前所知情况</h4>
+<p>俄罗斯记者米哈伊尔·阿金琴科在美国被拘留。俄罗斯驻华盛顿大使馆对此进行了报道。</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/opinion/warren-buffett-death.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>08:41</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>沃伦·巴菲特的投资理念</h4>
+<p>在华尔街的八年里，没有出现“新巴菲特”，也没有对策略或方法进行彻底改革。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTmU4aWk3VnMyQVBwYW9wQ1RMd28zaWtSYjZ4U0ZQVHFvV2pxclNRQUVQNEV6clc2cGM1a0lWQXhZZVhMQmR5OEtKMnBwdDlUWHM0elpYdlRHNzk1WDJwWVRVWHRpSlZjTURBRmtUYXBnb2c3THc1ZUdFZVdxNzVvdjFGRDlJTDFnV3BxT2h4WkttcFNsT3hqaHJ2dGJQTEQ4Uk9ya1dCYjI5OHZSSzdZY213MDBzVTVfNWhqMGRCd3lKdVVvbGdlRVRxdXhGTkx2OG9R?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>08:40</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>据 The Information 报道，特斯拉因内存带宽问题而废弃 AI4.5 芯片</h4>
+<p>据 The Information 报道，特斯拉因内存带宽问题而废弃 AI4.5 芯片 路透</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/japan-s-katayama-declines-to-comment-on-possible-bessent-talks' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:39</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>Bloomberg Economics</span></div>
+<h4>日本官员誓言将在日元问题上与美国保持协调</h4>
+<p>日本首席政府发言人表示，在日元兑美元汇率突破160的关键心理水平后，日本将在货币问题上继续与美国协调。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/v-zabajkale-iz-pozhara-spasli-chetyreh-chelovek.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:39</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>外贝加尔地区发生火灾，四人被救出</h4>
+<p>据俄罗斯该地区紧急情况部报告，消防员在跨贝加尔地区克拉斯诺卡缅斯克市的火灾中救出了四人。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/cheburashka-obojdetsia-predprinimateliu-s-kamchatki-v-50-tysiach-rublej.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:28</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>Cheburashka将花费堪察加半岛企业家5万卢布</h4>
+<p>据堪察加地区法院新闻处报道，Soyuzmultfilm 向一名堪察加企业家索要 5 万卢布，因为他出售了带有 Cheburashka 的钥匙链。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/sahalinskaia-oblast-stala-liderom-inkliuzivnosti-v-rossii.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:26</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>萨哈林地区已成为俄罗斯包容性的领先者</h4>
+<p>萨哈林地区新闻部门告诉 RG，该地区已成为俄罗斯包容性的领先者。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/bloomberg-ceny-na-elektroenergiiu-v-evrope-vzleteli-do-maksimuma-s-2022-goda.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:24</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>彭博社：欧洲电价飙升至2022年以来最高</h4>
+<p>欧洲电价大幅上涨。彭博社对此进行了报道，指出电力价格上涨幅度最大，尤其是在德国和英国。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/wp-tramp-hochet-uvolit-hegseta-i-aktivno-obsuzhdaet-dannyj-vopros-s-okruzheniem.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:20</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>WP：特朗普想解雇赫格斯并正在与周围人积极讨论这个问题</h4>
+<p>美国总统唐纳德·特朗普正在与他的核心圈子讨论任命谁代替皮特·赫格斯担任五角大楼负责人。 《华盛顿邮报》援引消息来源对此进行了报道。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/kim-jong-un-heads-home-after-state-visit-to-china-yonhap-says' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:19</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>韩联社称金正恩对中国进行国事访问后回国</h4>
+<p>朝鲜领导人金正恩似乎正在结束对中国的首次国事访问后回国，访问期间他与习近平主席举行了会谈，旨在加强两个邻国之间的关系。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/wynn-ross-get-doj-backing-in-challenge-to-ny-pied-a-terre-tax' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:17</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>美国支持永利和罗斯挑战纽约临时住所税</h4>
+<p>赌场巨头史蒂夫·韦恩和美国前商务部长威尔伯·罗斯在针对纽约备受争议的第二套房新税提起的诉讼中得到了美国司法部的支持。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/gold-holds-gain-after-soft-us-jobs-data-eases-downward-pressure' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>08:13</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>由于对人工智能持谨慎态度的交易员关注就业数据，黄金保持上涨</h4>
+<p>在人工智能股票反弹停滞后，交易者转向长期资产，同时展望将影响货币政策的美国就业数据，黄金保持上涨。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/bank-of-canada-too-hawkish-as-tariffs-hit-rbc-s-lascelles-says' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:10</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>加拿大皇家银行的拉塞尔斯表示，加拿大央行在关税打击下过于鹰派</h4>
+<p>加拿大皇家银行全球资产管理首席经济学家埃里克·拉塞莱斯 (Eric Lascelles) 表示，在加拿大央行 2026 年最终利率决定前一周，由于面临美国关税的经济疲软迹象，加拿大央行正在“略高于所需水平”加息。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/balance-of-power-late-edition-12-02-2026-video' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:07</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>黄在作证期间突然拜访 GTC</h4>
+<p>《权力平衡：后期版》聚焦于政治与全球商业的交叉点。在今天的节目中，加州众议员 Brad Sherman（民主党）、纽约州众议员 Nick LaLota、麦凯恩研究所执行董事 Evelyn Farkas、Fortius 全球政治传播副总裁 Hannah Muldavin、Rising Communications</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>08:04</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>OpenAI 推翻了削减 SpaceX 旗下 Grok Build 对其模型访问权限的计划</h4>
+<p>OpenAI 撤销了切断 SpaceX 旗下 Grok Build 对其模型访问权限的计划 - 知乎</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-03/canadian-banks-report-strong-earnings-video' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:02</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>加拿大银行报告强劲盈利</h4>
+<p>加拿大银行继续提交强劲的盈利报告。彭博新闻社的加拿大财经记者 Christine Dobby 在多伦多 Bay Street Edition Live 上谈论了该行业的前景，这是 Bloomberg.com 订阅者的独家活动。 （来源：彭博社）</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/farage-sets-up-scrap-for-dominance-of-right-on-badenoch-s-turf' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:01</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>法拉奇为巴德诺克地盘上的右派统治发起废止</h4>
+<p>奈杰尔·法拉奇领导的英国改革党寻求恢复对英国政治右翼的主导地位，它正在保守党领袖凯米·巴德诺克自己的选区上演一场选举噱头。</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/week-asia/people/article/3376621/singapores-seniors-living-alone-double-number-concerns-mount-over-undiscovered-deaths' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:00</div><div class='c'>
+<div class='meta'><span class='cat world'>亚洲</span><span class='src'>South China Morning Post Asia</span></div>
+<h4>随着新加坡独居老年人数量增加一倍，人们对未发现的死亡事件的担忧日益加剧</h4>
+<p>退休仓库工人洪保林 (Ang Poh Lim) 在他的两居室出租公寓里过夜，一手拿着香烟，另一手拿着一罐啤酒看新闻。这位72岁的老人从未结过婚，也没有孩子，自从大约二十年前父母去世以来，他一直独自生活在新加坡中部</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/business/banking-finance/article/3376585/mpfa-boss-set-retire-next-year-focus-acting-career-sources' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:00</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>South China Morning Post Business</span></div>
+<h4>积金局老板明年退休专注演艺事业：消息人士</h4>
+<p>据多位消息人士透露，香港养老金监管机构董事总经理即将退休，以追求成为舞台演员的梦想，而该机构的主席将把任期至少延长一年，以确保顺利过渡。郑恩赐，强制执行董事</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/china-bond-redemption-drives-fund-losses-record-etf-outflows' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:00</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>中国债券赎回导致基金损失，ETF资金流出创纪录</h4>
+<p>中国公司债券的抛售引发了一些基金创纪录的赎回，令财富管理行业感到不安。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-03/singapore-swap-rate-gap-will-narrow-from-record-strategists-say' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>08:00</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>策略师表示，新加坡掉期利率差距将创历史新高</h4>
+<p>策略师表示，由于国内流动性趋紧和信贷增长稳健给当地借贷成本带来上行压力，新加坡的掉期利率有望从相对于美国同行的历史低点上升。</p>
+</div></a>
+</div>
+<div class='hour'><h3>07:00</h3>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/farkas-nvidia-scandal-exposes-export-control-failure-video' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:59</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>Farkas：英伟达丑闻暴露了更广泛的出口管制失败</h4>
+<p>麦凯恩研究所执行主任、负责俄罗斯、乌克兰和欧亚大陆事务的前副助理国防部长伊芙琳·法卡斯警告说，俄罗斯对伊朗导弹计划的援助以及涉嫌在欧洲的破坏行动对美国国家安全构成威胁。 Farkas 表示英伟达C</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/rep-lalota-scrutiny-could-spur-new-chip-restrictions-video' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:57</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>众议员 LaLota：英伟达审查可能会引发新的芯片限制</h4>
+<p>纽约共和党众议员尼克·拉洛塔 (Nick LaLota) 表示，对英伟达首席执行官黄仁勋 (Jensen Huang) 的审查可能会赢得国会两党的支持，以加强对中国先进芯片出口的限制。众议员拉洛塔还讨论了进一步举行国会听证会的可能性、国防授权</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/rep-sherman-slams-huang-predicts-congress-will-pass-cr-video' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:57</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>众议员谢尔曼猛烈抨击黄，预测国会将通过 CR</h4>
+<p>加利福尼亚州民主党代表布拉德·谢尔曼表示，他预计国会将通过一项持续决议，但怀疑国防授权法案能否在本月获得国会批准。众议员谢尔曼还严厉批评英伟达首席执行官黄仁勋，指责他阻止立法收紧</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/glava-minenergo-ssha-otvetil-na-vopros-o-vliianii-dizelia-iz-rf-na-ceny-v-mire.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:55</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>美国能源部部长赖特回答有关俄罗斯联邦柴油对全球价格影响的问题</h4>
+<p>俄罗斯向世界市场供应柴油导致美国燃油价格下降。这是美国能源部长克里斯·赖特表示的。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-02/japan-real-estate-slump-makes-beaten-down-sector-look-cheap' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:52</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>Bloomberg Economics</span></div>
+<h4>日本房地产股在暴跌后资产价值看起来很便宜</h4>
+<p>日本房地产股有望受益，因为考虑到其持有的房地产价值和强劲的盈利，过度下跌使得该国表现最差的行业之一看起来很便宜。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTFF3dGR5YnB6Wk0zbUdRRGFEU1lzWm12bzRpQzUyN3Rwb0NObElzSUtiX0t1cDZCVjc4eFpfVGRvdHBBOGF6Mmdsb0hfbVV3NGh6c2JtQVlvazl6Rk1nZE43cmxtSUN0OEZpb2hfc2plNjh0RmZQcGRiWTFHWjlMN1IycldJci12MmhpR2VOUWNYbWU0aFc4OEJ3R0U3ZEpjd29oc0pPaWpDbno2TlRHbks0alFVNUQ1dncw?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:49</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>俄罗斯无人机袭击导致乐团成员死亡，乌克兰歌剧院暂停活动</h4>
+<p>俄罗斯无人机袭击导致乐团成员死亡，乌克兰歌剧院暂停活动 路透</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/v-ahmate-zaiavili-chto-vsu-nachali-stiagivat-rezervy-na-sumskoe-napravlenie.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:49</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>艾哈迈德表示，乌克兰武装部队已开始为苏梅方向抽调预备队</h4>
+<p>乌克兰指挥部正在苏梅方向抽调预备队，以减缓俄军的前进速度。俄罗斯国防部呼号为“艾德”的特种部队“艾哈迈特”情报负责人向塔斯社透露了此事。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-dfo/u-beregov-severnyh-kuril-proizoshlo-zemletriasenie-magnitudoj-55.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:40</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>千岛群岛北部海域发生里氏5.5级地震</h4>
+<p>俄罗斯科学院联合地球科学联邦研究中心萨哈林分院向RG报告称，千岛群岛北部海岸发生里氏5.5级地震。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNWk1Qi1ybDlaQURqRWYtbTI2NWdyNGRtN09hUGtoTjVjckExR0d4VklGc0hIbEZLMTFVbTdUREptS2NNLWNZUUhJVFZLaEtzOXY5SE9jQUdZU1c0MGg2Ymk4TndpWFR5NjRKS2E0UWZ6M25ZbDJ2RHNlWkdrZ2M2Y19EZW5mbnBSQ0dGTkZrVENCM0FwUkFUdHAxMjUzQXFRUEZaTlQzRkVRUQ?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:37</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>营收预测弱于预期 Salesforce 股价下跌</h4>
+<p>营收预测弱于预期 Salesforce 股价下跌 路透</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reg-pfo/nachalas-massirovannaia-ataka-bespilotnikov-vsu-na-nizhnekamsk-v-tatarstane.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:34</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>乌克兰武装部队无人机对鞑靼斯坦下卡姆斯克的大规模袭击已经开始</h4>
+<p>乌克兰武装部队无人机目前正试图攻击鞑靼斯坦共和国的下卡姆斯克市。市长拉德米尔·别利亚耶夫向 MAX 报告了这一情况。</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/world/europe/silver-tureen-christies-record-sale.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:30</div><div class='c'>
+<div class='meta'><span class='cat world'>国际</span><span class='src'>New York Times World</span></div>
+<h4>佳士得称，一枚银盖碗以近 1600 万美元成交，创纪录</h4>
+<p>该碗制作于 1730 年代，重约 44 磅，成交价是拍卖行预期的两倍多。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMioAFBVV95cUxOMHNOZ2huOU5LSDN2dkdNTG1MVmRieFhfOFNOLWtUMFlnRHFIYlE4eEpobVZ5dG9ZZkZmUGFsZXRkeUdPakJFTDFUTFZmUXBjcnN0UGdZdGxCcmp5aWt5ZGU0YXpVUldRVUFlVVlPVWp6eEdyLWlXeWZ4dG9HWWNVd0JCT0ZUbndVaWlTMlV4LVVOb0JoYllrZFJ1VEdMSEFi?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:29</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>拦截的胡塞导弹弹片击中利雅得办公楼，造成四人受伤</h4>
+<p>拦截的胡塞武装导弹弹片击中利雅得办公楼，四人受伤 - 路透中文网</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/well/eat/ultraprocessed-foods-definition-rfk-jr.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:27</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>特朗普政府提出超加工食品的第一个定义</h4>
+<p>联邦官员发布了可用于监管超加工食品的新定义，以及改革学校午餐的计划。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/reuters-vzryv-progremel-v-er-riiade-nad-centrom-goroda-viden-dym.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:25</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>路透社：利雅得发生爆炸，市中心上空可见烟雾</h4>
+<p>沙特阿拉伯首都发生强烈爆炸。这是路透社参考目击者报道的。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMirgFBVV95cUxQMWc5bkVxZmh2aE1xMkU1NzFwUTl3Q2R1ZHZ6anEzZmFIWDdyMjB3X01sY3pYTXQzWkw4TTYxUzJOdXUyOFppY1BnMU5zNXhmUXpfcnYtX2d1RHRLVFdteWxPUF9pbnhaY21NMFVORHhTUGJwRkRNbU1HZ3VEekp0M1lXWXI5bHhSN3k1RFNVRGdjbld4VHRIQlJPS3JWWE42dEJEdG9XT25OTG9VYnc?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:25</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>众议员阿亚娜·普莱斯利因“头痛”而出院</h4>
+<p>众议员阿亚娜·普莱斯利 (Ayanna Pressley) 因“头痛”而出院</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/investors-should-not-succumb-to-emotion-lascelles-says-video' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>07:22</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>拉塞尔斯表示，加拿大皇家银行对人工智能前景感到满意</h4>
+<p>加拿大皇家银行财富管理公司首席经济学家埃里克·拉塞莱斯 (Eric Lascelles) 谈论了近期市场波动以及人工智能如何影响投资者。他在多伦多湾街版现场与彭博社的克里斯汀·多比进行了交谈。 （来源：彭博社）</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-02/greer-says-g-20-is-a-window-for-trade-pacts-with-canada-mexico' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:22</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>格里尔称二十国集团是与加拿大、墨西哥签订贸易协定的窗口</h4>
+<p>美国贸易代表杰米森·格里尔表示，即将举行的二十国集团峰会为与加拿大和墨西哥达成临时贸易协议提供了一个“窗口”，但任何重要协议之后都可能会进行更多技术性谈判。</p>
+</div></a>
+<a class='it' href='https://rg.ru/2026/12/03/merkuris-rasskazal-kak-zelenskij-otnesetsia-k-peregovoram-po-ukraine-bez-evropy.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:22</div><div class='c'>
+<div class='meta'><span class='cat world'>俄罗斯</span><span class='src'>Rossiyskaya Gazeta</span></div>
+<h4>梅尔库里斯讲述了泽连斯基将如何在没有欧洲的情况下进行乌克兰谈判</h4>
+<p>如果欧洲人不被允许参加，弗拉基米尔·泽连斯基可能不想参加与俄罗斯的乌克兰谈判。英国军事分析家亚历山大·默库里斯在 YouTube 频道上表达了这一观点。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/businessweek-daily-podcast-nvidia-pressed-on-chip-curbs-video' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:21</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>彭博商业周刊每日播客：英伟达面临芯片限制</h4>
+<p>塑造全球经济的人员、公司和趋势。每天在 YouTube 上观看 Carol 和 Tim 的直播：http://bit.ly/3vTiACF 在今天的节目中：Mike Shepard，彭博新闻科技与战略行业高级编辑 Josh Wingrove，彭博新闻华盛顿记者兼高级白宫记者</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:15</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>New York Times Business</span></div>
+<h4>特朗普表示支持，卢特尼克计划就英伟达作证</h4>
+<p>商务部长霍华德·卢特尼克将于 12 月 17 日在参议院委员会宣誓作证，但闭门作证，推翻了之前的拒绝。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiwAFBVV95cUxOenkxb3FYTU9Ddk1lVWdVWjhDVEpIRjhSb2drbmEwZEJOaUVUN2FSN09nbnhhYk13TGRBR0tzNl95bS0yS1JuZzVLYUh0NEFYZEZIUWZnS3JRNm1sN2JRb3BmbHFDSGc5WlFVZzhvSTFoV1dmMXFOR0xWM1A2aVFfZVUyTllqSzFWa01fbzRkeFF2UmxJdnd0VkJGS2hlekFEclNDdk9ucWVDbEcwTjdQbmlXZVFsa2phbXdRVy0tcG0?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:13</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>特朗普批准叙利亚接受美国军事援助，这是实现关系正常化的最新一步</h4>
+<p>特朗普批准叙利亚接受美国军事援助，这是实现关系正常化的最新一步 路透</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/us/omaha-warren-buffett.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:12</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>奥马哈铭记沃伦·巴菲特的卑微生活和遗产</h4>
+<p>这位亿万富翁在他的家乡因经常光顾牛排馆、享用冰雪皇后，甚至出现在附近的生日聚会而闻名。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMipAFBVV95cUxPWXJCNmdudDlvenFpVVo4dnJCU0tfTHpHOVB0OFNYUDJacEtuWFhMSExMWEc2SHd0T2pVZmhUcXZOU1pWWFlMSlZhbjhzSEdtQ1Rld240Q1VySHIyaDVkUGlKX1RGLVFqV1JFblNhdTJZRGxheEFkWEx0Zkk2WG1RVFNQRHpZUEV3SkktSnlPSTJNQ1FqWG0zYUctd0JzN2JxQVJpcQ?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:12</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>FTC 和各州提起诉讼，阻止 Cintas 以 55 亿美元收购制服竞争对手 UniFirst</h4>
+<p>FTC 和各州提起诉讼，阻止 Cintas 以 55 亿美元收购制服竞争对手 UniFirst 路透</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZW5idEI1SDNjT0tSbXlDakpzamE0SlhyZEM0c1VaZTY1TW9EVTE3MGlWSlM0Yzc2UWpSOC1HWXVHNDhoNWxycG5Qcmp4cWtVbXNwTXYtT3oyaXdvU0N0VHVTd1d1dC0tbGtZLWpfY2NMWmN3Y1JUT282SkpyY29vVlc3b0VWWWhOSmlQVnpRLXF6NUVxWkZlazhQSlJjcWZMX2NTNi1OVzNZVEtaMk1oRHFqSS1pUGtKTFlSOElfSWF2TTZiUDRGTA?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:10</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>波切蒂诺成为105年来第一位在联赛开场三场比赛都失利的曼联主帅</h4>
+<p>波切蒂诺成为105年来第一位在联赛开场三场比赛都失利的曼联主帅 - 知乎</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/video/world/europe/100000011320902/the-aftermath-of-a-strike-in-central-kyiv.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:08</div><div class='c'>
+<div class='meta'><span class='cat world'>国际</span><span class='src'>New York Times World</span></div>
+<h4>基辅市中心罢工的后果</h4>
+<p>近几个月来，在俄罗斯对乌克兰基辅的袭击愈演愈烈之际，首都基辅的正中心发生了两次袭击，这个地区长期以来被认为是相对安全的，对餐馆和地标建筑林立的繁忙街道造成了严重破坏。对首都基辅及其郊区的袭击造成</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/01/business/trump-accounts-dell-money.html' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:05</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>New York Times Business</span></div>
+<h4>数以百万计的特朗普儿童账户无人认领，但已经在筹集资金</h4>
+<p>据特朗普政府称，儿童储蓄工具也称为 530A 账户，已累计积累 90 亿美元。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-02/latest-oil-market-news-and-analysis-for-dec-3' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:03</div><div class='c'>
+<div class='meta'><span class='cat biz'>市场</span><span class='src'>Bloomberg Markets</span></div>
+<h4>12 月 3 日最新石油市场新闻和分析</h4>
+<p>由于对美国和伊朗之间霍尔木兹海峡冲突升级的担忧，油价连续两天上涨。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-02/australia-power-prices-may-rise-20-by-2036-if-renewables-stall' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:03</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>Bloomberg Economics</span></div>
+<h4>如果可再生能源滞后，澳大利亚电价到 2036 年可能上涨 20%</h4>
+<p>如果可再生能源、存储和传输的延迟导致电网供应短缺，因为需求增加和老化燃煤电厂退役，澳大利亚电价可能在十年内上涨 20%。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMitgFBVV95cUxQUTE1Yzl3M2VZaDdiZHQ1U1Z0YnJWVW5xbXNuNi04cENxRWpFV1dVenN0Vy1pOWpjUWtKeHpsbDhna1Q2VmZWajlGeHFmcXU5VXJtZ1FvX1hhd2ZUZTloSmVKcXVrYlVadGc4NDA4a2ZsMkZPUGFwc3ZIblFhUFk4TThVWVB4ZXhEdWhoZ2xxQk9KQl9HZUJTUERnV0c2YXg2Smt2WGdHNnNEWmZwZ1Fnb2pUTFhpZw?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:01</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>沃伦·巴菲特去世后，格雷格·阿贝尔在伯克希尔独自一人</h4>
+<p>沃伦·巴菲特去世后，格雷格·阿贝尔在伯克希尔独自一人 路透</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/news/world/united-states-canada/article/3376636/fort-hood-gunman-nidal-hasans-execution-can-proceed-us-appeal-court-rules' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:01</div><div class='c'>
+<div class='meta'><span class='cat world'>国际</span><span class='src'>South China Morning Post World</span></div>
+<h4>美国上诉法院裁定胡德堡枪手尼达尔·哈桑的处决可以继续进行</h4>
+<p>美国联邦上诉法院周三再次为前陆军少校尼达尔·哈桑 (Nidal Hasan) 在 2009 年胡德堡致命袭击事件中被行刑队处决扫清了道路，推翻了法官的命令，该命令阻止了美军数十年来的首次预定处决。目前尚不清楚军方是否可以</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-02/ai-to-create-millions-of-jobs-but-many-workers-risk-losing-out-wef-says' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:01</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>Bloomberg Economics</span></div>
+<h4>世界经济论坛称人工智能将创造数百万个就业机会，但许多工人面临失业风险</h4>
+<p>世界经济论坛表示，人工智能将在未来五年内创造数百万个就业岗位，尽管许多职位消失的工人可能很难找到新的就业机会。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiugFBVV95cUxQTE1NTXA5SWczTWNnUTRfdGFkZ05zYWQ2bmtMTjlYTlQ4TUY5VHpsWk92blFacFFlN3hVQ0gwVXNnQTNlU2ROWFUycTNHbUJ5bjJnTHQ3R2ZyQUpKZmRIa2lDSmY4SDhmSmc1d19VMkFxeEw0ZXljRm5kd21teE1ZWG1OQlFDM1NwZDJ6QWRjOHc3WVZ1djN5Nm95TncwVHNHOEc2S2N4MDRrY1BsVndESnBvNHpiRzV0Zmc?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:00</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>谈判代表表示，加拿大认真对待特朗普征收新关税的威胁</h4>
+<p>谈判代表称加拿大认真对待特朗普征收新关税的威胁 路透</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMi1AFBVV95cUxQRGtkWWxfUnBWcHluOWV3Y1Y3VUdocXJXb0NzZUNfRFF6RFdqcFRYRW9XZjhnc2kxSkdmeDBIdmFfeFZSbmdESjQzOUdjZGdDR05BUjlLX0tLeUpTeUVnVXBfSXV3b3FDdjhhLUtUQkhtX0lKYm9KbERyZzZ3UUhSTWNYNDkwZEM5UXFqdUxBY2Y3UEoxVGZOUFRJbE16RWlieGUxM09GUTNyenh5bkFSYm1Kc3pYUTFJSHRNQ0pjOTdKTmE3NFJIVGU1enRoVTM4MWMtZg?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>07:00</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>白宫权衡超加工食品定义，卡夫亨氏首席执行官为包装食品辩护</h4>
+<p>白宫权衡超加工食品定义，卡夫亨氏首席执行官为包装食品辩护 - 路透中文网</p>
+</div></a>
+<a class='it' href='https://www.scmp.com/business/article/3376618/hong-kong-home-sales-inch-set-slow-again-over-rate-hike-fears' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>07:00</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>South China Morning Post Business</span></div>
+<h4>香港房屋销售小幅上升，但因加息担忧而再次放缓</h4>
+<p>官方数据显示，由于房地产交易扩大，香港 11 月份房屋销售小幅上升，但分析师表示，在本月晚些时候预期加息之前，市场可能会再次降温。该市住宅物业销售增长约 4.3%，至 4</p>
+</div></a>
+</div>
+<div class='hour'><h3>06:00</h3>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/the-close-12-2-2026-video' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>06:56</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>随着科技股涨势暂停和纪念沃伦·巴菲特，市场发生转变</h4>
+<p>The Close 为您带来华尔街收市前后最后几分钟和几秒的最新新闻和分析。今天的嘉宾有高盛资产管理多资产解决方案全球主管亚历山德拉·威尔逊-埃利松多 (Alexandra Wilson-Elizondo)、斯珀林经济战略总裁吉恩 (Gene</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/opinion/sudan-uae-trump.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>06:48</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>我们不能让这个人来管理联合国</h4>
+<p>特朗普政府似乎对苏丹的大规模谋杀和大规模强奸漠不关心，苏丹现在是世界上最严重的人道主义危机。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM1NKYmRUQTVsS21OVnAyRVcyN3dvNFBZNmRVLVdCZEtlbnA3LVMtUEtraDloY0tvdGRqeW83UFlvTVlfazNoUnhrZFpBZ3ZPZjJoSG5MM1dzZ1EzWmZWYUhVcHFiNGFLSFNjUHNTZmlQa1ZLdm1SWWcxR0xkQTAwMm5zeEVnSTJEUjBqRmw3d1phanlQUHdmb1g3R3VLbzhJanFMMF80WXBFMWw4ODJHTU1jajlRYkZUSFQ4?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>06:44</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>众议院情报小组主席寻求与英伟达黄仁勋举行机密听证会</h4>
+<p>众议院情报小组主席寻求与英伟达黄仁勋举行机密听证会 - 路透中文网</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMisgFBVV95cUxPYkpmSXg3dXBfWXZrVG50aFlRTEF5M2psaTJXT0RGTUpoQzR6RElNSTFuaGpkRV9wOGszcHZfdkQ4cURROF96WWNtSU56b01UX2NWcjdBcE5xU3Q1U3FKVEtaNm1BOUp5dFhSUDhhYkJoSkpyaVhHOHNwTXpVMUtjcDJ6clJnVkdCQ1RCVUhFNmpFSDJCc3pMd1hMcTZHZlJtczZkT1AybElVM09Ydm8yS1Fn?oc=5' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>06:44</div><div class='c'>
+<div class='meta'><span class='cat world'>国际</span><span class='src'>Washington Post World via Google News</span></div>
+<h4>以色列艾森科特在最后期限临近之际竞相组建联盟</h4>
+<p>以色列艾森科特在最后期限临近之际竞相组建联盟 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/us/politics/nvidia-rubio-china.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>06:44</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>卢比奥在特朗普和英伟达问题上采取了微妙的路线</h4>
+<p>国务卿马可·卢比奥一直直言不讳地批评中国政府。但他基本上回避了有关芯片制造商丑闻的问题。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMisgFBVV95cUxOS054S2pZQ2M5YklGSnJCWGxWUjl5MUJRM2VGMWl4a0tvSm80cXBBS0xveFJ6QlllVXR6bnIzTmQwZ3ozYmkxSFdOMFpMODJjX0RGMFBEWWdFekZfSEdTa09pZE80Wk9FSFdXcnRscFhkemZ6SVZDc1VRbmJoVE5hdTZGOFRtTWkyVWFIV0lpUXZpeWQ1azNqZWlIc3RUYzFEdEVobDFoczZJY05KUlA0Q013?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>06:39</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>远程医疗平台 LifeStance Health 披露数据泄露</h4>
+<p>远程医疗平台 LifeStance Health 披露数据泄露事件 路透</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/former-nec-director-on-nvidia-testimony-warren-buffett-video' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>06:34</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>前 NEC 董事谈英伟达的证词、巴菲特的遗产</h4>
+<p>Gene Sperling 对黄仁勋的论点提出了质疑，黄仁勋认为限制芯片准入可能有助于华为等中国竞争对手建立自己的技术和标准。斯珀林表示，中国不太可能放慢其人工智能雄心，因为它可以获得更先进的芯片，并指出据称正在努力</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMioAFBVV95cUxONUQ2WThUUG0zblZMX2ZlT0k4WWFPWHpqMWVWQUNlZXpIVWs3bXZIUW5Mb0NkMF9PYjRPcVV2aENJUGFfV2NXTGljZ0MyZ1NBTThYUnVXVFZTWHdONW1Bc1VVNUpwSGFaem1pakRHbm96TmFFd0pzYnZkczhVYjdjMFJlaGRVLW5DMzIwRkREMHRRR2FkdEw2THBEN0oxMTBL?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>06:32</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Reuters via Google News</span></div>
+<h4>Snowflake上调年度产品收入预期，深化与微软的合作</h4>
+<p>Snowflake上调年度产品收入预期，深化与微软的合作伙伴关系 - 知乎</p>
+</div></a>
+<a class='it' href='https://www.nytimes.com/2026/12/02/well/eat/trump-administration-changes-school-meals.html' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>06:31</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>New York Times Top Stories</span></div>
+<h4>特朗普政府的计划如何改变学校膳食</h4>
+<p>如果获得批准，新法规将指示学校提供更多的蛋白质和全谷物，并减少添加糖和油炸食品。</p>
+</div></a>
+<a class='it' href='https://news.google.com/rss/articles/CBMirwFBVV95cUxPNllSNnNJM0IwdEMwVHl3Tk9rWDNiSlM3WFZVMVBqdWp3ZGFlZUo5MHVnQWFaa0gyWHdQMl9qLWNlYWNyNUZoZjhfMWxGandxTEw3eVNuYlgta01MaUtKVjBiazFaRjV6LWk2Vm13clRYZGRLYmRWM2M4eXdmUDV1dUhlblIwUzZZZnJ6TEZRRXNoempOdk95X1lmR2xTSkYtazM0MWNmV1REZzFsX1VB?oc=5' target='_blank' rel='noopener' data-k='hot'>
+<div class='t'>06:30</div><div class='c'>
+<div class='meta'><span class='cat hot'>要闻</span><span class='src'>Washington Post via Google News</span></div>
+<h4>威斯康星州报告首例婴儿因子宫内感染麻疹死亡</h4>
+<p>威斯康星州报告首例因子宫内感染麻疹婴儿死亡的病例 《华盛顿邮报》</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/financial-system-is-marginally-better-now-bair-warns-video' target='_blank' rel='noopener' data-k='tech'>
+<div class='t'>06:28</div><div class='c'>
+<div class='meta'><span class='cat tech'>科技</span><span class='src'>Bloomberg Technology</span></div>
+<h4>希拉·贝尔反思巴菲特在金融危机期间的支持</h4>
+<p>希拉·贝尔表示，沃伦·巴菲特在其他人感到恐惧时进行投资是正确的，她认为市场低迷可以在股市复苏之前创造低价买入的机会。她赞扬他对通用电气和高盛的投资，指出他承担了巨大的风险并获得了丰厚的回报，并说</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/videos/2026-12-02/travolta-says-he-almost-died-flying-his-plane-video' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>06:25</div><div class='c'>
+<div class='meta'><span class='cat biz'>商业</span><span class='src'>Bloomberg Economics</span></div>
+<h4>约翰·特拉沃尔塔说他在驾驶飞机时差点丧命</h4>
+<p>约翰·特拉沃尔塔讲述了他一生对航空的热爱，并回忆了他在驾驶舱中不得不自救的可怕时刻。特拉沃尔塔描述了在华盛顿附近飞行时失去电力的情况，以及他的飞行员训练如何帮助他应对紧急情况并安全着陆。他对此我们</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-02/israel-s-bennett-challenges-eisenkot-minority-government-bid' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>06:20</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>以色列贝内特挑战艾森科特少数派政府的投标</h4>
+<p>以色列前总理纳夫塔利·贝内特排除了加入加迪·艾森科特领导的少数派政府的可能性，该政府依赖于最大的阿拉伯政党的支持，这使得艾森科特在其最初最后期限到期前四天组建政府的努力变得更加复杂。</p>
+</div></a>
+<a class='it' href='https://www.bloomberg.com/news/articles/2026-12-02/us-diplomats-warn-trump-s-policies-straining-ties-with-allies' target='_blank' rel='noopener' data-k='other'>
+<div class='t'>06:19</div><div class='c'>
+<div class='meta'><span class='cat world'>政治</span><span class='src'>Bloomberg Politics</span></div>
+<h4>美国外交官警告特朗普的政策导致与盟友的关系紧张</h4>
+<p>美国外交官协会的一项调查显示，美国外交官表示，唐纳德·特朗普总统的政策正在削弱他们与外国同行维持关系以及就国际事务提供坦诚建议的能力。</p>
+</div></a>
+</div>
+</section>
+<footer>
+<a class='tobrief' href='../'>← 返回每日简报</a><br>
+数据来源：AI Agent Space（每 2 小时聚合）<br>数据截至 2026/12/03 11:27<br>
+页面每 2 小时自动重建，新增条目以 NEW 标记；点标题看原文。
+</footer>
+<a class='totop' href='#' aria-label='回到顶部'>↑</a>
+<script>
+var btns=document.querySelectorAll('.fbtn');
+btns.forEach(function(b){b.addEventListener('click',function(){
+  btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  var k=b.dataset.k;
+  document.querySelectorAll('.it').forEach(function(el){
+    el.style.display=(k==='all'||el.dataset.k===k)?'':'none';});
+  document.querySelectorAll('.hour').forEach(function(g){
+    var any=[].some.call(g.querySelectorAll('.it'),function(el){return el.style.display!=='none'});
+    g.style.display=any?'':'none';});
+})});
+window.addEventListener('scroll',function(){
+  document.querySelector('.totop').classList.toggle('show',window.scrollY>700)},{passive:true});
+</script>
+</div></body></html>
