@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "news-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public
+          git add public data
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "无新增，跳过提交与推送"
@@ -91,7 +91,7 @@ jobs:
             echo "夜间时段（北京 $H 点），只更新页面不推送"
             exit 0
           fi
-          python scripts/notify_live.py public/live/_new.json || echo "推送失败，不影响页面发布"
+          python scripts/notify_live.py /tmp/live_new.json || echo "推送失败，不影响页面发布"
 
   deploy:
     needs: build
