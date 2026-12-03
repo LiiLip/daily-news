@@ -95,14 +95,16 @@ def main():
         "count": len(rows),
         "items": rows,
     }
+    # 条数过少说明源站改版或临时故障：先退出，不要写文件，
+    # 否则工作流会拿空数据覆盖已发布页面
+    if len(rows) < 20:
+        print("ERROR: 有效条目仅 %d 条，疑似源站异常" % len(rows), file=sys.stderr)
+        sys.exit(1)
+
     dst = sys.argv[1] if len(sys.argv) > 1 else "/tmp/live.json"
     open(dst, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=1))
     latest = rows[0]["time"] if rows else "-"
     print("saved %s | items=%d latest=%s" % (dst, len(rows), latest))
-    # 条数过少说明源站改版或临时故障，让工作流失败，避免用空页面覆盖已发布内容
-    if len(rows) < 20:
-        print("ERROR: 有效条目不足 20 条，疑似源站异常", file=sys.stderr)
-        sys.exit(1)
 
 
 if __name__ == "__main__":
