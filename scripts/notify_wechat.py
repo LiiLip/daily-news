@@ -70,9 +70,23 @@ def build():
         lines.append("")
         return lines
 
+    # 识别 AI 区块实际期次（源站停更时不冒充今日）
+    ai_head = re.search(r"<section class='sec' id='ai'>.*?<h2>(.*?)</h2>", doc, re.S)
+    ai_title = clean(ai_head.group(1)).replace("AI 观潮 · ", "") if ai_head else "今日早报"
+    ev_head = re.search(r"<section class='sec' id='events'>.*?<em>(.*?)</em>", doc, re.S)
+    ev_em = clean(ev_head.group(1)) if ev_head else ""
+
+    notices = []
+    if not ai_title.startswith("今日"):
+        notices.append("AI 日报为「%s」，源站今日内容为空" % ai_title)
+    if ev_em.startswith("截至"):
+        notices.append("热门事件榜单未滚动（%s）" % ev_em)
+
     out = ["## %s简报" % day, ""]
+    if notices:
+        out += ["> ⚠️ " + "；".join(notices), ""]
     out += block("国际要闻", intl, 5)
-    out += block("AI 日报", ai, 5)
+    out += block(ai_title if not ai_title.startswith("今日") else "AI 日报", ai, 5)
     out += block("热门事件", ev, 3)
     out += ["[📖 完整简报：%d + %d + %d 条，含正文与来源](%s)"
             % (len(intl), len(ai), len(ev), SITE)]
