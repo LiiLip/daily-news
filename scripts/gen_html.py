@@ -120,6 +120,10 @@ article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
 .ai-item .tagline{margin-bottom:6px}
 .ai-item h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
 .ai-item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+.stale{margin:18px 0 0;padding:11px 13px;background:#f6efe2;border:1px solid #e6d8c0;
+  border-left:3px solid #b08341;border-radius:2px;font-size:12.5px;line-height:1.7;color:#6b5433}
+.stale b{color:#8a5a1e;font-weight:600}
+.stale div+div{margin-top:4px}
 .dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
 
 /* 页脚 */
@@ -152,6 +156,19 @@ def build(data):
     meta = daily.get("meta") or {}
     edition = {"morning": "早报", "evening": "晚报"}.get(meta.get("edition"), "日报")
     ed_date = meta.get("date", now.strftime("%Y-%m-%d"))
+    def md_cn(d):
+        try:
+            m, dd = d.split("-")[1:3]
+            return "%d月%d日" % (int(m), int(dd))
+        except Exception:
+            return d
+
+    ed_is_today = daily.get("is_today")
+    if ed_is_today is None:
+        ed_is_today = (ed_date == now.strftime("%Y-%m-%d"))
+    stale_days = daily.get("stale_days") or 0
+    ev_latest = data.get("events_latest") or ""
+    ev_is_today = bool(ev_latest) and ev_latest.startswith("%d/%d" % (now.month, now.day))
 
     # 重复判定：AI 日报条目 vs 国际 20 条
     dups = {}
@@ -184,6 +201,19 @@ def build(data):
     A("<div class='stat'><div><b>%d</b>国际</div><div><b>%d</b>AI 日报</div><div><b>%d</b>热门事件</div></div>" % (
         len(intl), len(items), len(events)))
     A("</header>")
+
+    # 数据新鲜度提示：源站未更新时明确告知，避免读者误以为是今天的内容
+    warns = []
+    if items and not ed_is_today:
+        warns.append("<div><b>AI 日报用的是 %s%s</b>：AI观潮今日（%s）%s已标记发布但内容为空，"
+                     "只能取到 %d 天前的期次，不是今天的新内容。</div>" % (
+                         md_cn(ed_date), edition, now.strftime("%-m月%-d日"), "早报",
+                         max(stale_days, 1)))
+    if events and not ev_is_today:
+        warns.append("<div><b>热门事件榜单未滚动</b>：源站最新一条仍是 %s，此后没有新增报道，"
+                     "所以与上一期相同。</div>" % (ev_latest or "更早"))
+    if warns:
+        A("<div class='stale'>%s</div>" % "".join(warns))
 
     # 导航
     A("<nav class='tabs'>")
@@ -228,10 +258,16 @@ def build(data):
 
     # AI 日报
     A("<section class='sec' id='ai'>")
-    A("<div class='sec-head'><h2>AI 观潮 · 今日%s</h2><em>%s</em></div>" % (
-        edition, ed_date.replace("-", "/")))
-    A("<div class='sec-desc'>当天%s共 %d 条，按站点分栏整理；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>" % (
-        edition, len(items)))
+    ai_title = "AI 观潮 · 今日%s" % edition if ed_is_today else "AI 观潮 · %s%s" % (
+        md_cn(ed_date), edition)
+    A("<div class='sec-head'><h2>%s</h2><em>%s</em></div>" % (
+        ai_title, ed_date.replace("-", "/")))
+    if ed_is_today:
+        A("<div class='sec-desc'>当天%s共 %d 条，按站点分栏整理；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>" % (
+            edition, len(items)))
+    else:
+        A("<div class='sec-desc'>今日源站未生成内容，以下为 %s 的%s，共 %d 条。<b>不是今天的新内容。</b></div>" % (
+            ed_date.replace("-", "/"), edition, len(items)))
     if not items:
         A("<div class='note'>今日日报暂未抓取成功，稍后可刷新页面查看。</div>")
     for i, it in enumerate(items, 1):
@@ -250,8 +286,12 @@ def build(data):
 
     # 热门事件
     A("<section class='sec' id='events'>")
-    A("<div class='sec-head'><h2>热门事件</h2><em>48H · 多源追踪</em></div>")
-    A("<div class='sec-desc'>最近 48 小时被多家媒体同时报道的大事，按热度排序。</div>")
+    A("<div class='sec-head'><h2>热门事件</h2><em>%s</em></div>" % (
+        "48H · 多源追踪" if ev_is_today else "截至 %s" % (ev_latest or "—")))
+    A("<div class='sec-desc'>%s</div>" % (
+        "最近 48 小时被多家媒体同时报道的大事，按热度排序。"
+        if ev_is_today else
+        "源站榜单自 %s 后无新增，以下条目与上一期相同；有新事件入库后会自动更新。" % (ev_latest or "更早")))
     if not events:
         A("<div class='note'>暂未抓取到热门事件。</div>")
     for i, ev in enumerate(events, 1):
