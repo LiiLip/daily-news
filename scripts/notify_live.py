@@ -24,7 +24,7 @@ def clean(s):
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else "public/live/_new.json"
+    src = sys.argv[1] if len(sys.argv) > 1 else "/tmp/live_new.json"
     page = sys.argv[2] if len(sys.argv) > 2 else "https://liilip.github.io/daily-news/live/"
     hook = os.environ.get("WEWORK_WEBHOOK", "").strip()
     if not hook:
