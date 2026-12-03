@@ -95,7 +95,7 @@ jobs:
 
   deploy:
     needs: build
-    if: needs.build.result == 'success' && needs.build.outputs.changed == 'true'
+    if: needs.build.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
