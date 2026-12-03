@@ -296,46 +296,86 @@ def fetch_aiguanchao():
     return {"url": None, "items": [], "meta": {}, "tried": tried}
 
 
-def fetch_qbitai(limit=20):
-    """备用源：量子位首页。AI观潮当日早报为空时启用，保证 AI 部分有当日内容。"""
-    page = get("https://www.qbitai.com/")
-    out, seen = [], set()
-    for block in re.split(r'(?=<div class="picture_text")', page)[1:]:
-        m = re.search(r'<h4><a[^>]+href="([^"]+)"[^>]*>(.*?)</a></h4>', block, re.S)
+def fetch_aiagentspace(limit=20):
+    """备用源：AI Agent Space News（https://aiagentspace.cc/news/）。
+    每 2 小时聚合一次国际媒体，自带中文标题与中文摘要；优先取 Technology 分类，
+    不足时用严格 AI 关键词补齐。"""
+    page = get("https://aiagentspace.cc/news/")
+    arts = re.findall(r'<article class="news-card".*?</article>', page, re.S)
+    rows, seen = [], set()
+    for a in arts:
+        m = re.search(r'<h3><a[^>]+href="([^"]+)"[^>]*>(.*?)</a></h3>', a, re.S)
+        pm = re.search(r'<p>(.*?)</p>', a, re.S)
         if not m:
             continue
-        url, title = m.group(1).strip(), strip_tags(m.group(2))
-        if not title or url in seen:
+        title = strip_tags(m.group(2))
+        # 聚合源常在标题末尾带「 - 路透中文网」这类后缀，去掉以免重复显示来源
+        title = re.sub(r"\s+-\s+[^-—]{2,12}$", "", title).strip()
+        summary = strip_tags(pm.group(1)) if pm else ""
+        # 源站摘要常以「...」「……」收尾，去掉以免和页面排版叠加
+        summary = re.sub(r"(?:[.．]{2,}|…+)\s*$", "", summary).strip()
+        if not title or title in seen:
             continue
-        seen.add(url)
-        pm = re.search(r'<p>\s*<p>(.*?)</p>', block, re.S)
-        tm = re.search(r'<span class="time">(.*?)</span>', block, re.S)
-        out.append({
+        # 站内部分条目只有「打开原文查看详情。」，没有信息量
+        if len(summary) < 25:
+            continue
+        seen.add(title)
+        cat = re.search(r'data-category="([^"]*)"', a)
+        src = re.search(r'data-source="([^"]*)"', a)
+        tm = re.search(r'(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC', a)
+        local = ""
+        if tm:
+            try:
+                u = datetime.datetime.strptime("%s %s" % (tm.group(1), tm.group(2)), "%Y-%m-%d %H:%M")
+                local = (u + datetime.timedelta(hours=8)).strftime("%m-%d %H:%M")
+            except Exception:
+                local = ""
+        rows.append({
             "title": title,
-            "summary": strip_tags(pm.group(1)) if pm else "",
-            "time": strip_tags(tm.group(1)) if tm else "",
-            "url": url,
-            "page": url,
-            "source": "量子位",
-            "section": "AI 资讯",
-            "rank": len(out) + 1,
+            "summary": summary,
+            "section": cat.group(1) if cat else "News",
+            "source": src.group(1) if src else "AI Agent Space",
+            "time": local,
+            "url": m.group(1),
+            "page": m.group(1),
+            "rank": len(rows) + 1,
+            "_tech": (cat.group(1).lower() == "technology") if cat else False,
         })
-        if len(out) >= limit:
-            break
 
-    # 首页摘要过短（有的只有一句副标题）时，取正文前两段补齐
-    for it in out:
-        if len(it["summary"]) >= 60:
-            continue
-        try:
-            art = get(it["url"])
-            ps = [strip_tags(x) for x in re.findall(r'<p[^>]*>(.*?)</p>', art, re.S)]
-            ps = [x for x in ps if len(x) >= 30]
-            if ps:
-                it["summary"] = "".join(ps[:2])[:200]
-        except Exception:
-            pass
-    return out
+    AI_KW = re.compile(r"\bAI\b|人工智能|大模型|智能体|算力|芯片|半导体|英伟达|OpenAI|Anthropic|"
+                       r"ChatGPT|Claude|Gemini|数据中心|机器学习|算法", re.I)
+    # 同一事件（如英伟达听证）在榜上可能占七八条，限制每个主题的条数，保证可读性
+    def theme(x):
+        t = x["title"]
+        if re.search(r"英伟达|Nvidia|黄仁勋|Megaspeed|泰特|Teter", t, re.I):
+            return "nvidia"
+        if re.search(r"巴菲特|伯克希尔", t):
+            return "buffett"
+        return ""
+
+    pool = [x for x in rows if x["_tech"]]
+    pool += [x for x in rows if not x["_tech"] and AI_KW.search(x["title"])]
+    pool += [x for x in rows if not x["_tech"] and not AI_KW.search(x["title"])
+             and AI_KW.search(x["summary"][:60])]
+
+    picked, count = [], {}
+    for cap in (3, 5, 99):  # 先严后松，确保凑够 20 条
+        for x in pool:
+            if len(picked) >= limit:
+                break
+            if x in picked:
+                continue
+            k = theme(x)
+            if k and count.get(k, 0) >= cap:
+                continue
+            picked.append(x)
+            if k:
+                count[k] = count.get(k, 0) + 1
+        if len(picked) >= limit:
+            break
+    for x in picked:
+        x.pop("_tech", None)
+    return picked[:limit]
 
 
 def fetch_hot(limit=12):
@@ -384,7 +424,7 @@ if __name__ == "__main__":
     # 源站当日为空（或只能拿到旧期次）时，切到备用源，避免"今天和昨天一样"
     if not daily.get("is_today"):
         try:
-            alt = fetch_qbitai()
+            alt = fetch_aiagentspace()
         except Exception as e:
             alt = []
             result["fallback_error"] = str(e)
@@ -396,7 +436,7 @@ if __name__ == "__main__":
                 "is_today": True,
                 "stale_days": 0,
                 "fallback": True,
-                "fallback_source": "量子位",
+                "fallback_source": "AI Agent Space",
                 "origin": {"meta": daily.get("meta"), "tried": daily.get("tried")},
             }
             result["fallback_used"] = True
