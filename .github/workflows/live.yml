@@ -71,11 +71,13 @@ jobs:
         run: |
           git commit -m "chore: 快讯 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
           for i in 1 2 3; do
-            git push && break
+            git push && exit 0
             echo "推送失败，先同步远端再重试"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
             sleep 5
           done
+          echo "三次推送均失败，中止发布以保持仓库与线上一致"
+          exit 1
 
       - uses: actions/upload-pages-artifact@v3
         with:
