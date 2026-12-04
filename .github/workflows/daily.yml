@@ -88,7 +88,16 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: |
           git commit -m "chore: $(TZ=Asia/Shanghai date +%F) 简报"
-          git push || echo "推送失败，跳过归档"
+          # 推送失败必须让 job 失败：否则线上是新的、仓库是旧的，
+          # 下一次快讯流水线会基于旧仓库重建，把新内容覆盖回去
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "推送失败，先同步远端再重试"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            sleep 5
+          done
+          echo "三次推送均失败，中止发布以保持仓库与线上一致"
+          exit 1
 
       - uses: actions/upload-pages-artifact@v3
         with:
