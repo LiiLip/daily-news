@@ -1,0 +1,12 @@
+name: 定时器自检
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "schedule fired at $(date -u '+%F %T') UTC"
