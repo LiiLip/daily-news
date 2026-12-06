@@ -173,6 +173,7 @@ def build(data):
     stale_days = daily.get("stale_days") or 0
     ev_latest = data.get("events_latest") or ""
     ev_is_today = bool(ev_latest) and ev_latest.startswith("%d/%d" % (now.month, now.day))
+    ev_fallback = bool(data.get("events_fallback"))
 
     # 重复判定：AI 日报条目 vs 国际 20 条
     dups = {}
@@ -218,7 +219,10 @@ def build(data):
                      "只能取到 %d 天前的期次，不是今天的新内容。</div>" % (
                          md_cn(ed_date), edition, now.strftime("%-m月%-d日"), "早报",
                          max(stale_days, 1)))
-    if events and not ev_is_today:
+    if events and ev_fallback:
+        warns.append("<div><b>热门事件改用备用源</b>：AI观潮的榜单已停止更新，"
+                     "以下取 AI Agent Space 的今日要闻，按发布时间排列。</div>")
+    elif events and not ev_is_today:
         warns.append("<div><b>热门事件榜单未滚动</b>：源站最新一条仍是 %s，此后没有新增报道，"
                      "所以与上一期相同。</div>" % (ev_latest or "更早"))
     if warns:
@@ -304,11 +308,14 @@ def build(data):
     # 热门事件
     A("<section class='sec' id='events'>")
     A("<div class='sec-head'><h2>热门事件</h2><em>%s</em></div>" % (
-        "48H · 多源追踪" if ev_is_today else "截至 %s" % (ev_latest or "—")))
+        "AI Agent Space · 要闻" if ev_fallback else
+        ("48H · 多源追踪" if ev_is_today else "截至 %s" % (ev_latest or "—"))))
     A("<div class='sec-desc'>%s</div>" % (
-        "最近 48 小时被多家媒体同时报道的大事，按热度排序。"
-        if ev_is_today else
-        "源站榜单自 %s 后无新增，以下条目与上一期相同；有新事件入库后会自动更新。" % (ev_latest or "更早")))
+        "AI观潮榜单停更，以下取 AI Agent Space 的今日要闻，按发布时间排列。"
+        if ev_fallback else
+        ("最近 48 小时被多家媒体同时报道的大事，按热度排序。"
+         if ev_is_today else
+         "源站榜单自 %s 后无新增，以下条目与上一期相同；有新事件入库后会自动更新。" % (ev_latest or "更早"))))
     if not events:
         A("<div class='note'>暂未抓取到热门事件。</div>")
     for i, ev in enumerate(events, 1):
