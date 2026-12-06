@@ -1,0 +1,42 @@
+name: 心跳调度
+
+# 为什么不直接用 schedule 跑业务：
+# GitHub 对免费仓库的定时投递有严格限流，实测本仓库约 8 小时才投递一次，
+# 08:20 的简报会被拖到 16:03、21:42。cron 写多少次都没用。
+#
+# 因此这里只留一个"点火"用的定时：能中一次就够了，之后由 pulse.py
+# 在任务内部自我接力（每 5.5 小时触发下一棒），维持 24 小时连续调度。
+
+on:
+  schedule:
+    - cron: "7 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write      # 需要它来触发 daily.yml / live.yml / 自己
+  contents: read
+
+concurrency:
+  group: pulse
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖
+        run: pip install requests
+
+      - name: 运行调度
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: python scripts/pulse.py
