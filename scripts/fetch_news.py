@@ -408,11 +408,16 @@ def fetch_hot(limit=12):
 
 
 def fetch_hot_fallback(limit=10):
-    """热门事件兜底：AI观潮榜单停更时，取 AI Agent Space 的 Top 分类要闻（48 小时内）"""
+    """热门事件兜底：AI观潮榜单停更时，取 AI Agent Space 的 Top 分类要闻。
+
+    Top 里混着纽约时报的专栏（「法庭拥挤是一个糟糕的主意」这类），
+    优先取路透社的硬新闻，不够再用其他来源补齐。
+    """
     html = get("https://aiagentspace.cc/news/")
     arts = re.findall(r'<article class="news-card".*?</article>', html, re.S)
-    out, seen = [], set()
     now = datetime.datetime.now(datetime.timezone.utc)
+    reuters, others, seen = [], [], set()
+
     for a in arts:
         c = re.search(r'data-category="([^"]*)"', a)
         if not c or c.group(1) != "Top":
@@ -434,25 +439,37 @@ def fetch_hot_fallback(limit=10):
         title = zh(strip_tags(t.group(1)))
         # 去掉标题尾部的「 - 来源」
         title = re.sub(r"\s*[-–]\s*[^-–]{2,14}$", "", title).strip()
-        if not title or title in seen:
+        # 书评、影评不是事件
+        if not title or title in seen or "《" in title or "》" in title:
             continue
         seen.add(title)
+
         p = re.search(r'<p[^>]*>(.*?)</p>', a, re.S)
+        sm = zh(strip_tags(p.group(1)))[:120] if p else ""
+        # 摘要常以标题开头重复一遍，去掉；去掉后只剩来源名就不要了
+        if sm.startswith(title):
+            sm = sm[len(title):].lstrip(" -–—·，,。")
+        if len(sm) < 8:
+            sm = ""
+
+        src = re.search(r'data-source="([^"]*)"', a)
+        src = src.group(1) if src else ""
         link = re.search(r'href="([^"]+)"', a)
         href = link.group(1) if link else ""
-        if href and href.startswith("/"):
+        if href.startswith("/"):
             href = "https://aiagentspace.cc" + href
-        out.append({
+
+        row = {
             "title": title,
-            "summary": zh(strip_tags(p.group(1)))[:120] if p else "",
+            "summary": sm,
             "reports": 0,
             "source": "AI Agent Space",
             "time": (dt + datetime.timedelta(hours=8)).strftime("%m/%d %H:%M"),
             "page": href or "https://aiagentspace.cc/news/",
-        })
-        if len(out) >= limit:
-            break
-    return out
+        }
+        (reuters if "Reuters" in src else others).append(row)
+
+    return (reuters[:limit] + others[:limit])[:limit]
 
 
 if __name__ == "__main__":
