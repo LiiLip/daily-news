@@ -407,6 +407,54 @@ def fetch_hot(limit=12):
     return out
 
 
+def fetch_hot_fallback(limit=10):
+    """热门事件兜底：AI观潮榜单停更时，取 AI Agent Space 的 Top 分类要闻（48 小时内）"""
+    html = get("https://aiagentspace.cc/news/")
+    arts = re.findall(r'<article class="news-card".*?</article>', html, re.S)
+    out, seen = [], set()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for a in arts:
+        c = re.search(r'data-category="([^"]*)"', a)
+        if not c or c.group(1) != "Top":
+            continue
+        tm = re.search(r'(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC', a)
+        if not tm:
+            continue
+        try:
+            dt = datetime.datetime.strptime(
+                tm.group(1) + " " + tm.group(2), "%Y-%m-%d %H:%M"
+            ).replace(tzinfo=datetime.timezone.utc)
+        except ValueError:
+            continue
+        if (now - dt).total_seconds() > 48 * 3600:
+            continue
+        t = re.search(r'<h2[^>]*>(.*?)</h2>', a, re.S) or re.search(r'<h3[^>]*>(.*?)</h3>', a, re.S)
+        if not t:
+            continue
+        title = zh(strip_tags(t.group(1)))
+        # 去掉标题尾部的「 - 来源」
+        title = re.sub(r"\s*[-–]\s*[^-–]{2,14}$", "", title).strip()
+        if not title or title in seen:
+            continue
+        seen.add(title)
+        p = re.search(r'<p[^>]*>(.*?)</p>', a, re.S)
+        link = re.search(r'href="([^"]+)"', a)
+        href = link.group(1) if link else ""
+        if href and href.startswith("/"):
+            href = "https://aiagentspace.cc" + href
+        out.append({
+            "title": title,
+            "summary": zh(strip_tags(p.group(1)))[:120] if p else "",
+            "reports": 0,
+            "source": "AI Agent Space",
+            "time": (dt + datetime.timedelta(hours=8)).strftime("%m/%d %H:%M"),
+            "page": href or "https://aiagentspace.cc/news/",
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
 if __name__ == "__main__":
     result = {"fetched_at": datetime.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")}
     try:
@@ -449,6 +497,17 @@ if __name__ == "__main__":
     except Exception as e:
         result["events"] = []
         result["events_error"] = str(e)
+
+    # AI观潮停更时榜单会一直是空的，改用备用源的要闻补上，避免页面开天窗
+    if not result["events"]:
+        try:
+            alt_hot = fetch_hot_fallback()
+            if alt_hot:
+                result["events"] = alt_hot
+                result["events_fallback"] = True
+                result["events_latest"] = alt_hot[0].get("time") or ""
+        except Exception as e:
+            result["events_fallback_error"] = str(e)
 
     need = []
     for x in result.get("intl") or []:
