@@ -41,8 +41,8 @@ def main():
         return
 
     now = datetime.datetime.now(TZ)
-    head = "**AI 快讯 · %s 更新**\n> 本轮新增 <font color=\"warning\">%d</font> 条\n" % (
-        now.strftime("%H:%M"), len(items))
+    head = "**AI 快讯 · %s 更新**\n> 本轮新增 <font color=\"warning\">%d</font> 条\n%s\n" % (
+        now.strftime("%H:%M"), len(items), page)
 
     body = []
     for it in items:
@@ -52,7 +52,7 @@ def main():
         line = "**%s** `%s` [%s](%s)" % (t, cat, title[:60], it["url"])
         body.append(line)
 
-    tail = "\n[查看快讯页](%s)" % page
+    tail = "\n**🔗 快讯页**\n%s" % page
     out, size = head, len(head.encode("utf-8"))
     for line in body:
         b = len(("\n" + line).encode("utf-8"))
