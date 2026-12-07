@@ -93,7 +93,15 @@ jobs:
             echo "夜间时段（北京 $H 点），只更新页面不推送"
             exit 0
           fi
-          python scripts/notify_live.py /tmp/live_new.json || echo "推送失败，不影响页面发布"
+          if [ -z "$WEWORK_WEBHOOK" ]; then
+            echo "::error::WEWORK_WEBHOOK 为空，无法推送"
+            exit 1
+          fi
+          if python scripts/notify_live.py /tmp/live_new.json; then
+            echo "推送完成"
+          else
+            echo "::warning::快讯推送失败，页面已更新但消息未送达"
+          fi
 
   deploy:
     needs: build
