@@ -88,14 +88,14 @@ def build():
     if ev_em.startswith("截至"):
         notices.append("热门事件榜单未滚动（%s）" % ev_em)
 
-    out = ["## %s简报" % day, ""]
+    out = ["## %s简报" % day, SITE, ""]
     if notices:
         out += ["> ⚠️ " + "；".join(notices), ""]
     out += block("国际要闻", intl, 5)
     out += block(ai_title, ai, 5)
     out += block("热门事件", ev, 3)
-    out += ["[📖 完整简报：%d + %d + %d 条，含正文与来源](%s)"
-            % (len(intl), len(ai), len(ev), SITE)]
+    out += ["**📖 完整简报（%d + %d + %d 条，含正文与来源）**" % (len(intl), len(ai), len(ev)),
+            SITE]
     text = "\n".join(out)
 
     # 按字节兜底截断，保证不超限
