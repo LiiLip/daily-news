@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c3b2e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="简报">
+<title>每日新闻 · 12月17日</title>
+<style>
+:root{
+  --paper:#f5f4f1; --card:#fff; --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#8a8580;
+  --line:#e2ded8; --accent:#9c3b2e; --accent-soft:#f3e9e6;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.78;letter-spacing:.01em}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+
+/* 报头 */
+.masthead{padding:30px 0 18px;border-bottom:2px solid var(--ink);text-align:center}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.masthead h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:30px;line-height:1.25;font-weight:700;letter-spacing:.04em}
+.masthead .date-line{margin-top:10px;font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.masthead .stat{margin-top:14px;display:flex;justify-content:center;gap:22px;font-size:12px;color:var(--ink3)}
+.masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
+.feed-link{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--accent);
+  border:1px solid #dcc9c4;border-radius:12px;padding:3px 11px;letter-spacing:.04em}
+
+/* 导航 */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+  margin:0 0 6px;padding:0}
+.tabs a{flex:1;text-align:center;padding:13px 0 11px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent}
+.tabs a:active{color:var(--ink)}
+.tabs span{display:block;font-size:10px;letter-spacing:.12em;margin-top:1px;color:#b3ada6}
+
+/* 区块标题 */
+.sec{padding-top:26px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-head h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:21px;font-weight:700;letter-spacing:.02em}
+.sec-head em{font-style:normal;font-size:11.5px;color:var(--ink3);letter-spacing:.08em}
+.sec-desc{font-size:12.5px;color:var(--ink3);margin:-8px 0 18px;line-height:1.6}
+
+/* 地区小标题 */
+.region{margin-top:22px}
+.region h3{margin:0 0 12px;font-size:13px;letter-spacing:.18em;color:var(--accent);
+  font-weight:600;display:flex;align-items:center;gap:10px}
+.region h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.region h3 small{letter-spacing:0;color:var(--ink3);font-weight:400;font-size:11px}
+
+/* 新闻卡 */
+article.news{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:18px 17px 15px;margin-bottom:13px}
+.tagline{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.tag{font-size:11px;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);
+  padding:2.5px 7px;border-radius:2px}
+.idx{font-family:Georgia,serif;font-size:12px;color:#c3bcb4}
+article.news h4{margin:0 0 9px;font-size:18.5px;line-height:1.5;font-weight:600;letter-spacing:.01em}
+article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
+.why{margin-top:11px;padding:9px 0 9px 12px;border-left:2px solid var(--accent);
+  font-size:13.5px;color:var(--ink2);background:linear-gradient(90deg,rgba(156,59,46,.04),transparent 70%)}
+.why b{color:var(--accent);font-weight:600;letter-spacing:.04em;margin-right:6px}
+.src{margin-top:11px;font-size:11.5px;color:var(--ink3);letter-spacing:.03em}
+
+/* 热门事件 */
+.ev{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:none}
+.ev .rank{font-family:Georgia,serif;font-size:19px;color:#d6cfc7;width:24px;flex:none;
+  line-height:1.3;font-weight:700}
+.ev .body{min-width:0;flex:1}
+.ev h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ev p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.75;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ev .meta{margin-top:8px;font-size:11.5px;color:var(--ink3);display:flex;gap:10px;flex-wrap:wrap}
+.heat{color:var(--accent);font-weight:600}
+
+/* 日报条目 */
+.ai-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.ai-item:last-child{border-bottom:none}
+.ai-item .tagline{margin-bottom:6px}
+.ai-item h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ai-item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+.stale{margin:18px 0 0;padding:11px 13px;background:#f6efe2;border:1px solid #e6d8c0;
+  border-left:3px solid #b08341;border-radius:2px;font-size:12.5px;line-height:1.7;color:#6b5433}
+.stale b{color:#8a5a1e;font-weight:600}
+.stale div+div{margin-top:4px}
+.dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
+
+/* 页脚 */
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;
+  background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;backdrop-filter:blur(6px)}
+.totop.show{opacity:1;pointer-events:auto}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink3);line-height:1.9;text-align:center}
+footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
+.note{background:#efece7;border-radius:3px;padding:12px 14px;font-size:12.5px;color:var(--ink2);
+  margin:16px 0 0;line-height:1.75}
+@media (max-width:400px){
+  .masthead h1{font-size:25px}
+  article.news h4{font-size:17px}
+  body{font-size:15.5px}
+}
+</style></head><body><div class='wrap'>
+<header class='masthead'>
+<div class='kicker'>Daily Brief</div>
+<h1>12月17日 · 周四</h1>
+<div class='date-line'>国际新闻 × AI 观潮日报</div>
+<a class='feed-link' href='live/'>实时快讯 · 每 2 小时更新 →</a>
+<div class='stat'><div><b>20</b>国际</div><div><b>20</b>AI 日报</div><div><b>10</b>热门事件</div></div>
+</header>
+<div class='stale'><div><b>今天的 AI 日报用了备用源</b>：AI观潮今日（12月17日）早报已标记发布但内容为空，自动改用 AI Agent Space 的当日 AI 新闻补齐 20 条，均带正文摘要与时间。</div><div><b>热门事件改用备用源</b>：AI观潮的榜单已停止更新，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div></div>
+<nav class='tabs'>
+<a href='#intl'>国际<span>WORLD</span></a>
+<a href='#ai'>AI 日报<span>DIGEST</span></a>
+<a href='#events'>热门事件<span>TRENDING</span></a>
+</nav>
+<section class='sec' id='intl'>
+<div class='sec-head'><h2>国际新闻</h2><em>SPYGLASS · 五分钟看世界</em></div>
+<div class='sec-desc'>按地区覆盖：亚洲主要国家、欧洲（含俄乌）、北美，共 20 条。</div>
+<div class='region'><h3>亚洲 <small>台湾 · 中东 · 韩国 · 东南亚 · 中国 · 日本 · 朝鲜</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>台湾</span><span class='idx'>01</span></div>
+<h4>台积电确认在德州新建226亿美元工厂</h4>
+<p>台积电周三确认，计划斥资226亿美元在德州扩张营运，新建一座工厂，进一步强化这家台湾芯片制造商在美国日益增长的制造版图。德州州长艾波特一直试图透过该州的芯片建设案巩固自身政绩，对此投资表示欢迎。此宣布正值多家领先半导体企业竞相增加美国产能之际：三星同日表示将把德州投资提高至约1330亿美元，摩根大通与美国银行也将为纽约由日本支持的芯片厂提供210亿美元融资。台积电的德州计划使其处于华盛顿推动先进芯片制造回流的核心。报道中该公司并未提供时程。</p>
+<div class='why'><b>为什么重要</b> 这标志著先进芯片制造再度迁往美国，对供应链与台湾在该产业的角色影响重大。</div>
+<div class='src'>来源：CNA、CNBC</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>02</span></div>
+<h4>伊朗革命卫队称荷姆兹海峡油轮起火</h4>
+<p>伊朗革命卫队海军周三发表声明指出，四艘油轮在具战略地位的荷姆兹海峡起火，并宣告对该水道进入「新阶段管理」。在另一起事件中，一艘油轮在吉布地外海沉没，据称可能是胡塞武装攻击所致，四名船员下落不明。伊拉克谴责针对油轮的攻击是对其主权的「严重侵犯」。伊朗也警告将对美国船只进行先发制人的打击，同时伊拉克与沙特阿拉伯近海发生油轮遭攻击事件。这些事件发生之际，中东敌对行动升高，已威胁该区域石油流动，油价在周三跳涨后趋于稳定。</p>
+<div class='why'><b>为什么重要</b> 荷姆兹海峡及其周边的油轮攻击威胁全球最重要的石油咽喉之一，对全球能源价格影响重大。</div>
+<div class='src'>来源：The Straits Times、Gulf News、The National 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>韩国</span><span class='idx'>03</span></div>
+<h4>大韩航空完成与韩亚航空合并，组成亚太航空巨擘</h4>
+<p>大韩航空与韩亚航空周四开始以单一航空公司营运，完成合并，组成一家规模足以挑战既有全球对手的国家航空公司。大韩航空在合并后启动整合后的航空公司，韩联社形容此举形成亚太航空巨擘。合并的最终成功取决于这家合并后的实体能否将扩大的规模转化为更可靠、更一致旅客体验，以及能否将规模转化为获利能力。合并后的航空公司取得更庞大的机队与更广的航网，但分析师预期其将面临获利考验。此交易巩固韩国航空业整合为单一主要航空公司的格局。</p>
+<div class='why'><b>为什么重要</b> 此合并重塑亚太航空业竞争格局，并考验整并能否在资本密集产业中恢复获利能力。</div>
+<div class='src'>来源：Nikkei Asia、The Korea Herald、Yonhap 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>东南亚</span><span class='idx'>04</span></div>
+<h4>菲律宾参议院将就副总统萨拉·杜特蒂弹劾案作出裁决</h4>
+<p>菲律宾参议院预定周四就副总统萨拉·杜特蒂的弹劾审判作出裁决，为这场历时二十三周、充满政治色彩的审判画下句点，结果可能阻碍她角逐下一任领导人的企图。参议员将就围绕其财富的疑问，表决是否将她免职并终身禁止参政，这项历史性裁决可能重塑该国政治未来。定罪可能导致她被解职并丧失担任公职资格，也可能在二〇二八年大选前巩固其地位。杜特蒂的发言人表示，她相信自己已证明无罪。菲律宾中央银行也预定连续第五次会议升息，以抑制顽固的核心通胀，尽管经济成长放缓且政治不确定性升高。</p>
+<div class='why'><b>为什么重要</b> 这项裁决可能终结或振兴一位主要总统参选人的政治生涯，并在二〇二八年大选前重塑菲律宾政治。</div>
+<div class='src'>来源：The Straits Times、Bloomberg</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中国</span><span class='idx'>05</span></div>
+<h4>中国十年期公债殖利率首次跌破1.5%</h4>
+<p>根据彭博报道，中国政府公债正以进一步创纪录涨势迈向新年，多重有利于债市的因素使十年期殖利率本周首次跌破1.5%。此里程碑反映市场对中国主权债的强劲需求，背后是货币政策宽松预期与成长疲弱。殖利率下跌反映债券价格上涨，此一创纪录低点凸显投资人正寻求中国公债避险。此走势由一连串因素压低殖利率所带动，但报道未详述细节。随著政策进一步支持的预期，中国债市近几周屡创纪录。</p>
+<div class='why'><b>为什么重要</b> 中国公债殖利率创纪录低点反映深层经济悲观情绪，可能使北京提振成长与管理资本流动的努力更复杂。</div>
+<div class='src'>来源：Bloomberg、Business Insider、Yonhap 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>06</span></div>
+<h4>日本十一月外国旅客创下362万人次纪录</h4>
+<p>根据海峡时报与日本时报报道，日本十一月外国旅客达到362万人次，创下纪录，其中来自亚洲的旅客支撑了总量。单一市场一年内超过一千万人次访客也创下纪录。该国来自韩国、台湾与马来西亚的旅客增幅尤其显著。此数据凸显日本观光业作为经济驱动力的强劲，即使日圆疲弱使外国旅客赴日旅游相对便宜。十一月纪录延续了旅客到访的持续反弹。东京一直仰赖观光来支撑内需疲软下的成长。</p>
+<div class='why'><b>为什么重要</b> 创纪录的观光人次是日本经济的重要命脉，也反映汇率与旅游趋势如何重塑区域经济。</div>
+<div class='src'>来源：The Straits Times、The Japan Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>朝鲜</span><span class='idx'>07</span></div>
+<h4>朝鲜向黄海发射短程弹道导弹</h4>
+<p>韩国军方表示，朝鲜周三向黄海发射多枚投射物，包括短程弹道导弹，时机正值韩国总统李在明与美国总统特朗普本周计划举行峰会之前。联合参谋本部表示，约下午四点二十分侦测到导弹从平安北道定州地区发射。另外，韩联社报道，朝鲜领导人金正恩在导弹发射当天视察了一座军火工厂。金正恩也出席靠近中国边境的边境城市新义州一家工厂与购物中心的开幕。此次发射凸显朝鲜半岛持续的紧张局势。</p>
+<div class='why'><b>为什么重要</b> 此次发射考验盟国的准备状态，正值首尔与华盛顿准备举行峰会，朝鲜也持续展示其军事与经济计划。</div>
+<div class='src'>来源：The Korea Herald、The Japan Times、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>台湾</span><span class='idx'>08</span></div>
+<h4>日本与台湾对口机构同意合作</h4>
+<p>根据NHK报道，日本与台湾的对口机构同意合作。这项谅解由双方代表机构达成，深化了东京与台北之间的关系。此协议标志著日本与台湾关系的进一步进展；双方虽无正式外交关系，但维持紧密的经济与文化连结。这些对口机构扮演事实上的大使馆角色，处理领事等实务事务。此协议正值区域情势变化之际，也符合东京强化与理念相近伙伴关系的努力。报道中并未详述合作的具体范围。</p>
+<div class='why'><b>为什么重要</b> 此协议深化东京与台北的实务连结，在区域安全环境下受到密切关注。</div>
+<div class='src'>来源：NHK</div>
+</article>
+</div>
+<div class='region'><h3>欧洲 <small>乌克兰 · 欧盟机构 · 中东欧 · 法国 · 德国</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>乌克兰</span><span class='idx'>09</span></div>
+<h4>欧洲领袖力挺泽连斯基，特朗普质疑乌克兰追求和平意愿</h4>
+<p>在美国总统特朗普于佛州G20峰会闭幕时表示普丁想要协议但泽连斯基可能不想之后，多位欧洲领袖在G20发言中痛斥普丁对乌克兰发动战争，并展现对总统泽连斯基的支持。法国总统马克龙力挺泽连斯基，表示追求和平的是乌克兰而非俄罗斯，似乎是对特朗普的反驳。特朗普称他的评估是一种直觉，并承认他可能判断错误。泽连斯基表示，双方同意的即将到来的节日停火应成为迈向长期和平的踏脚石，并表示若俄罗斯结束战争，他愿意下台。普丁则以视讯对峰会表示，乌克兰需要合法政府才能签署任何和平条约。</p>
+<div class='why'><b>为什么重要</b> 华盛顿与欧洲盟友对于谁在阻碍和平出现分歧，在俄乌战争接近四年半之际使外交更趋复杂。</div>
+<div class='src'>来源：The Straits Times、CNBC、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>欧盟机构</span><span class='idx'>10</span></div>
+<h4>欧盟与印度签署全面自由贸易协定</h4>
+<p>欧洲联盟与印度周三签署全面自由贸易协定，双方皆将此协议称为「贸易协定之母」。这项协议酝酿二十年，随著双方寻求降低对美国与中国的经济依赖，谈判显得更加迫切。协议涵盖印度与欧盟二十七个成员国之间几乎所有货物的自由贸易，并将降低欧洲葡萄酒与汽车的高额进口关税。协定为电气设备、汽车、纺织品与农食品产业开拓新的机会。欧盟表示，与印度的这项协议是「所有协定之母」，双方正建立远离美国的贸易伙伴关系。这是欧盟与主要新兴经济体签署的最重要贸易协议之一，正值欧盟寻求多元化其贸易关系之际。</p>
+<div class='why'><b>为什么重要</b> 这项协议重塑全球两大经济体之间的贸易流向，并显示双方刻意减少对美国与中国的依赖。</div>
+<div class='src'>来源：France 24、CNA</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东欧</span><span class='idx'>11</span></div>
+<h4>瑞士研究人员探索将人体转化为堆肥</h4>
+<p>根据CNA报道，瑞士研究人员正探索将人体转化为堆肥，这是一项世界首创的实验。研究人员表示，与传统埋葬和火化造成诸多环境问题不同，堆肥过程不需要额外能源，因此可能是更环保的选择。该研究仍处于早期阶段。这项研究引发社会如何以更环境永续的方式处理死亡的新问题。传统埋葬耗费土地且可能污染地下水，而火化则释放碳排放。这项瑞士实验加入了全球对传统殡葬习俗更环保替代方案的日益增长之辩论。</p>
+<div class='why'><b>为什么重要</b> 此实验测试在社会权衡环境成本之际，低能耗的埋葬与火化替代方案能否成为主流选择。</div>
+<div class='src'>来源：CNA</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>法国</span><span class='idx'>12</span></div>
+<h4>法国总理在挺过不信任投票后强行通过2027年预算</h4>
+<p>法国国民议会报道，总理勒科尔尼周三动用特别宪法条款，在未经表决的情况下强行将二〇二七年预算案最终阶段送过下议院。此举发生在他的政府同日挺过一连串不信任投票之后。此策略让政府得以绕过国会表决，这是法国政治在多数支持不确定时常见的工具。预算案未经表决通过，可能招致反对党批评。此事凸显政府在国会地位的脆弱，以及确保预算通过的困难。</p>
+<div class='why'><b>为什么重要</b> 未经表决强行通过预算凸显法国政府的脆弱，以及欧元区第二大经济体面临的财政压力。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>乌克兰</span><span class='idx'>13</span></div>
+<h4>首枚乌克兰-欧洲反弹道导弹拦截器将于2027年初测试</h4>
+<p>法国表示，首枚乌克兰-欧洲反弹道导弹拦截器将于二〇二七年初期测试。所谓的乌克兰盟友反弹道联盟于十二月十六日在巴黎集会，法国总统马克龙宣扬反弹道导弹的进展。此拦截器由乌克兰与欧洲伙伴共同开发，以反制弹道导弹威胁。此项在联盟会议上宣布的测试，标志著欧洲强化乌克兰防空努力的进展。马克龙也力挺乌克兰总统泽连斯基，似乎是对美国总统特朗普的反驳。此发展之际，乌克兰持续面临俄罗斯的导弹攻击。</p>
+<div class='why'><b>为什么重要</b> 乌克兰与欧洲共同开发的拦截器将强化乌克兰防空，并深化欧洲对抗弹道威胁的国防合作。</div>
+<div class='src'>来源：The National、The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>德国</span><span class='idx'>14</span></div>
+<h4>德国首次观摩法国核打击演习</h4>
+<p>根据海峡时报报道，德国首次观摩法国核打击演习，巴黎正努力让盟友受益于其核吓阻力。此举显示欧洲国防合作深化，以及法国愿意让伙伴参与其核计划。法国是欧盟唯一拥有自身核武库的成员国。此发展之际，欧洲领袖正辩论如何独立于美国强化吓阻。德国的参与标志著这个敏感国安领域的显著转变。两国近年来一直寻求深化国防关系。</p>
+<div class='why'><b>为什么重要</b> 让德国参与法国核计划可能重塑欧洲吓阻格局，并降低欧洲对美国核保护伞的依赖。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>欧盟机构</span><span class='idx'>15</span></div>
+<h4>欧盟领袖同意与乌克兰展开所有剩余入盟谈判</h4>
+<p>欧洲联盟领袖同意与乌克兰展开所有剩余的入盟谈判，突破长期存在的反对声音，推动该国加入欧盟的申请。此决定为尚未启动的欧盟会员国谈判章节清除障碍，对正在对抗俄罗斯入侵的基辅而言是重大的政治进展。这也标志著在部分成员国有所保留之后的突破，这些国家对于加快乌克兰入盟步伐一直持谨慎态度。协议达成之际正值密集外交期间，欧洲领袖在这段期间展现对乌克兰总统泽连斯基的支持。欧盟一再表示乌克兰的未来在欧盟，但入盟程序需要全体二十七个成员国一致支持。</p>
+<div class='why'><b>为什么重要</b> 开启所有谈判章节让乌克兰在战争期间仍保有入盟之路，将重塑欧洲的政治与安全架构。</div>
+<div class='src'>来源：Bloomberg</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>欧盟机构</span><span class='idx'>16</span></div>
+<h4>卢安达卡加梅反击欧盟对新任矿业部长的制裁</h4>
+<p>卢安达总统卡加梅反击欧洲联盟对该国新任矿业部长施加的制裁，称此举是「轻蔑」行为，并企图惩罚卢安达。这场争端加剧了基加利与布鲁塞尔之间的紧张关系，欧盟一直批评卢安达在刚果东部的角色。欧盟的制裁针对新上任的矿业部长，这个职位对卢安达经济与矿产贸易至关重要。卡加梅的回应显示基加利不会退让，可能引发进一步摩擦。这场对峙正值欧盟试图在对卢安达施压与中非区域稳定考量之间取得平衡之际。</p>
+<div class='why'><b>为什么重要</b> 对峙使欧盟制裁与中非矿产贸易的关键角色相互碰撞，对区域稳定与全球关键矿产供应都有影响。</div>
+<div class='src'>来源：BBC</div>
+</article>
+</div>
+<div class='region'><h3>北美 <small>美国 · 加拿大</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>17</span></div>
+<h4>三星将德州芯片投资提高至1330亿美元，再建三座晶圆厂</h4>
+<p>三星电子周三表示，计划将其在德州的芯片投资提高至约1330亿美元，并将在当地再兴建三座半导体晶圆厂，加剧各家制造商在美国扩产的竞争。根据韩联社报道，这家韩国企业的额外美国投资将近960亿美元。此宣布深化了三星在德州的布局，该公司已在当地设有芯片制造业务；此举也正值华盛顿推动将先进半导体制造带回美国。此动作同时升高了与包括台积电在内的竞争对手的竞争，台积电稍早确认在德州新建一座226亿美元的工厂。三星扩大的支出是企业对美国芯片制造最大的单一承诺之一，实际建设将耗时数年。报道中该公司并未详述时程。</p>
+<div class='why'><b>为什么重要</b> 这是企业对美国芯片制造最大的押注之一，凸显在美国施压下，半导体生产正被拉回本土。</div>
+<div class='src'>来源：CNBC、Yonhap</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>加拿大</span><span class='idx'>18</span></div>
+<h4>加拿大指控伊朗涉入攻击美国领事馆与犹太场所</h4>
+<p>加拿大情报首长周三指控伊朗涉入针对美国驻多伦多领事馆、犹太商家与犹太会堂的攻击。加拿大安全情报局局长罗杰斯表示，当局正在调查这些事件，并已挫败疑似计划中的致命攻击。该情报机构指出，美国领事馆枪击案具有伊朗的「特征」，此事发生前，多伦多已出现一连串针对犹太会堂的驾车枪击事件。罗杰斯也表示，该国面临来自俄罗斯、伊朗与中国日益升高的安全威胁，但未点名印度；前总理杜鲁道曾指控印度涉入二〇二三年一名加拿大锡克分离主义者的暗杀案。这项指控使加拿大与伊朗的紧张关系严重升级。</p>
+<div class='why'><b>为什么重要</b> 这项指控将德黑兰与盟国领土上的攻击连结起来，升高报复风险，并使加拿大的安全伙伴关系承受压力。</div>
+<div class='src'>来源：France 24、The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>19</span></div>
+<h4>美国参议院通过全面禁止中国汽车法案</h4>
+<p>美国参议院通过一项全面禁止中国汽车的法案，为众议院最终表决做好准备。议员们正试图保护美国汽车产业，免受已于欧洲、南美洲与亚洲大部分地区取得市占率的高科技中国电动车冲击。若法案通过众议院并签署成为法律，将禁止中国制造车辆进入美国市场。此推动反映华盛顿对受国家补贴支持的中国电动车制造商，以及其可能取得美国消费者资料的日益忧心。参议院表决将这场酝酿已久的汽车贸易争端升级为立法对决。众议院最终表决将把法案送交总统特朗普。</p>
+<div class='why'><b>为什么重要</b> 美国禁令将大幅限制中国成长最快速的出口产业之一，并可能扩大全球两大经济体之间的贸易裂痕。</div>
+<div class='src'>来源：Bloomberg</div>
+</article>
+</div>
+<div class='region'><h3>其他 <small>拉美</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>拉美</span><span class='idx'>20</span></div>
+<h4>古巴称与美国未进行谈判，特朗普政府持续施压</h4>
+<p>古巴驻美国最高外交官周三表示，两国仍未进行对话，即使美国近几周已加大对这个共产党执政邻国的施压。报道指出，美方曾施压古巴领导人选择流亡或面临军事行动，引发外界质疑美国总统特朗普是否希望重演在委内瑞拉发生的事。古巴政府也表示，将在耶诞节前释放七百多名囚犯，但反对派媒体报道目前仅少数人获释。另外，美国财政部制裁了十七名个人与六家实体，称其组成设于巴哈马的毒品走私网络。华盛顿与哈瓦那之间的紧张情势近几周急剧升高。</p>
+<div class='why'><b>为什么重要</b> 美国对古巴升高的压力可能演变为更大规模的对抗，对加勒比地区与国际胁迫规范都有影响。</div>
+<div class='src'>来源：The Straits Times、DW</div>
+</article>
+</div>
+</section>
+<section class='sec' id='ai'>
+<div class='sec-head'><h2>AI 日报 · AI Agent Space</h2><em>2026/12/17</em></div>
+<div class='sec-desc'>AI观潮当日早报为空，改用备用源 AI Agent Space，共 20 条当日 AI 新闻；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>01</span></div>
+<h4>随着投资者重新投资科技股，芯片股引领市场反弹</h4>
+<p>The Close 为您带来华尔街收市前后最后几分钟和几秒的最新新闻和分析。今天的嘉宾有摩根士丹利投资管理主管 Ben Huneke、CSIS 高级研究员 Henrietta Levin、Susquehanna 高级股票研究分析师 Meh</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 07:12</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>02</span></div>
+<h4>中国依靠新颖的芯片设计来战胜美国的技术限制</h4>
+<p>英伟达公司的黄仁勋多年来一直认为，拒绝中国获得尖端技术只会刺激其国家冠军企业取得更大的技术奇迹。随着华盛顿准备进一步打压，这一声明将在 2027 年受到考验。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 07:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>03</span></div>
+<h4>丽贝卡帕特森：降低汽油价格是消费者减税的一部分</h4>
+<p>丽贝卡·帕特森 (Rebecca Patterson) 表示，投资者有理由重新评估人工智能相关股票，因为通胀依然高企，美联储暗示将进一步加息，而潜在的人工智能护栏可能会提高成本并减缓数据中心建设。帕特森认为回调是一种潜在的健康修正</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 06:37</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>04</span></div>
+<h4>ChatGPT 内存的工作原理以及在哪里查看它保存的有关您的信息</h4>
+<p>OpenAI 曾表示，聊天机器人将避免保存敏感细节。它在分析中记录了超过三分之一的用户的这些信息。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 06:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>05</span></div>
+<h4>年度价格接近 $5T，卷烟出价 $36B，2027 年展望</h4>
+<p>每周一次的中午节目，对影响全球市场的最重要的企业交易进行高影响力、社论报道。今天的嘉宾：Davison Kempner 首席信息官 Tony Yoseloff、Gibson Dunn &amp; Crutcher 联席主席、资本市场实践小组 Hillary Holmes、Latham &amp; Watkins</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 05:57</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>06</span></div>
+<h4>卢特尼克参议院听证会聚焦中国芯片政策</h4>
+<p>商务部长霍华德·卢特尼克将在参议院银行委员会作证，议员们将审查黄仁勋-英伟达丑闻、美国对华半导体销售以及出口管制的执行情况。彭博经济研究的詹妮弗·韦尔奇讨论了政府的战略</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 05:31</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>07</span></div>
+<h4>学校应该在多大程度上使用人工智能？</h4>
+<p>Flint 是一个人工智能驱动的学习平台，已经在一些学校使用，其首席执行官兼联合创始人 Sohan Chaudhry 谈到了平衡屏幕时间和学习的必要性。他谈到了人们对在课堂上使用人工智能的担忧，并将人工智能带入课堂，并表示他对纽约……并不感到惊讶。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 05:20</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>08</span></div>
+<h4>Woolworths 老板表示恢复在线服务需要数周时间</h4>
+<p>Woolworths Group Ltd. 首席执行官阿曼达·巴德韦尔 (Amanda Bardwell) 表示，需要数周时间才能恢复在线服务，并警告称，随着这家超市巨头试图从严重的网络攻击中恢复过来，未来几天产品将持续短缺。股票下跌。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 04:59</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>09</span></div>
+<h4>人工智能推动的交易将华尔街推至每年 5T 美元的边缘</h4>
+<p>彭博社的瑞安·古尔德 (Ryan Gould) 与丹尼·伯格 (Dani Burger) 一起参与“彭博交易”。 2026 年，华尔街迎来了交易记录的顶峰，此前又一年出现了与人工智能的快速且基本上不受控制的崛起相关的重磅并购活动。 （来源：彭博社）</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 04:27</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>10</span></div>
+<h4>司法部表示“遗留系统”在网络安全事件中受到影响</h4>
+<p>美国司法部表示，其一个“遗留”系统在最近的一次网络安全事件中受到影响，但没有出现重大服务中断。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 04:13</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>11</span></div>
+<h4>华纳表示，英伟达芯片走私可能是一个更广泛的问题</h4>
+<p>参议院情报委员会的民主党高层表示，他将调查与 Megaspeed International Pte 母公司相关的其他业务部门可能向中国走私芯片的情况。Megaspeed International Pte 是英伟达丑闻的核心云计算公司。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 04:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>12</span></div>
+<h4>澳大利亚成为黑客扰乱国家的警示故事</h4>
+<p>在短短一周多的时间里，黑客就获取了超过 1400 万人的数据，并使澳大利亚最大零售商的价值损失了 40 亿美元。然后，他们向生育诊所、电力供应商、保险公司和五金店发出警报，报告称大量个人信息被盗。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 04:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>13</span></div>
+<h4>高盛位居美国股票销售榜首</h4>
+<p>随着为人工智能热潮提供资金的交易规模不断扩大，高盛有望在 2026 年美国股权资本市场发行方面领先同行。彭博社记者 Scarlet Fu 报道。 （来源：彭博社）</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 03:49</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>14</span></div>
+<h4>美国最大电网 PJM 提议取消 2027 年 5 月电力拍卖</h4>
+<p>PJM Interconnection LLC 正在寻求彻底改革其电力容量排列方式，以满足数据中心不断增长的需求。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 03:39</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>15</span></div>
+<h4>随着黄氏审查的加剧，英伟达股价从历史高位减半</h4>
+<p>彭博社的埃德·勒德洛 (Ed Ludlow) 分析了英伟达不断加深的抛售情况，有报道称，英伟达首席执行官黄仁勋 (Jensen Huang) 承认与外国人有更多关系，该公司股价较历史高点下跌 50%。此外，中国表示特朗普总统和习近平主席同意在 G20 峰会上就芯片进行合作，这使得</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 03:32</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>16</span></div>
+<h4>Lux 前合伙人 Deena Shakir 推出 1 亿美元人工智能基金</h4>
+<p>Lux Capital 前合伙人 Deena Shakir 正在推出 Consequential Ventures，这是一支 1 亿美元的早期基金，支持创始人利用人工智能来改变医疗保健、金融服务和社会。沙基尔讨论了人工智能代理如何使她能够作为独立投资者运作，为什么下一波健康浪潮</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 03:20</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>17</span><span class='dup'>重复</span></div>
+<h4>Erebor银行与台湾合作对抗中国投资</h4>
+<p>Erebor 银行正在与台湾合作，动员数十亿美元的美国资本，作为中国在人工智能、能源和关键材料领域投资的替代方案。创始人帕尔默·拉基 (Palmer Luckey) 讨论了他为何将美国资本市场视为战略优势，以及硅谷银行如何倒闭</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 03:16</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>18</span></div>
+<h4>谷歌支付 10 亿美元，让学校限制人工智能搜索</h4>
+<p>Alphabet Inc. 旗下的谷歌同意支付 10 亿美元的罚款，并允许家长和学校选择不使用人工智能工具，作为与联邦贸易委员会和解的一部分，这是这家科技巨头为了将人工智能带入美国生活的各个角落而做出的重大让步，其中包括</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 00:49</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>19</span></div>
+<h4>好莱坞薪资公司面临高昂的债务再融资成本</h4>
+<p>Entertainment Partners 是一家为好莱坞电影制片人提供薪资服务的提供商，该公司必须偿还 2028 年到期的再融资债务。</p>
+<div class='src'>来源：Bloomberg Technology · 12-16 23:14</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>20</span></div>
+<h4>OpenAI 表示阻止 ChatGPT AI 代理的网站越来越少</h4>
+<p>OpenAI 表示，它已经能够说服更多网站所有者解锁其人工智能助手，这是其推动所谓的人工智能代理进入主流的关键进展。</p>
+<div class='src'>来源：Bloomberg Technology · 12-16 22:44</div>
+</div>
+</section>
+<section class='sec' id='events'>
+<div class='sec-head'><h2>热门事件</h2><em>AI Agent Space · 要闻</em></div>
+<div class='sec-desc'>AI观潮榜单停更，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div>
+<div class='ev'><div class='rank'>01</div><div class='body'>
+<h4>Proskauer 前合伙人就解雇问题起诉律师事务所，寻求 1 亿美元赔偿</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 07:15</span></div>
+</div></div>
+<div class='ev'><div class='rank'>02</div><div class='body'>
+<h4>消息人士称，Anthropic 正在洽谈 170 亿美元融资以购买 Nvidia 芯片</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 06:58</span></div>
+</div></div>
+<div class='ev'><div class='rank'>03</div><div class='body'>
+<h4>特朗普告诉路透社，如果中国同意，他对人工智能保障措施持开放态度；贸易休战不确定</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 06:56</span></div>
+</div></div>
+<div class='ev'><div class='rank'>04</div><div class='body'>
+<h4>独家：消息人士称 SpaceX 与 Broadcom 合作开发内部人工智能芯片</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 06:28</span></div>
+</div></div>
+<div class='ev'><div class='rank'>05</div><div class='body'>
+<h4>法国最高法院为勒庞大选前上诉裁决做好准备</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 06:15</span></div>
+</div></div>
+<div class='ev'><div class='rank'>06</div><div class='body'>
+<h4>独家：谷歌将支付 10 亿美元，让学校在 FTC 和解中选择退出人工智能模式</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 06:11</span></div>
+</div></div>
+<div class='ev'><div class='rank'>07</div><div class='body'>
+<h4>民主党人华纳表示，他将调查与库什纳和维特科夫有关的反情报威胁</h4>
+<p>民主党人华纳表示，他将调查与库什纳和威特科夫有关的反情报威胁 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/17 06:09</span></div>
+</div></div>
+<div class='ev'><div class='rank'>08</div><div class='body'>
+<h4>印度信实集团与雷普索尔、ONGC共同参与委内瑞拉重油项目</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 06:06</span></div>
+</div></div>
+<div class='ev'><div class='rank'>09</div><div class='body'>
+<h4>美国最高法院将权衡新泽西州枪支弹匣限制</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 06:01</span></div>
+</div></div>
+<div class='ev'><div class='rank'>10</div><div class='body'>
+<h4>联合国安理会未能打破联合国秘书长的僵局</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/17 05:28</span></div>
+</div></div>
+</section>
+<footer>
+数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-17 08:21<br>
+英文内容已自动译为中文；报道以原站为准。
+</footer>
+<a class='totop' href='#' aria-label='回到顶部'>↑</a>
+<script>window.addEventListener('scroll',function(){document.querySelector('.totop').classList.toggle('show',window.scrollY>600)},{passive:true});</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</div></body></html>
