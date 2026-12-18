@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c3b2e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="简报">
+<title>每日新闻 · 12月18日</title>
+<style>
+:root{
+  --paper:#f5f4f1; --card:#fff; --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#8a8580;
+  --line:#e2ded8; --accent:#9c3b2e; --accent-soft:#f3e9e6;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.78;letter-spacing:.01em}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+
+/* 报头 */
+.masthead{padding:30px 0 18px;border-bottom:2px solid var(--ink);text-align:center}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.masthead h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:30px;line-height:1.25;font-weight:700;letter-spacing:.04em}
+.masthead .date-line{margin-top:10px;font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.masthead .stat{margin-top:14px;display:flex;justify-content:center;gap:22px;font-size:12px;color:var(--ink3)}
+.masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
+.feed-link{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--accent);
+  border:1px solid #dcc9c4;border-radius:12px;padding:3px 11px;letter-spacing:.04em}
+
+/* 导航 */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+  margin:0 0 6px;padding:0}
+.tabs a{flex:1;text-align:center;padding:13px 0 11px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent}
+.tabs a:active{color:var(--ink)}
+.tabs span{display:block;font-size:10px;letter-spacing:.12em;margin-top:1px;color:#b3ada6}
+
+/* 区块标题 */
+.sec{padding-top:26px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-head h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:21px;font-weight:700;letter-spacing:.02em}
+.sec-head em{font-style:normal;font-size:11.5px;color:var(--ink3);letter-spacing:.08em}
+.sec-desc{font-size:12.5px;color:var(--ink3);margin:-8px 0 18px;line-height:1.6}
+
+/* 地区小标题 */
+.region{margin-top:22px}
+.region h3{margin:0 0 12px;font-size:13px;letter-spacing:.18em;color:var(--accent);
+  font-weight:600;display:flex;align-items:center;gap:10px}
+.region h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.region h3 small{letter-spacing:0;color:var(--ink3);font-weight:400;font-size:11px}
+
+/* 新闻卡 */
+article.news{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:18px 17px 15px;margin-bottom:13px}
+.tagline{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.tag{font-size:11px;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);
+  padding:2.5px 7px;border-radius:2px}
+.idx{font-family:Georgia,serif;font-size:12px;color:#c3bcb4}
+article.news h4{margin:0 0 9px;font-size:18.5px;line-height:1.5;font-weight:600;letter-spacing:.01em}
+article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
+.why{margin-top:11px;padding:9px 0 9px 12px;border-left:2px solid var(--accent);
+  font-size:13.5px;color:var(--ink2);background:linear-gradient(90deg,rgba(156,59,46,.04),transparent 70%)}
+.why b{color:var(--accent);font-weight:600;letter-spacing:.04em;margin-right:6px}
+.src{margin-top:11px;font-size:11.5px;color:var(--ink3);letter-spacing:.03em}
+
+/* 热门事件 */
+.ev{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:none}
+.ev .rank{font-family:Georgia,serif;font-size:19px;color:#d6cfc7;width:24px;flex:none;
+  line-height:1.3;font-weight:700}
+.ev .body{min-width:0;flex:1}
+.ev h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ev p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.75;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ev .meta{margin-top:8px;font-size:11.5px;color:var(--ink3);display:flex;gap:10px;flex-wrap:wrap}
+.heat{color:var(--accent);font-weight:600}
+
+/* 日报条目 */
+.ai-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.ai-item:last-child{border-bottom:none}
+.ai-item .tagline{margin-bottom:6px}
+.ai-item h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ai-item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+.stale{margin:18px 0 0;padding:11px 13px;background:#f6efe2;border:1px solid #e6d8c0;
+  border-left:3px solid #b08341;border-radius:2px;font-size:12.5px;line-height:1.7;color:#6b5433}
+.stale b{color:#8a5a1e;font-weight:600}
+.stale div+div{margin-top:4px}
+.dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
+
+/* 页脚 */
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;
+  background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;backdrop-filter:blur(6px)}
+.totop.show{opacity:1;pointer-events:auto}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink3);line-height:1.9;text-align:center}
+footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
+.note{background:#efece7;border-radius:3px;padding:12px 14px;font-size:12.5px;color:var(--ink2);
+  margin:16px 0 0;line-height:1.75}
+@media (max-width:400px){
+  .masthead h1{font-size:25px}
+  article.news h4{font-size:17px}
+  body{font-size:15.5px}
+}
+</style></head><body><div class='wrap'>
+<header class='masthead'>
+<div class='kicker'>Daily Brief</div>
+<h1>12月18日 · 周五</h1>
+<div class='date-line'>国际新闻 × AI 观潮日报</div>
+<a class='feed-link' href='live/'>实时快讯 · 每 2 小时更新 →</a>
+<div class='stat'><div><b>20</b>国际</div><div><b>20</b>AI 日报</div><div><b>10</b>热门事件</div></div>
+</header>
+<div class='stale'><div><b>今天的 AI 日报用了备用源</b>：AI观潮今日（12月18日）早报已标记发布但内容为空，自动改用 AI Agent Space 的当日 AI 新闻补齐 20 条，均带正文摘要与时间。</div><div><b>热门事件改用备用源</b>：AI观潮的榜单已停止更新，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div></div>
+<nav class='tabs'>
+<a href='#intl'>国际<span>WORLD</span></a>
+<a href='#ai'>AI 日报<span>DIGEST</span></a>
+<a href='#events'>热门事件<span>TRENDING</span></a>
+</nav>
+<section class='sec' id='intl'>
+<div class='sec-head'><h2>国际新闻</h2><em>SPYGLASS · 五分钟看世界</em></div>
+<div class='sec-desc'>按地区覆盖：亚洲主要国家、欧洲（含俄乌）、北美，共 20 条。</div>
+<div class='region'><h3>亚洲 <small>东南亚 · 中东 · 日本 · 印度 · 韩国 · 朝鲜 · 台湾</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>东南亚</span><span class='idx'>01</span></div>
+<h4>菲律宾参议院定罪 副总统萨拉杜特蒂遭免职</h4>
+<p>菲律宾参议院担任弹劾法庭，周四以持有无法解释财产为由判处副总统萨拉·杜特蒂有罪并将其免职，同时终身禁止她担任公职。定罪达到14票有罪门槛。现年48岁、前总统杜特蒂之女萨拉自2022年起出任副总统，与总统小马可仕的政治对立主导了其任内局势。此判决打乱2028年总统选局，她原本被视为接替小马可仕的领先人选。</p>
+<div class='why'><b>为什么重要</b> 此判决排除了一位2028年总统大选的领先人选，也代表菲律宾两大政治家族决裂的关键转折。</div>
+<div class='src'>来源：Nikkei Asia、The Straits Times、BBC 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>02</span></div>
+<h4>伊朗单日袭击至少八艘油轮</h4>
+<p>海事安全消息来源表示，伊朗在过去24小时内于中东多起事件中袭击至少八艘油轮，这是美以与伊朗开战以来单日袭击数量最多的一次。半岛电视台报道，八艘遭袭油轮中有六艘载运原油。海事安全机构指出，过去一天至少有五艘油轮在波斯湾与荷姆兹海峡遭到攻击。油价连续两日大涨，创三个多月来最大涨幅。沙特阿拉伯拦截两枚胡塞武装弹道导弹，同时伊拉克外海有油轮遭无人机袭击。</p>
+<div class='why'><b>为什么重要</b> 波斯湾航运遇袭威胁全球石油流动，已推高油价，为能源进口经济体带来风险。</div>
+<div class='src'>来源：CNBC、Al Jazeera、The National 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>03</span></div>
+<h4>日本央行料升息至31年新高</h4>
+<p>日本央行预料周五将政策利率调升至31年新高，并释出未来还会升息的讯号，而总裁植田和男对后续动向的指示，可能比决策本身更受市场关注。日本政策利率仍远低于联准会的4.00%至4.25%，使日圆易受抛售压力。日圆隔夜兑美元走强，交易员在预期升息前保持警戒，并关注干预风险。日本核心通胀升至一年来最高，整体通胀由2.3%升抵2.5%，排除生鲜食品与能源的核心核心通胀则持平于2.2%。</p>
+<div class='why'><b>为什么重要</b> 日本央行升息至31年新高，将延续全球紧缩循环，并牵动全球日圆与债市走向。</div>
+<div class='src'>来源：CNA、Bloomberg、CNBC 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>印度</span><span class='idx'>04</span></div>
+<h4>印度与欧盟签署重大自由贸易协定</h4>
+<p>印度与欧盟签署一项重大自由贸易协定，最终将影响数十亿美元的货品贸易。印度表示，其在纺织、鞋类、宝石与珠宝等劳力密集产业取得优惠关税，汽车零件也获得优惠待遇。印度官员近年积极推动经济转向出口，以分散对内需成长的依赖。此协定是在关税重塑全球贸易之际达成。</p>
+<div class='why'><b>为什么重要</b> 在关税动荡之际，此协定深化欧印经贸关系，并可能重塑全球供应链。</div>
+<div class='src'>来源：Al Jazeera、BBC、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>韩国</span><span class='idx'>05</span></div>
+<h4>韩国计划2040年前全面淘汰60座燃煤电厂</h4>
+<p>韩国政府表示，计划在2040年前全面淘汰全国60座燃煤电厂，但最多可能保留九座作为备用，以保障电网安全。此举标志主要煤炭消费国能源结构的重大转变，该国在寻求减排的同时也要维持供电稳定。</p>
+<div class='why'><b>为什么重要</b> 此淘汰计划显示大型工业经济体在摆脱煤炭时，须在气候目标与电网稳定间取得平衡。</div>
+<div class='src'>来源：The Japan Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>朝鲜</span><span class='idx'>06</span></div>
+<h4>币安遭窃后 2026年加密货币失窃金额创100亿美元新高</h4>
+<p>研究人员表示，在币安遭窃后，2026年加密货币失窃金额达到创纪录的100亿美元。2026年已知加密货币失窃金额中有86%由疑与朝鲜政府有关的骇客所为。</p>
+<div class='why'><b>为什么重要</b> 创纪录的失窃金额显示加密货币平台仍是主要目标，据报道多数损失与朝鲜相关组织有关。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>台湾</span><span class='idx'>07</span></div>
+<h4>台湾称与中国就新机场达成协议 确保飞安</h4>
+<p>台湾表示已与中国就一座新机场达成协议，以确保飞航安全，透过严格的高度隔离与固定航路，协助维持金门机场的运作。中国的新厦门机场距离台湾管辖的金门群岛非常近，将于1月21日启用。金门是冷战遗留、处于对峙前线的岛屿。</p>
+<div class='why'><b>为什么重要</b> 这项罕见的领空技术安排显示，即便军事紧张持续，双方仍能在安全上合作。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>东南亚</span><span class='idx'>08</span></div>
+<h4>萨拉杜特蒂失势：从达沃市长到遭免职副总统</h4>
+<p>菲律宾参议院以持有无法解释财产为由判处副总统萨拉·杜特蒂有罪，结束历时23周的弹劾大戏，打乱2028年总统选局，并终身禁止她担任公职。萨拉曾任达沃市长，她与总统小马可仕公开的政治斗争主导了其两年任期，也导致她失势。</p>
+<div class='why'><b>为什么重要</b> 此结果重塑菲律宾2028年大选前的政治局势。</div>
+<div class='src'>来源：The Korea Herald、The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>09</span></div>
+<h4>欧洲央行再升息 称伊朗战争引发能源通胀</h4>
+<p>欧洲央行以「三月起爆发的能源冲击」为由，今年第三度调升欧元区基准利率；此波冲击源于伊朗与美国冲突。央行在新出炉的幕僚总体经济预测中预估，2026与2027年平均通胀率为3.1%，要到2029年才会回到2%的目标。此举紧随联准会之后，而在英国央行意外维持利率不变之后做出。</p>
+<div class='why'><b>为什么重要</b> 欧洲央行三度升息，显示中东冲突正推动全球货币紧缩，并使物价稳定回归延后。</div>
+<div class='src'>来源：DW、CNBC</div>
+</article>
+</div>
+<div class='region'><h3>欧洲 <small>俄罗斯 · 英国 · 欧盟机构 · 中东欧 · 西班牙 · 意大利</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>俄罗斯</span><span class='idx'>10</span></div>
+<h4>美特使在场 俄乌交换数百名战俘</h4>
+<p>俄罗斯与乌克兰交换数百名战俘，美国特使威特科夫与库许纳在场观看。两名特使称此举是建立两国互信的步骤，但和平谈判仍陷入僵局。总统泽连斯基感谢欧洲领袖在本周G20峰会上的支持，称这让他想起俄罗斯2022年入侵之初各方团结支持基辅的情景。俄方表示圣诞与新年期间的临时停火将扩及黑海，克里姆林宫发言人佩斯科夫透过国际文传电讯社做出此表示。</p>
+<div class='why'><b>为什么重要</b> 在更广泛的和平谈判停滞之际，战俘交换是少数具体的接触迹象。</div>
+<div class='src'>来源：CNA、The Straits Times、BBC 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>英国</span><span class='idx'>11</span></div>
+<h4>英相伯纳姆提出十年计划 拟废除上议院</h4>
+<p>英国首相伯纳姆提出为期十年的「重设」英国计划，包括废除以间接民选参议院取代的非民选上议院，并在2030年前完成。国会上议院有800多名终身由卸任首相任命的议员，历史可追溯至中世纪，是全球规模最大的立法机构之一。伯纳姆表示，基本公共服务需要「更强的公众掌控」才能更可负担、更负责，重返欧盟也是数个选项之一。白金汉宫就计划细节寻求保证，伯纳姆表示有信心处理相关疑虑。</p>
+<div class='why'><b>为什么重要</b> 若通过，废除数百年历史的上议院将成为近代英国史上最大的宪政变革。</div>
+<div class='src'>来源：France 24、BBC、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>欧盟机构</span><span class='idx'>12</span></div>
+<h4>欧盟以成瘾性设计重罚TikTok 19亿欧元</h4>
+<p>欧盟执委会对TikTok罚款19亿欧元（约20亿美元），并要求其停止「成瘾性功能」，指控该平台「忽视其成瘾性设计对使用者身心健康的危害」。这是欧盟《数位服务法》下开出的最高罚款。TikTok须在三个月内缴纳罚款，并须在2027年5月底前提出矫正违规情事的措施。该公司表示强烈不同意此决定，将提出上诉。</p>
+<div class='why'><b>为什么重要</b> 这笔DSA史上最高罚款，为布鲁塞尔如何监管社群媒体设计及其对年轻使用者的影响立下先例。</div>
+<div class='src'>来源：BBC、CNBC、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东欧</span><span class='idx'>13</span></div>
+<h4>瑞士检方起诉两名涉网攻俄罗斯人</h4>
+<p>瑞士联邦检方办公室表示，已对两名俄罗斯人提起诉讼，指其网路攻击造成瑞士企业数十万瑞士法郎损失。这是瑞士罕见对疑为俄罗斯网攻者进行起诉。</p>
+<div class='why'><b>为什么重要</b> 此案是欧洲国家日益透过本国法院起诉网攻行为的一环。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>西班牙</span><span class='idx'>14</span></div>
+<h4>西班牙Vox总部遭搜索 正值联合组阁谈判</h4>
+<p>西班牙警方周四搜索极右派政党Vox的马德里总部，此为欧盟调查涉嫌滥用欧洲资金的一部分；同一天，该党加入上个月大选后权力交接的谈判。人民党在11月大选中赢得最多席次，正与Vox洽谈以其为初级伙伴组成联合政府。</p>
+<div class='why'><b>为什么重要</b> 搜索行动发生在组阁谈判之际，恐导致西班牙政局不稳。</div>
+<div class='src'>来源：France 24、BBC、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>意大利</span><span class='idx'>15</span></div>
+<h4>罗马尼亚遏止俄相关破坏 英国判两伊朗人间谍罪</h4>
+<p>罗马尼亚国防部表示，自11月底以来，当局已阻止多起由俄罗斯协调的破坏企图，包括针对米哈伊尔·科格尔尼恰努空军基地及多家无人机与爆炸物制造商。另外，两名伊朗男子在伦敦法院因代表伊朗革命卫队刺探英国异议记者而被判刑入狱。</p>
+<div class='why'><b>为什么重要</b> 欧洲同时面临俄罗斯与伊朗网络的破坏与间谍威胁，令安全机构承压。</div>
+<div class='src'>来源：The Straits Times、The National</div>
+</article>
+</div>
+<div class='region'><h3>北美 <small>美国</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>16</span></div>
+<h4>美国国会推翻特朗普否决 爱泼斯坦档案法案成法</h4>
+<p>美国联邦两院共同投票，推翻总统特朗普对一项法案的否决。该法案要求司法部公开更多已故金融家爱泼斯坦及其涉嫌性贩运网络的相关档案。众议院以419票对4票通过，参议院则一致投票同意，这对特朗普而言是执政党掌控的国会少见的反抗。数小时后，爱泼斯坦案受害者对司法部提起诉讼，司法部官员布兰奇表示将提出法律挑战。特朗普表示他会「一次又一次」否决该法案，但国会仍有推翻否决的票数。自1789年以来，美国国会仅推翻过112次总统否决，这是特朗普的否决第二次被推翻。</p>
+<div class='why'><b>为什么重要</b> 此举显示国会愿意在政治敏感议题上与特朗普对抗，而预期的司法攻防将决定档案是否公开。</div>
+<div class='src'>来源：France 24、CNBC、Bloomberg 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>17</span></div>
+<h4>商务部长卢特尼克因英伟达芯片丑闻接受参议院质询</h4>
+<p>美国商务部长卢特尼克因英伟达先进AI芯片流入中国，遭到参议员两党联手严厉质询。他为商务部延迟的出口管制辩护，语气强硬，称部分参议员的说法是「假新闻」，并将责任推给包括前政府在内的其他官员，同时否认家族企业涉及利益冲突。一名共和党参议员对他说：「你在伤害自己的国家。」彭博指出，这场听证加深了特朗普内阁的分歧，也预示英伟达丑闻将延续到2027年。</p>
+<div class='why'><b>为什么重要</b> 这场出口管制争议攸关全球AI芯片贸易前景及美国科技制裁的公信力。</div>
+<div class='src'>来源：Bloomberg、BBC、Al Jazeera 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>18</span></div>
+<h4>卢特尼克为芯片管制辩护并警告重罚 英伟达股价飙升</h4>
+<p>英伟达股价周四跳涨约11%。此前美国商务部长卢特尼克在参议院为美国出口管制辩护，并表示他不认为执行长黄仁勋是国家安全威胁。卢特尼克警告，若政府发现英伟达未妥善审查客户，将面临巨额罚款，并表示司法部将很快起诉处于丑闻核心的中国商人Alice Huang。他又说华盛顿正在研拟一项规则，让遭禁的GPU一旦进入中国就失效。财政部长贝森特表示，美国对中国出售的AI芯片上限为英伟达的H200等级。科技与AI类股全面上涨。</p>
+<div class='why'><b>为什么重要</b> 这波涨势显示投资人押注英伟达能挺过一场持续扩大的国安丑闻，而该丑闻已牵动内阁与美中芯片政策。</div>
+<div class='src'>来源：CNA、Bloomberg、CNBC 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>19</span></div>
+<h4>美国国会通过法案 禁止中国车辆至少至2042年</h4>
+<p>美国两院投票通过跨党派的《2026年联网车辆安全法案》，以国家安全与就业为由，禁止中国车辆进入美国至少至2042年，并将法案送交总统特朗普。法案允许商务部以国家安全为由无限期延长禁令，可能让中国车至少一个世代被排除在美国市场之外。BBC指出，由于高关税，中国车在美国实际上已遭禁止，因此此措施多数具象征意义。</p>
+<div class='why'><b>为什么重要</b> 法案将美中在汽车业的脱钩正式化，可能影响电动车贸易数十年。</div>
+<div class='src'>来源：CNBC、The Straits Times、Al Jazeera 等</div>
+</article>
+</div>
+<div class='region'><h3>其他 <small>国际</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>国际</span><span class='idx'>20</span></div>
+<h4>能源巨头核准140亿美元巴布亚纽几内亚LNG项目</h4>
+<p>艾克森美孚表示，艾克森美孚及其伙伴核准巴布亚纽几内亚一项140亿美元的液化天然气项目，该项目目标是让该国LNG产量几乎翻倍，并主攻亚洲市场。艾克森美孚对该项目投资145亿美元，而该国也看准亚洲能源市场。</p>
+<div class='why'><b>为什么重要</b> 该项目将使巴纽LNG产量几乎翻倍，并在中东供给受扰之际深化亚洲天然气供应关系。</div>
+<div class='src'>来源：Nikkei Asia、CNBC</div>
+</article>
+</div>
+</section>
+<section class='sec' id='ai'>
+<div class='sec-head'><h2>AI 日报 · AI Agent Space</h2><em>2026/12/18</em></div>
+<div class='sec-desc'>AI观潮当日早报为空，改用备用源 AI Agent Space，共 20 条当日 AI 新闻；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>01</span></div>
+<h4>在人工智能推动的反弹之后，美光科技的前景令投资者失望</h4>
+<p>美国最大的存储芯片制造商美光科技公司(Micron Technology Inc.)公布的销售预测未能给投资者留下深刻印象，突显了人们对这家股价今年上涨两倍的公司的高期望。第二财季营收约为 680 亿美元，贯穿 F</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 05:55</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>02</span></div>
+<h4>美国机构表示，“收购”交易必须面临反垄断审查</h4>
+<p>美国监管机构表示，仅收购另一家公司的员工和技术的公司仍必须通知联邦政府并接受强制性反垄断审查——这一政策变化可能会影响人工智能公司从专业人士那里获取人才和技术的能力</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 05:45</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>03</span></div>
+<h4>美光销售预测令投资者失望</h4>
+<p>美光科技公司公布的销售预测未能打动投资者，预计第二财季营收约为 680 亿美元。该公司还将其股票回购计划增加了 360 亿美元。 Janus Henderson 研究分析师 Shaon Baqui 在“彭博社</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 05:42</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>04</span><span class='dup'>重复</span></div>
+<h4>英伟达丑闻是特朗普、黄仁勋2027年的主要通配符</h4>
+<p>由于特朗普政府高级官员对美国出口管制以及涉及 Megaspeed 前高管爱丽丝·黄 (Alice Huang) 的正在进行的调查提出了不同的说法，英伟达 (Nvidia) 的黄仁勋 (Jensen Huang) 丑闻在华盛顿引起了越来越多的关注。商务部长霍华德·卢特尼克指责财政部</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 05:38</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>05</span></div>
+<h4>摩根士丹利表示，人工智能债券热潮明年可能达到顶峰</h4>
+<p>摩根士丹利表示，人工智能借贷热潮预计将在 2027 年达到新的高度，尽管此后狂热可能会有所缓解。</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 05:16</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>06</span></div>
+<h4>艾伯塔省称网络攻击者已泄露个人信息</h4>
+<p>一名阿尔伯塔省官员表示，针对阿尔伯塔省政府的网络攻击导致居民数据在网上大规模泄露。</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 04:57</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>07</span></div>
+<h4>税收裁决后三星将停止在墨西哥生产烤箱</h4>
+<p>三星电子公司决定关闭其在墨西哥的烤箱生产，因为该公司认为投资环境不断恶化，特别是在最高法院就税收问题作出不利裁决之后。</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 04:24</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>08</span></div>
+<h4>播客的视频透视主张 Terry Gross</h4>
+<p>在电台工作了半个世纪后，《新鲜空气》的主持人正在适应 YouTube 的新要求</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 04:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>09</span></div>
+<h4>迪士尼批准授权聊天机器人背后的技术，据称该技术会伤害儿童</h4>
+<p>华特迪士尼公司获得法院许可，可以授权儿童人工智能聊天机器人背后的技术，并保护构建该平台的程序员免受任何声称聊天机器人伤害儿童的潜在诉讼。</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 03:46</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>10</span></div>
+<h4>Nvidia 向云提供商提出收入分享条款</h4>
+<p>英伟达正在提出一种新的商业模式，在该模式下，它将保留美国境外数据中心服务器的所有权，并与云提供商分享收入。艾德·勒德洛报道。 （来源：彭博社）</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 03:39</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>11</span><span class='dup'>重复</span></div>
+<h4>帕内塔称，卢特尼克在证词中“逃避责任”</h4>
+<p>曾担任国防部长和中央情报局局长的莱昂·帕内塔表示，商务部长霍华德·卢特尼克在参议院银行委员会就英伟达芯片出口管制问题作证时“逃避责任”。帕内塔表示，特朗普总统应该建立</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 03:30</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>12</span></div>
+<h4>通电：Apple Vision Pro 的道路走到了尽头？</h4>
+<p>在 Vision Pro 首次亮相不到三年后，苹果公司就开始缩减其销量。在本期 Power On 播客中，马克·古尔曼 (Mark Gurman) 和克里斯·韦尔奇 (Chris Welch) 讨论了耳机的不确定未来以及可能导致消费者兴趣下降的设计缺陷。 （来源：彭博社）</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 03:08</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>13</span></div>
+<h4>没有美国，比亚迪无法赶上丰田</h4>
+<p>美国国会通过了一项禁止中国汽车制造商进入美国的法案，比亚迪誓言无论如何都要到 2030 年成为全球最大的汽车制造商。彭博社观点专栏作家朱莉安娜·刘（Juliana Liu）和大卫·菲克林（David Fickling）解释了为什么比亚迪的工厂数量和丰田的持久力使这一任务成为一项艰巨的任务。 （来源：彭博社</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 02:46</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>14</span></div>
+<h4>英伟达在黄氏审查中宣布 130 亿美元拥抱交易</h4>
+<p>英伟达公司正寻求打消对其斥资近 130 亿美元收购 Hugging Face 的怀疑态度，并承诺在这家芯片制造商努力应对对其更广泛业务交易日益严格的审查之际，保持该人工智能平台的中立性。</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 02:43</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>15</span></div>
+<h4>马斯克的 Grok 被指控助长人类赌博习惯和自杀</h4>
+<p>埃隆·马斯克 (Elon Musk) 的 xAI 被一名 27 岁马里兰州男子的家人起诉，据称该男子在 Grok 向他提供赌博建议后失去了毕生积蓄，后来根据聊天机器人提供的指令自杀了。</p>
+<div class='src'>来源：Bloomberg Technology · 12-18 01:57</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>16</span></div>
+<h4>卢特尼克将战斗防御中的筹码控制差距归咎于自己</h4>
+<p>美国商务部长霍华德·卢特尼克 (Howard Lutnick) 将美国出口管制的漏洞归咎于财政部长斯科特·贝森特 (Scott Bessent) 和其他特朗普政府官员，这是对商务部允许英伟达 (Nvidia) 公司的人工智能芯片转移到中国的指控的有力辩护。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 22:23</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>17</span></div>
+<h4>美光科技股价陷入强劲增长和人工智能“拉锯战”</h4>
+<p>美光科技公司预计在收盘后公布第一季度业绩时将显示强劲增长，但投资者预计该股不会摆脱下半年的困境。</p>
+<div class='src'>来源：Bloomberg Technology · 12-17 18:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>18</span></div>
+<h4>《新闻周刊》因抄袭 OpenAI 新闻而对 OpenAI 提起集体诉讼</h4>
+<p>《新闻周刊》针对 OpenAI 抄袭其新闻内容提起集体诉讼 《华盛顿邮报》</p>
+<div class='src'>来源：Washington Post via Google News · 12-18 06:13</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>19</span></div>
+<h4>焦点：航空公司转向人工智能来增加机票收入，引发对票价和隐私的担忧</h4>
+<p>焦点：航空公司转向人工智能来增加机票收入，引发对票价和隐私的担忧 路透</p>
+<div class='src'>来源：Reuters via Google News · 12-18 05:47</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Asia</span><span class='idx'>20</span></div>
+<h4>亚洲是否会在 2027 年陷入人工智能引发的金融危机？</h4>
+<p>随着 2026 年接近尾声，华尔街银行正在制定对主要经济体和行业的未来一年展望。不言而喻，明年最大的风险之一是人工智能引发的金融崩溃。美国银行表示，人工智能热潮是一把“双刃剑</p>
+<div class='src'>来源：South China Morning Post Asia · 12-18 05:30</div>
+</div>
+</section>
+<section class='sec' id='events'>
+<div class='sec-head'><h2>热门事件</h2><em>AI Agent Space · 要闻</em></div>
+<div class='sec-desc'>AI观潮榜单停更，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div>
+<div class='ev'><div class='rank'>01</div><div class='body'>
+<h4>美光公司警告需求压力，尽管其预测收入高于预期</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/18 05:56</span></div>
+</div></div>
+<div class='ev'><div class='rank'>02</div><div class='body'>
+<h4>焦点：航空公司转向人工智能来增加机票收入，引发对票价和隐私的担忧</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/18 05:47</span></div>
+</div></div>
+<div class='ev'><div class='rank'>03</div><div class='body'>
+<h4>美国众议院投票通过中国汽车禁令，并发送给特朗普</h4>
+<p>美国众议院投票通过中国汽车禁令，发送给特朗普 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/18 05:45</span></div>
+</div></div>
+<div class='ev'><div class='rank'>04</div><div class='body'>
+<h4>内部备忘录显示，美国国务院在“潜在安全事件”后关闭了一些系统</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/18 05:40</span></div>
+</div></div>
+<div class='ev'><div class='rank'>05</div><div class='body'>
+<h4>纽约市批准监管亚马逊包裹递送的安全法案</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/18 05:39</span></div>
+</div></div>
+<div class='ev'><div class='rank'>06</div><div class='body'>
+<h4>美国司法部威胁挑战爱泼斯坦提交的法律，支持特朗普</h4>
+<p>美国司法部威胁要挑战爱泼斯坦提交的法律，支持特朗普 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/18 05:34</span></div>
+</div></div>
+<div class='ev'><div class='rank'>07</div><div class='body'>
+<h4>面对两党的愤怒，商务部长卢特尼克转移了英伟达丑闻的责任</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/18 05:20</span></div>
+</div></div>
+<div class='ev'><div class='rank'>08</div><div class='body'>
+<h4>共和党国会不顾特朗普的反对，迅速推翻了爱泼斯坦的否决</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/18 05:09</span></div>
+</div></div>
+<div class='ev'><div class='rank'>09</div><div class='body'>
+<h4>英国首相伯纳姆公布重塑英国、复兴国家的十年计划</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/18 04:53</span></div>
+</div></div>
+<div class='ev'><div class='rank'>10</div><div class='body'>
+<h4>要点：共和党人攻击特朗普的盟友卢特尼克，在爱泼斯坦问题上蔑视总统</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/18 04:46</span></div>
+</div></div>
+</section>
+<footer>
+数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-18 08:20<br>
+英文内容已自动译为中文；报道以原站为准。
+</footer>
+<a class='totop' href='#' aria-label='回到顶部'>↑</a>
+<script>window.addEventListener('scroll',function(){document.querySelector('.totop').classList.toggle('show',window.scrollY>600)},{passive:true});</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</div></body></html>
