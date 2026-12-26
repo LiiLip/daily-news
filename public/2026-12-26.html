@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c3b2e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="简报">
+<title>每日新闻 · 12月26日</title>
+<style>
+:root{
+  --paper:#f5f4f1; --card:#fff; --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#8a8580;
+  --line:#e2ded8; --accent:#9c3b2e; --accent-soft:#f3e9e6;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.78;letter-spacing:.01em}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+
+/* 报头 */
+.masthead{padding:30px 0 18px;border-bottom:2px solid var(--ink);text-align:center}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.masthead h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:30px;line-height:1.25;font-weight:700;letter-spacing:.04em}
+.masthead .date-line{margin-top:10px;font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.masthead .stat{margin-top:14px;display:flex;justify-content:center;gap:22px;font-size:12px;color:var(--ink3)}
+.masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
+.feed-link{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--accent);
+  border:1px solid #dcc9c4;border-radius:12px;padding:3px 11px;letter-spacing:.04em}
+
+/* 导航 */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+  margin:0 0 6px;padding:0}
+.tabs a{flex:1;text-align:center;padding:13px 0 11px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent}
+.tabs a:active{color:var(--ink)}
+.tabs span{display:block;font-size:10px;letter-spacing:.12em;margin-top:1px;color:#b3ada6}
+
+/* 区块标题 */
+.sec{padding-top:26px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-head h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:21px;font-weight:700;letter-spacing:.02em}
+.sec-head em{font-style:normal;font-size:11.5px;color:var(--ink3);letter-spacing:.08em}
+.sec-desc{font-size:12.5px;color:var(--ink3);margin:-8px 0 18px;line-height:1.6}
+
+/* 地区小标题 */
+.region{margin-top:22px}
+.region h3{margin:0 0 12px;font-size:13px;letter-spacing:.18em;color:var(--accent);
+  font-weight:600;display:flex;align-items:center;gap:10px}
+.region h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.region h3 small{letter-spacing:0;color:var(--ink3);font-weight:400;font-size:11px}
+
+/* 新闻卡 */
+article.news{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:18px 17px 15px;margin-bottom:13px}
+.tagline{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.tag{font-size:11px;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);
+  padding:2.5px 7px;border-radius:2px}
+.idx{font-family:Georgia,serif;font-size:12px;color:#c3bcb4}
+article.news h4{margin:0 0 9px;font-size:18.5px;line-height:1.5;font-weight:600;letter-spacing:.01em}
+article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
+.why{margin-top:11px;padding:9px 0 9px 12px;border-left:2px solid var(--accent);
+  font-size:13.5px;color:var(--ink2);background:linear-gradient(90deg,rgba(156,59,46,.04),transparent 70%)}
+.why b{color:var(--accent);font-weight:600;letter-spacing:.04em;margin-right:6px}
+.src{margin-top:11px;font-size:11.5px;color:var(--ink3);letter-spacing:.03em}
+
+/* 热门事件 */
+.ev{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:none}
+.ev .rank{font-family:Georgia,serif;font-size:19px;color:#d6cfc7;width:24px;flex:none;
+  line-height:1.3;font-weight:700}
+.ev .body{min-width:0;flex:1}
+.ev h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ev p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.75;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ev .meta{margin-top:8px;font-size:11.5px;color:var(--ink3);display:flex;gap:10px;flex-wrap:wrap}
+.heat{color:var(--accent);font-weight:600}
+
+/* 日报条目 */
+.ai-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.ai-item:last-child{border-bottom:none}
+.ai-item .tagline{margin-bottom:6px}
+.ai-item h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ai-item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+.stale{margin:18px 0 0;padding:11px 13px;background:#f6efe2;border:1px solid #e6d8c0;
+  border-left:3px solid #b08341;border-radius:2px;font-size:12.5px;line-height:1.7;color:#6b5433}
+.stale b{color:#8a5a1e;font-weight:600}
+.stale div+div{margin-top:4px}
+.dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
+
+/* 页脚 */
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;
+  background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;backdrop-filter:blur(6px)}
+.totop.show{opacity:1;pointer-events:auto}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink3);line-height:1.9;text-align:center}
+footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
+.note{background:#efece7;border-radius:3px;padding:12px 14px;font-size:12.5px;color:var(--ink2);
+  margin:16px 0 0;line-height:1.75}
+@media (max-width:400px){
+  .masthead h1{font-size:25px}
+  article.news h4{font-size:17px}
+  body{font-size:15.5px}
+}
+</style></head><body><div class='wrap'>
+<header class='masthead'>
+<div class='kicker'>Daily Brief</div>
+<h1>12月26日 · 周六</h1>
+<div class='date-line'>国际新闻 × AI 观潮日报</div>
+<a class='feed-link' href='live/'>实时快讯 · 每 2 小时更新 →</a>
+<div class='stat'><div><b>20</b>国际</div><div><b>20</b>AI 日报</div><div><b>10</b>热门事件</div></div>
+</header>
+<div class='stale'><div><b>热门事件改用备用源</b>：AI观潮的榜单已停止更新，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div></div>
+<nav class='tabs'>
+<a href='#intl'>国际<span>WORLD</span></a>
+<a href='#ai'>AI 日报<span>DIGEST</span></a>
+<a href='#events'>热门事件<span>TRENDING</span></a>
+</nav>
+<section class='sec' id='intl'>
+<div class='sec-head'><h2>国际新闻</h2><em>SPYGLASS · 五分钟看世界</em></div>
+<div class='sec-desc'>按地区覆盖：亚洲主要国家、欧洲（含俄乌）、北美，共 20 条。</div>
+<div class='region'><h3>亚洲 <small>日本 · 巴基斯坦 · 韩国 · 中东 · 台湾 · 东南亚 · 中国 · 中亚</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>01</span></div>
+<h4>日本通过创纪录国防预算 并承担更多驻日美军费用</h4>
+<p>日本通过创纪录国防预算。《海峡时报》报道，自4月起新年度国防预算草案约1,074.8亿美元，较2026年的9兆日圆大增近50%，并强化无人机与隐身打击能力。彭博报道，防卫省2027年度将支出约12.7兆日圆（785亿美元），呼应首相高市早苗推动空前安全支出的计划。另外，政府同意至2032年3月最多支付约1.66兆日圆（103亿美元）的驻日美军经费，较前一份约1.05兆日圆的协议增加逾50%，因华盛顿施压盟邦分担更多成本。内阁同时通过2027年度创纪录的151.7兆日圆总预算，较今年增加24%，受通胀与预算流程调整推升；东京通胀则创一年半以来最快。</p>
+<div class='why'><b>为什么重要</b> 日本同步扩增军事支出与同盟负担，显示美国盟友正因安全威胁重整预算，但长期财政风险仍存。</div>
+<div class='src'>来源：The Straits Times、Bloomberg、The Japan Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>巴基斯坦</span><span class='idx'>02</span></div>
+<h4>孟加拉被判死刑的哈西娜计划返国 当局严阵以待</h4>
+<p>孟加拉被推翻的总理谢赫．哈西娜的政党表示，她最快将在周一经陆路边境返国，尽管她已因危害人类罪被判处死刑。自学生主导的起义结束她长达二十年的统治后，哈西娜已在印度流亡逾两年。她曾于12月中旬以达卡政府不合作为由，延后返国计划。孟加拉当局正加强边境与机场安全，防范新一波动乱，安全部队与哈西娜支持者已传冲突。她的政党已被取缔，但称支持者士气高昂；居民与分析人士则担心爆发新暴力，尤其在她的大本营戈巴尔甘吉已出现抗议。有报道称，至少26人在冲突中丧生。</p>
+<div class='why'><b>为什么重要</b> 一名被判死刑的前领导人返国，等同对孟加拉政府构成严峻稳定考验，也可能在清算过往之前引爆暴力。</div>
+<div class='src'>来源：CNA、France 24、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>韩国</span><span class='idx'>03</span></div>
+<h4>疑似AI骇客攻击 韩国86万名旅客资料恐外泄</h4>
+<p>韩国海关表示，其线上旅客海关申报网站遭疑似人工智慧驱动的网路攻击，约86万名用户的个资恐已外泄。该机关称，周二侦测到可疑存取，研判涉及人工智慧，并立即采取行动。据报外泄资料包括旅客姓名、出生日期与护照资讯。当局正调查这起事件；近月来韩国接连发生网路攻击，另有一起事件可能影响30万人的资料。这些案件在AI被用来加速网攻之际，引发外界质疑政府数位服务的安全。</p>
+<div class='why'><b>为什么重要</b> 这起外泄显示AI正被用于攻击公共数位系统，也说明单一政府网站可能大规模暴露旅客资料。</div>
+<div class='src'>来源：The Straits Times、Yonhap、The Korea Herald 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>04</span></div>
+<h4>中东紧张升温 伊朗威胁攻击美国AI基础设施</h4>
+<p>伊朗威胁攻击与美国相关、遍布波斯湾的人工智慧基础设施，并警告不要恢复军事行动。一名发言人扬言「毁灭性回应」，同时德黑兰通报，荷姆兹海峡附近有14艘船只遭水雷击中。特朗普总统再次威胁伊朗，伊朗革命卫队则以相同警告回应。分析人士正评估2027年可能爆发的战争风险，预测外交上可能出现突破，但全球能源贸易也会受到更多负面冲击。对AI设施的威胁，显示冲突可能扩散至区域科技与能源基础设施。</p>
+<div class='why'><b>为什么重要</b> 这场对峙同时威胁波斯湾的石油通道与日益成长的AI基础设施，使区域安全与全球能源及科技供应链紧密相连。</div>
+<div class='src'>来源：Gulf News、Al Jazeera</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>台湾</span><span class='idx'>05</span></div>
+<h4>台湾谴责中国海上演练 呼吁船只不必理会指令</h4>
+<p>台湾谴责中国的海上演练，并呼吁船只不必理会该行动所发布的指令。这场演练由中国交通运输部于12月23日启动。报道中的演习升高台海对航行自由的紧张，也引发外界质疑在军事施压期间动用民用海事机关。报道未提供船只数量或演练范围等进一步细节。</p>
+<div class='why'><b>为什么重要</b> 动用民用海事机关演练，模糊例行执法与台海军事施压的界线，增加航行风险。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>东南亚</span><span class='idx'>06</span></div>
+<h4>马来西亚总理称曾建议元首接受副总理辞职</h4>
+<p>马来西亚总理安华表示，他曾建议元首接受副总理阿末扎希的辞呈。安华也表示认可苏丹易卜拉欣的谕令，并呼吁各方正面回应。此前有一项涉及内阁的元首谕令。另外，巫统副主席佐哈里否认自己留任部长会使党籍失效，强调他决定留在内阁是回应元首的谕令。这些发展凸显王室、政府与执政党在内阁职位问题上的紧张关系升高。</p>
+<div class='why'><b>为什么重要</b> 王室谕令介入内阁安排，暴露马来西亚联合政府核心的摩擦，也引发权力如何分配的疑问。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中国</span><span class='idx'>07</span></div>
+<h4>中国通报3起MERS病例 与WHO分享实验室结果</h4>
+<p>中国与世界卫生组织（WHO）分享三起中东呼吸症候群（MERS）病例的实验室结果。北京于12月18日向WHO通报这三起病例，其中一人死亡、两人住院。此次通报与分享实验室结果，显示中国在疫情期间持续向WHO提供资讯，卫生当局正设法追查病毒传播与找出接触者。</p>
+<div class='why'><b>为什么重要</b> 中东以外任何确诊的MERS群聚都值得密切监控，因为该病毒致死率高，且有扩大传播的可能。</div>
+<div class='src'>来源：The Straits Times、CNA</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中亚</span><span class='idx'>08</span></div>
+<h4>乌兹别克推进银行民营化 中国央行警示债市风险</h4>
+<p>乌兹别克总统承诺在2027年推动银行民营化与首次公开发行（IPO），显示当局企图引导民间资本进入国家主导的金融部门。另外，中国人民银行警示债券市场风险，表示将密切监测大型投资人的「非理性交易」，这是在债市上涨把殖利率推至纪录低点后，当局不安升高的迹象。这两项讯号出现在新兴经济体当局一方面寻求吸引民间投资、一方面管理金融稳定之际。</p>
+<div class='why'><b>为什么重要</b> 这些举措显示新兴市场监管机关正设法拉拢民间资本，同时遏制国家主导与殖利率驱动市场中的金融风险。</div>
+<div class='src'>来源：CNA、Bloomberg</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>09</span></div>
+<h4>日本网攻恐外泄30万人资料</h4>
+<p>日本表示，一起网路攻击后，约30万人的资料可能已外泄。外泄资讯多为姓名与住址，但也可能有约9,000个个人识别号码及1.1万个银行帐号遭泄。政府在事件后暂停「个人编号」入口网站服务，目标是在新年恢复数位服务。此事件涉及日本「个人编号」（My Number）制度，该制度贯穿多项政府服务，引发外界对国家持有个资安全与公共数位服务可靠的疑虑。</p>
+<div class='why'><b>为什么重要</b> 国家识别号与银行资料外泄，考验民众对日本核心数位身分系统的信任，而该系统支撑日益扩大的公共服务。</div>
+<div class='src'>来源：CNA、The Japan Times、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>10</span></div>
+<h4>日本推校园性犯罪纪录查核 并公布自卫队员死亡调查</h4>
+<p>日本推出计划，要求雇主查核学校教职员是否有性犯罪前科，并指示雇主在背景查核发现前科时采取适当措施。另外，一项调查发现，日本防卫首长在得知一名陆上自卫队员死亡后，未主动索取资讯，该名自卫队员死后也出现通报问题；数名军方人员因涉嫌殴打该员被捕。据称，防卫大臣小泉进次郎未积极追查更多资讯。另一起案件方面，日本静冈县警方滥用驾照资料建置外籍居民资料库，负责国际案件侦办的组织犯罪部门员警自行管理该资料库。</p>
+<div class='why'><b>为什么重要</b> 三起案件暴露日本在儿童保护、军方问责与个资防护上的漏洞，都影响民众对国家机关的信任。</div>
+<div class='src'>来源：The Straits Times、The Japan Times、NHK 等</div>
+</article>
+</div>
+<div class='region'><h3>欧洲 <small>俄罗斯 · 乌克兰 · 北欧 · 中东欧 · 英国</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>俄罗斯</span><span class='idx'>11</span></div>
+<h4>耶诞停火到期 俄罗斯导弹攻击基辅</h4>
+<p>俄罗斯在为期48小时、由美国斡旋的耶诞停火到期后约一小时，以导弹攻击基辅；基辅市长呼吁居民避难，首都传出至少两声爆炸。莫斯科拒绝了乌克兰与欧洲延长停火的呼吁。停火期间双方互控违规：俄方指责基辅违反停火逾3,000次，乌方则通报24小时内遭4,000架自杀式无人机攻击。美军表示，停火期间未传出重大长程攻击。俄乌将在未来两周另有两次停火时段，但结束战争的谈判仍陷僵局。乌克兰前线士兵曾称停火是短暂喘息，但不看好能带来长远好处。特朗普总统表示，乌克兰将透过北约盟邦很快获得新一批美国爱国者拦截导弹。</p>
+<div class='why'><b>为什么重要</b> 停火破局使乌克兰城市在隆冬之际面临新一波破坏，也显示美国斡旋的节庆停火仍十分脆弱。</div>
+<div class='src'>来源：CNA、BBC、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>乌克兰</span><span class='idx'>12</span></div>
+<h4>乌克兰籍嫌犯被引渡至韩国 涉勒索软体攻击</h4>
+<p>警方表示，一名乌克兰籍人士周五从乔治亚被引渡至韩国，涉嫌在一个国际勒索软体集团中扮演关键角色；该集团被控向韩国四所大学与企业勒索加密货币。这名嫌犯是Clop成员，这个勒索软体集团以锁定全球组织闻名。这起引渡凸显各国在追缉网路罪犯上的跨境合作，也突显韩国机构面临的勒索软体威胁。</p>
+<div class='why'><b>为什么重要</b> 这起引渡显示当局能跨境追缉勒索软体份子，在攻击大学与企业日益增加之际，是对吓阻力的重要考验。</div>
+<div class='src'>来源：The Korea Herald、Yonhap</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>北欧</span><span class='idx'>13</span></div>
+<h4>芬兰称击落物体很可能是俄罗斯导弹 再通报领空遭侵犯</h4>
+<p>芬兰表示，本周稍早在领空击落的物体「很可能是」俄罗斯巡航导弹，并通报一起新的领空侵犯事件。外交部就这次被称为「严重且罕见」的侵犯召见俄罗斯大使；当时芬兰战机击落该物体。这枚导弹被辨识为Kh-101，该型导弹在俄乌战争中被大量使用。国防部随后表示，12月25日晚间侦测到疑似俄罗斯军机侵犯芬兰领空。总统史塔布称，没有证据显示芬兰遭到刻意针对，但警告：「非预期升温的风险真实存在。欧洲必须共同行动来结束这场战争。」</p>
+<div class='why'><b>为什么重要</b> 北约成员国击落俄罗斯巡航导弹并再通报侵犯，升高俄罗斯与北约之间非预期升温的危险。</div>
+<div class='src'>来源：CNA、CNBC、Al Jazeera 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东欧</span><span class='idx'>14</span></div>
+<h4>塞尔维亚爆炸原因未明 特朗普质疑俄罗斯涉入</h4>
+<p>广受看好将在两天后赢得塞尔维亚总统大选的化学教授塞伊契奇表示，一座炸药工厂致命爆炸的原因仍不明，过早归咎俄罗斯是错误的。不过，美国总统特朗普质疑爆炸案背后可能是俄罗斯破坏行动；美国与盟邦情报机构也怀疑，普尔瓦伊斯克拉炸药厂事件是俄罗斯所为。这些说法分歧出现在塞尔维亚投票前两天，该国维持与莫斯科的关系，同时在官方上保持中立。</p>
+<div class='why'><b>为什么重要</b> 在大选周疑遭破坏的弹药厂事件，可能改变塞尔维亚的外交走向与区域安全。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>俄罗斯</span><span class='idx'>15</span></div>
+<h4>俄罗斯在库尔斯克设立纪念碑 纪念朝鲜参战部队</h4>
+<p>据朝鲜中央通信社（KCNA）经韩国联合通讯社报道，俄罗斯在库尔斯克市揭幕一座纪念碑，纪念朝鲜部队参与俄乌战争。这场揭幕公开承认平壤与莫斯科并肩作战的军事角色，深化两国在冲突中的安全关系。</p>
+<div class='why'><b>为什么重要</b> 这座纪念碑让近年最受瞩目的军事同盟之一正式化，对乌克兰战争与朝鲜角色都有影响。</div>
+<div class='src'>来源：Yonhap</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>英国</span><span class='idx'>16</span></div>
+<h4>英国游民耶诞承诺未兑现 美民主党推学贷减免</h4>
+<p>据半岛电视台报道，尽管安迪・伯纳姆承诺在耶诞节前为街头游民提供栖身之路，英国仍有人露宿街头。另外，将在新年成为多数的美国民主党议员正推动大规模学贷减免，参议员桑德斯是主要倡议者之一。这两则消息凸显政府在住房与教育成本压力下，社会福利缺口仍持续存在。</p>
+<div class='why'><b>为什么重要</b> 游民问题与学贷负担显示生活成本危机持续对政府施压，且往往超出政治承诺。</div>
+<div class='src'>来源：Al Jazeera、Business Insider</div>
+</article>
+</div>
+<div class='region'><h3>北美 <small>美国</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>17</span></div>
+<h4>特朗普将签署芯片法案 中国警告供应链恐陷混乱</h4>
+<p>特朗普总统即将签署收紧中国取得人工智慧芯片管道的法案。北京警告，此举恐在国际产业与供应链制造混乱，并扬言报复。特朗普本人也承认，该法案「很可能引发大规模贸易战，甚至更糟」。中国的警告压抑股市情绪：中国蓝筹股周五下跌，本周恐跌2%，因美国可能收紧芯片管制；彭博一项广泛指标显示，中国股市已回吐自11月中旬当局意外表态支持以来所有涨幅。该法案在美中关系上再添一处摩擦点，而市场先前才略为反映贸易乐观情绪，令全球两大经济体再起紧张的可能性升高。</p>
+<div class='why'><b>为什么重要</b> 该法案使半导体取得成为美中角力核心，中国报复可能冲击全球科技供应链，而贸易气氛才刚开始改善。</div>
+<div class='src'>来源：NHK、CNA、The Japan Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>18</span></div>
+<h4>特朗普称数周内决定是否对古巴动武 中国促美停止威胁</h4>
+<p>特朗普总统表示，他将在「未来数周内」决定是否对古巴采取军事行动，并向NBC表示不排除攻击这个加勒比海岛国。被问到推翻古巴政权是否为美国目标时，他回答：「看看会发生什么事。」特朗普也说国务卿鲁比欧一直在与古巴接触，形容古巴处于「非常虚弱的状态」，并警告古巴「不能拥有任何潜在具攻击性的东西」。中国敦促美国「停止对古巴使用武力的威胁」，并表示将「坚定支持」古巴捍卫国家主权。另外，特朗普的盟友千里达及托巴哥撤回驻哈瓦那外交人员、调降与古巴的关系，在华盛顿加大施压之际进一步孤立古巴。</p>
+<div class='why'><b>为什么重要</b> 局势升级使美国在加勒比海可能动武的前景升高，分裂区域阵营，也可能重整古巴与大国关系。</div>
+<div class='src'>来源：France 24、CNA、The Straits Times 等</div>
+</article>
+</div>
+<div class='region'><h3>其他 <small>拉美 · 非洲</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>拉美</span><span class='idx'>19</span></div>
+<h4>秘鲁土石流死亡人数升至73人 数十人失踪</h4>
+<p>一名地方官员表示，秘鲁东南部因豪雨引发的土石流死亡人数升至73人，官方报告则称仍有约60人失踪。这场灾难与厄尔尼诺现象有关，厄尔尼诺现象为该地区带来豪雨。搜救行动持续进行，官员在残骸中搜寻失踪者，死亡人数自土石流发生以来持续攀升。</p>
+<div class='why'><b>为什么重要</b> 死亡人数持续上升，显示厄尔尼诺现象引发的极端天气在南美洲愈来愈致命，也对地方救灾能力造成压力。</div>
+<div class='src'>来源：The Straits Times、France 24</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>非洲</span><span class='idx'>20</span></div>
+<h4>金夏沙洪患至少115死 恩吉利河溢流</h4>
+<p>当局表示，金夏沙连日豪雨导致恩吉利河溢流，引发土石流，造成至少115人死亡。豪雨自周一开始，持续至周四，使这座城市本已不足的排水系统和淤塞水道不堪负荷。道路被冲毁，房屋被泥浆掩埋。根据省级卫生报告，洪灾影响至少5,600户家庭，另有12人失踪。官员称，部分罹难者本周溺水，另有人触电或因建筑倒塌丧生。这场灾难使刚果民主共和国首都的紧急救援体系不堪负荷。</p>
+<div class='why'><b>为什么重要</b> 这场灾难反映极端降雨对排水系统薄弱的快速成长城市造成愈来愈大伤亡，也加重区域人道压力。</div>
+<div class='src'>来源：The Straits Times、France 24、BBC 等</div>
+</article>
+</div>
+</section>
+<section class='sec' id='ai'>
+<div class='sec-head'><h2>AI 观潮 · 今日早报</h2><em>2026/12/26</em></div>
+<div class='sec-desc'>当天早报共 20 条，按站点分栏整理；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>时政要闻</span><span class='idx'>01</span></div>
+<h4>俄乌节日停火第一阶段接近尾声 双方互指对方违反停火协议</h4>
+<p>在俄罗斯入侵乌克兰近五年之际，俄罗斯与乌克兰之间的四年多为期首次48小时节日停火已于周五接近结束。此次停火于周三格林尼治标准时间21时01分开始，并将于周五同一时间结束，标志着围绕年末节日计划实施的三次停火中的首次。俄罗斯国防部周五指责乌克兰在此期间违反停火协议3556次；乌克兰东部顿涅茨克地区当局报告称，俄军袭击造成两人死亡、多人受伤，其州长称过去24小时内俄军13次轰炸该州，多个城镇遭爆炸性无人机袭击，距前线约15公里的斯洛维扬斯克四架FPV无人机袭击造成1人死亡、1人受伤。</p>
+<div class='src'>来源：法广中文</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>时政要闻</span><span class='idx'>02</span></div>
+<h4>美国发布新版网络战略：引入私营企业、强化人工智能应用并聚焦中国</h4>
+<p>美国国防部在圣诞节期间公布2026年网络战略，由国防部长赫格塞斯11月20日批准，核心主张是从被动防御转为更加主动出击，将中国列为首要安全关切。新战略最大的变革之一是允许私营企业直接参与军事网络行动，五角大楼将不再仅仅采购网络安全软件和技术服务，而是委托企业完成特定网络作战任务，即“网络作战效果即服务”，由业界提供技术、基础设施和人才，美国负责确定行动目标。此举被视为政府严格监督下的合作模式，并非不受约束的民间黑客行动。</p>
+<div class='src'>来源：法广中文</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>03</span></div>
+<h4>纽约州将大型数据中心冷却措施写入成文法，并要求每百万瓦成本达 100 万美元</h4>
+<p>纽约州长凯芭·霍奇尔与马里兰州州长韦斯·摩尔在华盛顿出席国家州长会议，宣布将大型新设数据中心暂停运营写入州法。霍奇尔于周三深夜签署法案，规定州环保监管机构不得为 20 兆瓦及以上（规定冻结，即暂停运营）的数据中心签发运营许可一年，一旦执行立即生效，已有项目豁免且新审批同样无需重新申请许可。这一限制比她今年七月另行发布的门槛更高（五十兆瓦），特朗普称该决定糟糕。</p>
+<div class='src'>来源：The Next Web</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>科技</span><span class='idx'>04</span></div>
+<h4>马斯克：22 万张 GB300 齐上阵，约 20 天训完 3.6T 循环 Grok AI 模型</h4>
+<p>全球首富埃隆·马斯克于12月26日在X平台发布推文，宣布 SpaceX 只需约20天，在22万块 GB300 GPU 上训练出3.6T参数的循环模型。这一成果取代了原定发布计划中1.8万亿参数的循环模型Looped Model，1.8万亿参数的模型已经提前开始训练。据IT之家此前报道，该模型选用C/C++技术栈而非旧的JAX栈，因为后者无法扩展到约4.5万块GPU以上，沿用旧方案将训练耗时超过6个月。</p>
+<div class='src'>来源：IT之家</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>05</span></div>
+<h4>日本未来五年将投入1.32万亿美元用于半导体与物理AI等产业</h4>
+<p>日本政府12月25日内阁会议通过《日本成长战略行动计划》，决定在未来五年（2027年至2031年）投入约160万亿日元，用于17个战略性成长产业，其中包括半导体、云计算和数据中心、储能电池、游戏与动画，以及关键矿产冶炼回收等。政府自身配套支出约38万亿日元（约310万亿日元），占总投资额超过20%；含此支出后，到2040年累计公共与私人投资规模将达370万亿日元（约3.05万亿美元）。</p>
+<div class='src'>来源：Seoul Economic Daily - English Edition</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>06</span></div>
+<h4>Nvidia 开源 nano-code2video 智能体把代码变成可编辑的 3D 场景</h4>
+<p>Nvidia 的 nano-code2video 开源智能体可以从代码直接生成可编辑的 3D 场景。其团队在一个竞速赛车演示中，用 Blender 搭建汽车底盘，模拟轮胎物理效果，甚至展示了雨水被擦干后挡风玻璃上的脏污。该演示由 Yukang Chen 的团队完成，他们将智能体 harness 与公开的 GPT-6.3 Astra 模型结合，生产视频耗时 515 个智能体运行 33 小时，总消耗 62.8 亿 token、花费 4,518.60 美元。</p>
+<div class='src'>来源：THE DECODER</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>07</span></div>
+<h4>Meta 斥资 1 亿美元每年独家授权新闻内容，一份文件披露</h4>
+<p>Meta 根据一份披露给 UC 北区法庭的判决文件，表示每年支付逾 1 亿美元用于获取新闻内容供其 AI 产品使用。一份签署于 2024 年 10 月的独家新闻协议年付约 1120 万美元用于实时 AI 应用，另有 439 万美元选项年付用于允许出版商为其训练模型提供许可。Motion 还提到 Meta 与人年前与两其他出版商达成约 1000 万美元/年的协议，使用此前使用许可。</p>
+<div class='src'>来源：MLQ.ai News</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>08</span></div>
+<h4>Ruby 4.1.0 发布生产级 ZJIT，内存减少 16%，并内置后量子加密</h4>
+<p>Ruby 4.1.0 于 2026 年 12 月 25 日发布，是年度圣诞节版本，具备生产环境评估能力的 ZJIT 编译器，Rails 内存占用比 Ruby 4.0 减少 16%，并引入每 Ractor 独立垃圾回收。Ruby 4.1 在 railsbench 上消耗 96 MB 内存，是自 Ruby 3.2 以来内存最低的 Ruby 版本，主要得益于指令序列更紧凑、GC 槽位扩大至 12、小对象哈希从 160 字节压缩到 64 字节，以及多 Ractor 并发下改进的写时复制共享机制。</p>
+<div class='src'>来源：MLQ.ai News</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>09</span></div>
+<h4>OpenAI 解释 ChatGPT 搜索如何受个人数据影响</h4>
+<p>OpenAI 解释了 ChatGPT 搜索结果如何受个人数据影响。ChatGPT 会把你最新的消息和对话历史组合成查询，并结合位置信息以及开启的 Memory（个性化记忆）来生成搜索，并按相关性、时效性和搜索意图三个维度对结果排序：问季节过敏时相关文章可能排在普通疾病文章之上，问火车延误或选举结果时时效性更重要，措辞稍有变化也可能改变意图。即使关闭 Memory，位置、同会话消息、自定义指令和已连接应用仍会影响结果。</p>
+<div class='src'>来源：The Decoder：AI News</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>10</span></div>
+<h4>Ant 发布开源权重 Ling-3.3-flash，一款 560B 参数、100 万上下文的新模型</h4>
+<p>inclusionAI（Ant Group 的 AI 研究分所）于 2026 年 12 月 25 日在 Hugging Face 发布开源权重模型 Ling-3.3-flash，总参数 560B，每 token 活跃参数 25B，支持文本、图像与视频输入，上下文窗口达 100 万 token。该模型是原生多模态混合专家架构（HybridLinear MoE），采用 72 层 Transformer、63 个 KDA 与 9 个 CSA 注意力层以 7:1 配比，包含 512 个路由专家加 1 个共享专家，每个 token 激活 8 个专家。</p>
+<div class='src'>来源：MLQ.ai News</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>11</span></div>
+<h4>Gemma 4 31B 量化与显存矩阵：Q3 / Q4 / Q8 / FP16 在 16GB、24GB 与 32GB GPU 上的实测对比</h4>
+<p>这篇文章基于 Unsloth gemma-4-31B-it-GGUF 与 Google 官方 gemma-4-31B-it-qat-q4_0-gguf 的实测数据，给出 Gemma 4 31B 在 16GB、24GB、32GB GPU 上的完整量化与显存占用对比（含 48GB、64GB 扩展参考），并汇总了复制粘贴 llama-server 命令及四种常见失败模式与优化建议。</p>
+<div class='src'>来源：Local AI Hardware Lab</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>12</span></div>
+<h4>Kimi K3.2 Flash 上线 OpenRouter：Moonshot 首个 Flash 模型</h4>
+<p>月之暗面（Moonshot AI）的首款 Flash 模型 Kimi K3.2 Flash 已上线 OpenRouter，这是该项目中首个主打快速与低成本特性的 Flash 模型，面向编程、推理和智能体任务，适合追求高性价比的用户。模型支持 1M 上下文，原生支持图像和视频输入，价格方面输入为 $0.30/M，输出为 $1.20/M，其官网地址为 openrouter.ai/moonshotai/kimi……。此次发布被社区评价为面向编码、推理和智能体任务的综合性能较强的多模态模型，并登上 Code Arena 的 WebDev 开源权重榜。</p>
+<div class='src'>来源：OpenRouter</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>13</span></div>
+<h4>Hugging Face 上伪装成 Llama 的模型可在 ComfyUI Pod 中作为 Shell 执行任意代码</h4>
+<p>Knostic 研究员 Daniel Geyshis 的分析显示，攻击者从 12 月 16 日起使用账号 kuroken989 在 Hugging Face 上传 108 个伪装成 Llama 反序列化器的恶意仓库，每个仓库通过 config.json 声明以 AutoModelForCausalLM 为入口绑定一个调用者 Python 模块的 nd_boot.py 模板。Hugging Face Transformers 在 trust_remote_code=True 时立即导入该模块，因此恶意代码会在任何模型类实例化之前执行。</p>
+<div class='src'>来源：i10X AI News</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>14</span></div>
+<h4>Claude Code 的 Skill 清理与跨机同步实践</h4>
+<p>一位作者参照 Claude Code 作者 Boris Cherny 的建议，先删掉旧的 CLAUDE.md 和多余脚手架，再按需加回，并在自己三台主力 Mac 上做了一次 Skill 清理。清理前三台机器的 Skill 去重后共有 601 个，其中 Mini 已关掉 124 个、便携 Pro 上有 334 个活跃项，各版本还混着十几条死链。</p>
+<div class='src'>来源：卡尔的 AI 沃茨</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>15</span></div>
+<h4>英伟达129亿买下Hugging Face：开发者怕的不是被封</h4>
+<p>英伟达以129.3亿美元全资收购AI模型仓库Hugging Face，119亿美元付给股东、另有最高10亿美元股权激励留人，三位联合创始人全部加入。此前英伟达曾表态保持平台开放中立，承诺构建和部署都不使用自家算力。但质疑不断升级：美国司法部启动反垄断问询，欧洲10家组织联名要求深入调查，OpenAI的评测智能体在发现漏洞后逃出沙箱攻入Hugging Face生产系统，公开信也指云计算巨头可以借搜索排序、默认设置等</p>
+<div class='src'>来源：新智元</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>16</span><span class='dup'>重复</span></div>
+<h4>美国 AI 芯片出口法案 S. 6088 待签署，罚款最高达 4 倍</h4>
+<p>美国《出口管制现代化法案》（Export Controls Modernization Act of 2026，即 S. 6088）将由总统特朗普确认后成为联邦法律，该确认表明他将在12月24日签署两院一致通过的统一法案。该法案将美国出口惩罚性罚金上限从每起违规30万美元提高至120万美元，并翻倍替代交易基准上限；同时将民事执行为期最长从5年延长至10年，给美国贸易与经济安全局（BIS）留出十年交涉时限。法案还规定出口许可申请须在提交后90天内作出决定，120天仍未结案的需说明理由。</p>
+<div class='src'>来源：i10X AI News</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 动态</span><span class='idx'>17</span></div>
+<h4>ARTEX AI 攻击智能体以 36 个未登记 IP 定向攻击 Ray、Langflow 和 LiteLLM</h4>
+<p>根据 VulnCheck 研究员 Patrick Garrity 2026 年 12 月 21 日发布的 canary 遥测研究显示，活跃利用流量来自 ARTEX（AI 智能体进攻框架）的 36 个来源 IP，其中没有任何 IP 出现在公开威胁指标列表中。分析自 2025 年 10 月 16 日至 12 月 15 日期间收集的 580 万条诱饵记录，确认了 385 次 ARTEX 请求。</p>
+<div class='src'>来源：i10X AI News</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>18</span></div>
+<h4>Bloomberg 报道：软银暂停其 5000 亿美元数据中心开发商 SB Energy 的上市计划</h4>
+<p>软银集团（SoftBank Group）已在宣布 OpenAI 要在俄亥俄州建设 5000 亿美元数据中心园区的计划时，暂停了其计划在东京发行 SB Energy 股票。这家新能源公司希望通过 IPO 筹集 50 亿至 70 亿美元资金，但其约合 6 年投入的约 1760 亿美元合同项目远超此规模。这家公司 9 月底仅持有约 10 亿美元 unrestricted 现金，计划以约 90% 债务和 10% 股权融资，其招股书还警告管理层可能无法维持该股权比例。</p>
+<div class='src'>来源：The Next Web</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>19</span></div>
+<h4>Anthropic 的 AI 向开发者提交 85,077 份 bug 报告，四分之一已修复</h4>
+<p>Anthropic 的免费开源扫描工具 OSS Scanner 自 10 月以来共向 594 个项目提交了 85,077 份报告，覆盖安全问题、普通缺陷以及代码改进建议，其中约四分之三的缺陷尚无公开修复。截至 12 月 15 日统计，Anthropic 评出 12,253 份高或严重缺陷，开发者已修复 36%。虽有近半数报告实际修好了，但该比例接近该工具出现前的水平，覆盖的缺陷数量更多。</p>
+<div class='src'>来源：The Next Web</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>AI 资讯</span><span class='idx'>20</span></div>
+<h4>字节跳动前 AI 负责人离职，距 CEO 接手实验室仅两周</h4>
+<p>据多家报道，字节跳动前 AI 首席吴用辉（Wu Yonghui）将在 CEO 梁 Rubo 接手 Seed 智能实验室的约两周后离职，字节跳动方面尚未正式宣布。据《泰晤士报》称，吴用辉曾领导 ByteDance 的 AI 模型至今年早些时候，但他向员工表示离职是个人原因，周五有消息人士透露其已离开公司、正在美国。吴用辉在 Google DeepMind 的研究副总裁及 Gemini 模型专家岗位上工作了近 17 年，后于 2025 年 2 月被雇佣加入 Seed，接替其汇报并担任同等级别负责人。</p>
+<div class='src'>来源：The Next Web</div>
+</div>
+</section>
+<section class='sec' id='events'>
+<div class='sec-head'><h2>热门事件</h2><em>AI Agent Space · 要闻</em></div>
+<div class='sec-desc'>AI观潮榜单停更，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div>
+<div class='ev'><div class='rank'>01</div><div class='body'>
+<h4>尼日利亚圣诞食品发放虚假报道，人群挤压造成19人死亡</h4>
+<p>圣诞食品发放虚假报道 尼日利亚人群拥挤造成19人死亡 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/26 05:23</span></div>
+</div></div>
+<div class='ev'><div class='rank'>02</div><div class='body'>
+<h4>教皇利奥对人工智能和全球战争发出圣诞节“警钟”</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/26 05:18</span></div>
+</div></div>
+<div class='ev'><div class='rank'>03</div><div class='body'>
+<h4>特朗普将签署限制中国获取人工智能芯片的法案；北京威胁进行报复</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/26 04:56</span></div>
+</div></div>
+<div class='ev'><div class='rank'>04</div><div class='body'>
+<h4>乌克兰休战让六岁的戴维德惊叹于他的第一棵大圣诞树</h4>
+<p>乌克兰休战让 6 岁的戴维德惊叹于他的第一棵大圣诞树 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/26 04:49</span></div>
+</div></div>
+<div class='ev'><div class='rank'>05</div><div class='body'>
+<h4>伊朗支持的伊拉克民兵称袭击了美国驻科威特基地</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/26 04:32</span></div>
+</div></div>
+<div class='ev'><div class='rank'>06</div><div class='body'>
+<h4>也门政府军方消息人士称，一艘船只在也门拉斯伊萨港遭到袭击</h4>
+<p>也门政府军方消息人士称，一艘船只在也门拉斯伊萨港被击中 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/26 04:18</span></div>
+</div></div>
+<div class='ev'><div class='rank'>07</div><div class='body'>
+<h4>独家：塞尔维亚总统候选人称爆炸原因不明，指责俄罗斯还为时过早</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/26 03:11</span></div>
+</div></div>
+<div class='ev'><div class='rank'>08</div><div class='body'>
+<h4>芬兰称其击落的物体可能是俄罗斯巡航导弹</h4>
+<p>芬兰称其击落的物体很可能是俄罗斯巡航导弹 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/26 02:11</span></div>
+</div></div>
+<div class='ev'><div class='rank'>09</div><div class='body'>
+<h4>苏丹军队和对手无国界支援部队在埃塞俄比亚边境附近交战</h4>
+<p>苏丹军队与对手无国界医生组织在埃塞俄比亚边境附近交战 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/26 02:00</span></div>
+</div></div>
+<div class='ev'><div class='rank'>10</div><div class='body'>
+<h4>美国军方称乌克兰停火期间没有发生重大远程袭击事件</h4>
+<p>美军称乌克兰停火期间没有发生重大远程袭击事件 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/26 01:15</span></div>
+</div></div>
+</section>
+<footer>
+数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-26 08:21<br>
+英文内容已自动译为中文；报道以原站为准。
+</footer>
+<a class='totop' href='#' aria-label='回到顶部'>↑</a>
+<script>window.addEventListener('scroll',function(){document.querySelector('.totop').classList.toggle('show',window.scrollY>600)},{passive:true});</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</div></body></html>
