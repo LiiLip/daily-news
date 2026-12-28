@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c3b2e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="简报">
+<title>每日新闻 · 12月28日</title>
+<style>
+:root{
+  --paper:#f5f4f1; --card:#fff; --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#8a8580;
+  --line:#e2ded8; --accent:#9c3b2e; --accent-soft:#f3e9e6;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.78;letter-spacing:.01em}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+
+/* 报头 */
+.masthead{padding:30px 0 18px;border-bottom:2px solid var(--ink);text-align:center}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.masthead h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:30px;line-height:1.25;font-weight:700;letter-spacing:.04em}
+.masthead .date-line{margin-top:10px;font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.masthead .stat{margin-top:14px;display:flex;justify-content:center;gap:22px;font-size:12px;color:var(--ink3)}
+.masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
+.feed-link{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--accent);
+  border:1px solid #dcc9c4;border-radius:12px;padding:3px 11px;letter-spacing:.04em}
+
+/* 导航 */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+  margin:0 0 6px;padding:0}
+.tabs a{flex:1;text-align:center;padding:13px 0 11px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent}
+.tabs a:active{color:var(--ink)}
+.tabs span{display:block;font-size:10px;letter-spacing:.12em;margin-top:1px;color:#b3ada6}
+
+/* 区块标题 */
+.sec{padding-top:26px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-head h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:21px;font-weight:700;letter-spacing:.02em}
+.sec-head em{font-style:normal;font-size:11.5px;color:var(--ink3);letter-spacing:.08em}
+.sec-desc{font-size:12.5px;color:var(--ink3);margin:-8px 0 18px;line-height:1.6}
+
+/* 地区小标题 */
+.region{margin-top:22px}
+.region h3{margin:0 0 12px;font-size:13px;letter-spacing:.18em;color:var(--accent);
+  font-weight:600;display:flex;align-items:center;gap:10px}
+.region h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.region h3 small{letter-spacing:0;color:var(--ink3);font-weight:400;font-size:11px}
+
+/* 新闻卡 */
+article.news{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:18px 17px 15px;margin-bottom:13px}
+.tagline{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.tag{font-size:11px;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);
+  padding:2.5px 7px;border-radius:2px}
+.idx{font-family:Georgia,serif;font-size:12px;color:#c3bcb4}
+article.news h4{margin:0 0 9px;font-size:18.5px;line-height:1.5;font-weight:600;letter-spacing:.01em}
+article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
+.why{margin-top:11px;padding:9px 0 9px 12px;border-left:2px solid var(--accent);
+  font-size:13.5px;color:var(--ink2);background:linear-gradient(90deg,rgba(156,59,46,.04),transparent 70%)}
+.why b{color:var(--accent);font-weight:600;letter-spacing:.04em;margin-right:6px}
+.src{margin-top:11px;font-size:11.5px;color:var(--ink3);letter-spacing:.03em}
+
+/* 热门事件 */
+.ev{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:none}
+.ev .rank{font-family:Georgia,serif;font-size:19px;color:#d6cfc7;width:24px;flex:none;
+  line-height:1.3;font-weight:700}
+.ev .body{min-width:0;flex:1}
+.ev h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ev p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.75;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ev .meta{margin-top:8px;font-size:11.5px;color:var(--ink3);display:flex;gap:10px;flex-wrap:wrap}
+.heat{color:var(--accent);font-weight:600}
+
+/* 日报条目 */
+.ai-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.ai-item:last-child{border-bottom:none}
+.ai-item .tagline{margin-bottom:6px}
+.ai-item h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ai-item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+.stale{margin:18px 0 0;padding:11px 13px;background:#f6efe2;border:1px solid #e6d8c0;
+  border-left:3px solid #b08341;border-radius:2px;font-size:12.5px;line-height:1.7;color:#6b5433}
+.stale b{color:#8a5a1e;font-weight:600}
+.stale div+div{margin-top:4px}
+.dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
+
+/* 页脚 */
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;
+  background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;backdrop-filter:blur(6px)}
+.totop.show{opacity:1;pointer-events:auto}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink3);line-height:1.9;text-align:center}
+footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
+.note{background:#efece7;border-radius:3px;padding:12px 14px;font-size:12.5px;color:var(--ink2);
+  margin:16px 0 0;line-height:1.75}
+@media (max-width:400px){
+  .masthead h1{font-size:25px}
+  article.news h4{font-size:17px}
+  body{font-size:15.5px}
+}
+</style></head><body><div class='wrap'>
+<header class='masthead'>
+<div class='kicker'>Daily Brief</div>
+<h1>12月28日 · 周一</h1>
+<div class='date-line'>国际新闻 × AI 观潮日报</div>
+<a class='feed-link' href='live/'>实时快讯 · 每 2 小时更新 →</a>
+<div class='stat'><div><b>20</b>国际</div><div><b>20</b>AI 日报</div><div><b>10</b>热门事件</div></div>
+</header>
+<div class='stale'><div><b>今天的 AI 日报用了备用源</b>：AI观潮今日（12月28日）早报已标记发布但内容为空，自动改用 AI Agent Space 的当日 AI 新闻补齐 20 条，均带正文摘要与时间。</div><div><b>热门事件改用备用源</b>：AI观潮的榜单已停止更新，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div></div>
+<nav class='tabs'>
+<a href='#intl'>国际<span>WORLD</span></a>
+<a href='#ai'>AI 日报<span>DIGEST</span></a>
+<a href='#events'>热门事件<span>TRENDING</span></a>
+</nav>
+<section class='sec' id='intl'>
+<div class='sec-head'><h2>国际新闻</h2><em>SPYGLASS · 五分钟看世界</em></div>
+<div class='sec-desc'>按地区覆盖：亚洲主要国家、欧洲（含俄乌）、北美，共 20 条。</div>
+<div class='region'><h3>亚洲 <small>中东 · 巴基斯坦 · 中国 · 日本 · 东南亚 · 韩国 · 印度</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>01</span></div>
+<h4>以色列击毙真主党军事首长并空袭黎巴嫩东部</h4>
+<p>以色列军方表示，在贝鲁特以南的空袭中击毙真主党最高军事指挥官，于黎巴嫩山区一处藏身处锁定比拉尔．阿布．伊萨（报道亦称穆罕默德．阿里．沙拉夫），并称其为迫在眉睫的威胁。真主党证实这名高阶指挥官身亡，其执行委员会主席达穆什警告，这起杀害将对黎巴嫩与整个地区产生「危险后果」。以色列随后在要求居民撤离后，对黎巴嫩东部贝卡谷地发动一波空袭；黎巴嫩总统奥恩称此为危险的升级。这是加迪．艾森科特本月稍早取代纳坦雅胡出任总理后，首度出现这类暗杀。</p>
+<div class='why'><b>为什么重要</b> 这起暗杀与后续空袭开启以色列对真主党行动的新阶段，也提高区域冲突扩大的风险。</div>
+<div class='src'>来源：NHK、France 24、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>巴基斯坦</span><span class='idx'>02</span></div>
+<h4>孟加拉派兵进驻，哈西娜誓言自流亡返国</h4>
+<p>孟加拉在动荡升高之际下令军队进驻边境地区杰索尔，同时被罢黜的领袖哈西娜所属政党表示，她将从印度的流亡地返国。现年79岁的哈西娜在2024年8月致命起义后逃往印度，其政党称她计划于12月28日经贝纳波尔陆路关口入境。首席检察官警告，她若试图返国将立即被捕，她因2024年镇压示威者被依违反人道罪缺席判处死刑。印度西孟加拉邦承诺提供保护，边境商人则忧心贸易中断。孟加拉各地已有对立阵营动员抗议。</p>
+<div class='why'><b>为什么重要</b> 哈西娜试图返国，可能在仍在她下台后重建的孟加拉引发新对峙，并影响印孟边境关系。</div>
+<div class='src'>来源：Bloomberg、Al Jazeera、France 24 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中国</span><span class='idx'>03</span></div>
+<h4>AI驱动的骇客攻击波及中国50多家支付机构</h4>
+<p>据《财新》报道，一波由人工智慧驱动的网路攻击波及中国50多家支付机构，其中一家公司在这次骇客攻击中损失数百万元人民币（相当于数十万美元）。报道未详述攻击手法或受影响机构的身分。这项披露反映出外界日益担忧：人工智慧工具正被用于针对支付业、以金钱为目的的网路犯罪。</p>
+<div class='why'><b>为什么重要</b> 以AI发动的支付系统攻击可快速扩大规模并外泄金融资料，风险远不止于中国的银行与消费者。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>04</span></div>
+<h4>日本寿险业改版产品，争夺家庭储蓄</h4>
+<p>据彭博报道，日本寿险公司正在改版其产品，因为利率上升以及免税投资帐户日益普及，正加剧业者对家庭储蓄的争夺。这项转变反映环境已改变：较高的利率让寿险业者有能力提供更具吸引力的报酬，同时也得面对新增税务优惠帐户的竞争。</p>
+<div class='why'><b>为什么重要</b> 全球利率走高的转变正重塑日本家庭储蓄方式，以及寿险业者争夺资金的方式。</div>
+<div class='src'>来源：Bloomberg</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>东南亚</span><span class='idx'>05</span></div>
+<h4>马来西亚联合政府紧张，巫统主席阿末扎希推动提前大选</h4>
+<p>马来西亚本周将再度面临政治不确定性：总理安华与昔日盟友阿末扎希关系破裂，使执政联盟承受压力，而推动提前举行全国大选更使其雪上加霜。不过，巫统主席阿末扎希表示，在最高元首介入后，他与党内同僚将重返安华内阁，并感谢元首就国阵持续在联邦政府扮演角色的谕令。他未说明自己与其他部长会复职或撤回辞呈。</p>
+<div class='why'><b>为什么重要</b> 马来西亚执政联盟内斗与提前大选的讨论，可能影响这个重要东南亚经济体的政策稳定。</div>
+<div class='src'>来源：Bloomberg、The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>韩国</span><span class='idx'>06</span></div>
+<h4>韩国总统李在明呼吁央行工会支持搬迁计划</h4>
+<p>韩国总统李在明周日呼吁韩国央行工会支持政府搬迁央行总部的计划，目前工会成员仍反对。政府正推动将韩国央行及另外170多个公家机构从首尔迁往该国中部地区。这项搬迁是将公共机构分散至首都以外地区的整体努力之一。</p>
+<div class='why'><b>为什么重要</b> 搬迁央行及170多个公家机构，是对政府分散化政策与劳资关系的重大考验。</div>
+<div class='src'>来源：Yonhap、The Korea Herald</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>印度</span><span class='idx'>07</span></div>
+<h4>印度Axis Bank传出网安事件，称营运未受影响</h4>
+<p>据中央社报道，印度Axis Bank表示侦测到一起网路安全事件，但营运未受影响。该银行在报道中未进一步说明事件的性质或范围。</p>
+<div class='why'><b>为什么重要</b> 银行就网路事件作出披露，对客户信任与金融业韧性至关重要。</div>
+<div class='src'>来源：CNA</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>08</span></div>
+<h4>胡塞武装攻击利雅德造成两名女性死亡、数十人受伤</h4>
+<p>沙特官员表示，胡塞武装周六对利雅德发动攻击，造成两名女性死亡、约二十多人受伤，这是自十月与伊朗支持的叛军交火以来，沙特首都首次出现死亡。沙特主导的联军表示，这次攻击针对吉达的一处电力变压器；而胡塞武装本月稍早攻击利雅德主要机场、造成十多人死亡后，此次是利雅德伤亡最惨重的一次。该武装团体与沙特之间的相互打击，目前未见缓和迹象。</p>
+<div class='why'><b>为什么重要</b> 这波打击显示胡塞与沙特的冲突正从也门战场扩大到沙特城市，提高能源基础设施与区域稳定的风险。</div>
+<div class='src'>来源：BBC、Bloomberg、The Japan Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>09</span></div>
+<h4>以色列反政府示威演成暴乱，100人被捕、31警受伤</h4>
+<p>报道指出，前总理纳坦雅胡的支持者在特拉维夫反对新政府的示威中与警方爆发冲突，约100人被捕、31名警察受伤。警方动用震撼弹与水炮，示威者则纵火。总理加迪．艾森科特召开紧急会议，讨论他所称的「以色列社会中的暴力与仇恨煽动」，表示暴力升高危及所有以色列人的共同未来，并誓言对诉诸暴力者采取坚定行动。纳坦雅胡一方面呼吁持续集会、同时要求非暴力，并谴责「由恐怖主义支持者控制的政府」。</p>
+<div class='why'><b>为什么重要</b> 新政府反对者与警方的街头冲突，在战争与领导层交替之际考验以色列的政治稳定。</div>
+<div class='src'>来源：CNA、The Straits Times、Bloomberg 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>10</span></div>
+<h4>胡塞称塔伊兹市场遭空袭18死，也门政府否认责任</h4>
+<p>也门塔伊兹省一处市场遭攻击，至少18人死亡；胡塞营运的马西拉电视台称是沙特发动空袭，但沙特支持的也门政府军称是伊朗支持的该组织发射的导弹所致。胡塞另称已朝塔伊兹发射14枚弹道导弹与无人机，这座被围困的城市战事正加剧。此次攻击之际，胡塞正加强对塔伊兹的围困，红十字会寻求取得医疗通道，联合国则称有100万人受困。</p>
+<div class='why'><b>为什么重要</b> 这起各执一词的攻击与收紧的围困加深塔伊兹的人道危机，也使追究责任更加困难。</div>
+<div class='src'>来源：The Straits Times、CNA、Al Jazeera 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中国</span><span class='idx'>11</span></div>
+<h4>中国完成对美贸易壁垒调查，暂不公布结论</h4>
+<p>据报道，中国已完成了对美国贸易壁垒的调查，但暂不公布调查结论。这项宣布正值全球两大经济体的敏感时刻，双方正维持脆弱的贸易休兵，而美国也在收紧科技出口管制。延后公布使外界难以判断北京是否会依调查结果采取行动，包括可能的报复措施。</p>
+<div class='why'><b>为什么重要</b> 暂不公布调查结论意味著保留可能的报复工具，而美中贸易与科技紧张仍未化解。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+</div>
+<div class='region'><h3>欧洲 <small>俄罗斯 · 中东欧 · 法国 · 北欧</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>俄罗斯</span><span class='idx'>12</span></div>
+<h4>俄罗斯空袭乌克兰至少13死；乌克兰首度以国产导弹反击</h4>
+<p>官员周日表示，俄罗斯出动无人机与航空炸弹攻击乌克兰各地，造成至少13人死亡，包括一名孕妇在尼古拉耶夫地区遭无人机击中身亡，以及基辅一栋五层楼公寓遭无人机击中时一人死亡。俄罗斯国防部称其部队夜间打击了军工与能源设施，以及敖德萨附近黑海的一艘货船。泽连斯基总统表示，乌军首次仅使用国产导弹击中一处俄国导弹零件工厂，称之为近五年战争以来的首次。泽连斯基并警告，俄罗斯正准备发动新一波大规模攻击。</p>
+<div class='why'><b>为什么重要</b> 这波交火显示在战线僵持之际，双方都在升级长程打击，增加平民与区域空域风险。</div>
+<div class='src'>来源：France 24、The Straits Times、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东欧</span><span class='idx'>13</span></div>
+<h4>塞尔维亚学生运动候选人赛契奇赢得总统大选</h4>
+<p>受学生主导抗议运动支持的化学教授拉多米尔．赛契奇，依民调机构CRTA的初步数据，预计将赢得周日举行的总统大选，得票率达83.7%。他长年由强人武契奇掌权超过十年后，完成政权转移；武契奇所属政党抵制此次投票，投票率约33%。赛契奇在三人竞选中领先前总理达契奇与商人卡里奇，距离「学生名单」运动在十月国会大选大获全胜已过两个月。竞选期间笼罩在十二月十二日巴里奇镇军火工厂爆炸案的阴影下，该事故造成至少20人死亡。</p>
+<div class='why'><b>为什么重要</b> 学生抗议运动如今拿下总统职位，巩固了巴尔干地区在武契奇十多年统治后罕见且大致和平的政权转移。</div>
+<div class='src'>来源：BBC、Al Jazeera、France 24 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>法国</span><span class='idx'>14</span></div>
+<h4>喀麦隆演唱会前人潮推挤至少21死</h4>
+<p>当局表示，法国饶舌歌手提亚科拉喀麦隆演唱会前，一座体育场发生人潮推挤，至少21人死亡、31人受伤。目击者称群众在场馆入口开始推挤，有人跌倒遭踩踏；死者中有九名女性。主办方原本预估约1万5千人出席，实际人数似乎更多。当局称主办单位「为配合调查」已被逮捕。事发一周前，提亚科拉在象牙海岸的演出才因群众骚动而中断。</p>
+<div class='why'><b>为什么重要</b> 演唱会前的致命推挤再度暴露大型音乐活动的人潮安全问题，也使主办单位受到检视。</div>
+<div class='src'>来源：BBC、France 24、Al Jazeera 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>北欧</span><span class='idx'>15</span></div>
+<h4>芬兰认定遭击落物体为俄罗斯巡航导弹</h4>
+<p>据NHK报道，芬兰已将在其领土上遭击落的物体认定为俄罗斯巡航导弹。这项认定是乌克兰战争期间，俄罗斯与邻近欧洲国家之间一连串空域与领土事件的最新一起。报道未立即提供导弹落点及其后果的细节。</p>
+<div class='why'><b>为什么重要</b> 北约成员国日益面临俄罗斯武器侵入其领土，引发对联盟回应与冲突升级的疑问。</div>
+<div class='src'>来源：NHK</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>俄罗斯</span><span class='idx'>16</span></div>
+<h4>俄罗斯北极港口停电后供暖仍未恢复</h4>
+<p>据彭博报道，俄罗斯北极港口城市杜丁卡发生大规模停电、在严寒中打断基本服务后近一周，当局仍难以完全恢复供暖与供水。这次中断在严寒中冲击基本服务，修复进度缓慢。</p>
+<div class='why'><b>为什么重要</b> 北极环境下供暖长时间中断，凸显俄罗斯偏远地区基础设施的脆弱。</div>
+<div class='src'>来源：Bloomberg</div>
+</article>
+</div>
+<div class='region'><h3>北美 <small>美国</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>17</span></div>
+<h4>特朗普不签署AI芯片出口管制法案，任其自动生效</h4>
+<p>美国总统特朗普周日表示，他不会签署收紧人工智慧芯片出口管制的法案，但会让它在他未签署的情况下自动成为法律。这项法案旨在阻止外国敌对势力取得美国先进技术，已于本月稍早由国会以压倒性票数通过。特朗普称此法案对中国「充满敌意与侮辱」，并说会损害美中关系、伤害美国农民。依美国规定，总统若在收到法案后十天内既不签署也不否决，法案即自动生效。中国谴责这项立法并扬言反制。特朗普谈话后，美股指数期货开盘走低，芯片出口疑虑打压市场情绪。</p>
+<div class='why'><b>为什么重要</b> 这项法律确立美国对中国AI芯片销售的严格限制，将影响2027年的出口政策、供应链与半导体业获利。</div>
+<div class='src'>来源：Bloomberg、BBC、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>18</span></div>
+<h4>美国议员警告特朗普勿对古巴动武</h4>
+<p>民主党与部分共和党籍议员周末对特朗普总统可能对古巴采取军事行动表达忧虑；民主党下周将掌握两院，并表示会强力反对任何新冲突。特朗普表示会在数周内决定是否需要行动，并据福斯新闻报道指控古巴扩充无人机与导弹。古巴外海出现美军军舰，报道也指出美军军机在该岛附近调动。古巴总统狄亚士-卡奈表示哈瓦那不会投降。由23国组成的加勒比共同体提议调停，盖亚那总统则表示，将在特朗普的海湖庄园会晤后决定是否调降与古巴的外交关系。</p>
+<div class='why'><b>为什么重要</b> 美国若介入古巴，将是华盛顿对哈瓦那政策的重大转向，并在整个加勒比地区引发连锁效应。</div>
+<div class='src'>来源：The Straits Times、CNBC、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>19</span></div>
+<h4>深度求索、月之暗面改用华为芯片以降低对英伟达依赖</h4>
+<p>据《日经亚洲》报道，中国人工智慧开发商深度求索与月之暗面已采用华为芯片，以降低对英伟达的依赖。此举反映北京在美国收紧先进外国芯片出口限制之际，推动建立本土AI运算体系的整体努力。报道未详述使用哪些华为处理器及部署规模。</p>
+<div class='why'><b>为什么重要</b> 中国主要AI实验室转用国产芯片，是对华为能否在美国限制下替代英伟达、支撑前沿AI训练的检验。</div>
+<div class='src'>来源：Nikkei Asia</div>
+</article>
+</div>
+<div class='region'><h3>其他 <small>国际</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>国际</span><span class='idx'>20</span></div>
+<h4>喜马拉雅罕见大雪豪雨升高雪崩土石流风险</h4>
+<p>据BBC报道，喜马拉雅地区出现破纪录的降雪与降雨，升高雪崩与土石流的威胁，过去48小时内该地区至少有12人死亡。专家将更猛烈的降水与厄尔尼诺现象连结，该现象也与其他地区的热浪及洪水有关。伤亡与持续的风险凸显极端天气正影响该地区的山区社区与交通路线。</p>
+<div class='why'><b>为什么重要</b> 厄尔尼诺现象驱动的高山极端天气可能使社区与外界隔绝，并在多国引发致命灾害。</div>
+<div class='src'>来源：BBC</div>
+</article>
+</div>
+</section>
+<section class='sec' id='ai'>
+<div class='sec-head'><h2>AI 日报 · AI Agent Space</h2><em>2026/12/28</em></div>
+<div class='sec-desc'>AI观潮当日早报为空，改用备用源 AI Agent Space，共 20 条当日 AI 新闻；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>01</span></div>
+<h4>法新社称，法国 Mistral AI 在 11 月遭受网络攻击</h4>
+<p>据法新社报道，Mistral AI 在 11 月遭遇了一次“安全事件”，影响了这家法国人工智能初创公司的一些所谓的沙箱。</p>
+<div class='src'>来源：Bloomberg Technology · 12-28 03:46</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>02</span></div>
+<h4>韩国延世大学称黑客攻击暴露了银行详细信息</h4>
+<p>韩国延世大学表示，已要求首尔警方调查一起数据泄露事件，该事件泄露了国民身份证号码、银行账号以及兵役记录。</p>
+<div class='src'>来源：Bloomberg Technology · 12-27 11:32</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>03</span></div>
+<h4>随着黑客扩大目标，亚洲国家面临新的网络攻击</h4>
+<p>从中国的支付系统到日本政府数据，尽管监管机构和企业在节日期间加强了警惕，但黑客在周末假日期间攻击了亚洲各地的新目标。</p>
+<div class='src'>来源：Bloomberg Technology · 12-27 10:53</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>04</span></div>
+<h4>SK海力士在三星竞争中提前开始量产HBM4E</h4>
+<p>随着与三星电子公司在人工智能加速器制造商供应竞赛中的竞争加剧，SK 海力士公司已提前开始量产下一代高带宽内存。</p>
+<div class='src'>来源：Bloomberg Technology · 12-27 10:16</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>05</span></div>
+<h4>特朗普表示他不会签署人工智能协议奇普·比尔</h4>
+<p>The legislation, which was approved by an overwhelming bipartisan majority, is expected to become law without the president’s signature.</p>
+<div class='src'>来源：New York Times Top Stories · 12-28 06:56</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>China</span><span class='idx'>06</span><span class='dup'>重复</span></div>
+<h4>特朗普表示他不会签署“误导性”的中国芯片法案，但会让它成为法律</h4>
+<p>美国总统唐纳德·特朗普周日表示，他不会签署针对中国的芯片控制立法，但将允许“误导性立法”继续推进，这推翻了他之前签署该法案的承诺。特朗普在社交媒体上发表了一份冗长的声明，表示这项立法“没有必要”，并且</p>
+<div class='src'>来源：South China Morning Post China · 12-28 06:04</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Politics</span><span class='idx'>07</span></div>
+<h4>特朗普暗示他将允许中国芯片限制成为法律</h4>
+<p>唐纳德·特朗普总统表示，他将允许限制中国获取人工智能芯片能力的立法成为法律，但不会签署，称该法案对中国“敌视和侮辱”。</p>
+<div class='src'>来源：Bloomberg Politics · 12-28 05:40</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Markets</span><span class='idx'>08</span></div>
+<h4>2026 年 12 个定义市场交易：伊朗战争赌注、人工智能财富、Polymarket 利润</h4>
+<p>这是全球市场动荡的一年的故事，从创纪录的首次公开募股和长期看多国债的投降，到士兵预测市场的意外之财。</p>
+<div class='src'>来源：Bloomberg Markets · 12-28 05:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Markets</span><span class='idx'>09</span></div>
+<h4>ChatGPT 的内存功能引发隐私问题</h4>
+<p>彭博社的 Davey Alba 本周末加入彭博社，讨论她关于 ChatGPT 的内存功能如何保留敏感个人信息（包括有关用户健康和关系的详细信息）的报道，引发了有关隐私和数据安全的问题。与主持人大卫·古拉和克里斯蒂交谈</p>
+<div class='src'>来源：Bloomberg Markets · 12-27 22:52</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>10</span></div>
+<h4>据财新报道，人工智能驱动的黑客攻击超过 50 家中国支付公司</h4>
+<p>据财新报道，人工智能驱动的黑客攻击超过 50 家中国支付公司 路透</p>
+<div class='src'>来源：Reuters via Google News · 12-27 13:35</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Business</span><span class='idx'>11</span></div>
+<h4>人工智能需求持续旺盛，中国工业利润增长14.8%</h4>
+<p>国家统计局周日发布的数据显示，由于人工智能相关设备的持续需求，2026年前11个月中国工业利润同比增长14.8%。</p>
+<div class='src'>来源：Bloomberg Economics · 12-27 10:08</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>12</span></div>
+<h4>随着三星竞争加剧，SK 海力士开始生产 HBM4E 芯片</h4>
+<p>三星竞争加剧 SK 海力士开始生产 HBM4E 芯片 路透</p>
+<div class='src'>来源：Reuters via Google News · 12-27 08:42</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>World</span><span class='idx'>13</span></div>
+<h4>查尔斯国王警告人工智能圣诞演讲中的危险</h4>
+<p>英国君主在八分钟的讲话中表示，技术永远不应该“遮蔽最明亮的火焰，即我们内心的人性之光”。</p>
+<div class='src'>来源：New York Times World · 12-26 23:53</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Business</span><span class='idx'>14</span></div>
+<h4>英伟达最老的盟友超微如何成为中国芯片走私的后门</h4>
+<p>超微已成为英伟达的负担，使其陷入对向中国买家出售价值 25 亿美元的服务器和受限芯片的调查之中。</p>
+<div class='src'>来源：New York Times Business · 12-26 23:35</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Business</span><span class='idx'>15</span></div>
+<h4>OpenAI 揭示其人工智能的成因代理人举办虚拟婚礼</h4>
+<p>一名员工给了 A.I.特工未经授权访问互联网，并故意禁用本应发送给其他员工的警报。</p>
+<div class='src'>来源：New York Times Business · 12-26 23:31</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Business</span><span class='idx'>16</span></div>
+<h4>人工智能代理人帮我假期购物。它（主要）拯救了圣诞节。</h4>
+<p>从创意礼品创意到准时送达，它在很多方面都做到了正确。但即使是来自初创公司 Instinct 的代理人也建议不要透露信用卡详细信息。</p>
+<div class='src'>来源：New York Times Business · 12-26 23:30</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>17</span></div>
+<h4>她将自己的肖像卖给了一家人工智能公司，然后看着她的机器人迅速走红——《华盛顿邮报》</h4>
+<p>她将自己的肖像卖给了一家人工智能公司，然后看着她的机器人疯传《华盛顿邮报》</p>
+<div class='src'>来源：Washington Post via Google News · 12-26 19:01</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>18</span></div>
+<h4>医生的人工智能笔记员如何为患者生成惊喜账单</h4>
+<p>医生的人工智能笔记员如何为患者生成惊喜账单 《华盛顿邮报》</p>
+<div class='src'>来源：Washington Post via Google News · 12-26 18:03</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Asia</span><span class='idx'>19</span></div>
+<h4>居民起诉开发商普洛斯日本暂停数据中心项目</h4>
+<p>东京昭岛郊区的居民起诉开发商普洛斯 (GLP)，要求其停止建设数据中心和物流综合体，他们认为这会威胁到他们的福祉，他们的律师表示，这是日本第一起直接针对数据中心开发商提起的诉讼。八名原告</p>
+<div class='src'>来源：South China Morning Post Asia · 12-26 13:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>China</span><span class='idx'>20</span></div>
+<h4>从习近平、特朗普、普京三边到数学领域的人工智能：2026年《南华早报》十大专家访谈</h4>
+<p>赶上《南华早报》的开放问题和开放对话采访，采访主要思想家、经济学家和战略家，探讨 2026 年最大的地缘政治和经济变化。如果您想查看我们的更多报道，请考虑订阅。 1. 历史学家王赓武谈习近平为何认为“仅……”</p>
+<div class='src'>来源：South China Morning Post China · 12-26 11:20</div>
+</div>
+</section>
+<section class='sec' id='events'>
+<div class='sec-head'><h2>热门事件</h2><em>AI Agent Space · 要闻</em></div>
+<div class='sec-desc'>AI观潮榜单停更，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div>
+<div class='ev'><div class='rank'>01</div><div class='body'>
+<h4>胡塞武装和也门政府军互相指责塔伊兹市场致命袭击</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/28 06:13</span></div>
+</div></div>
+<div class='ev'><div class='rank'>02</div><div class='body'>
+<h4>美国民主党和部分共和党警告特朗普不要攻击古巴</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/28 06:09</span></div>
+</div></div>
+<div class='ev'><div class='rank'>03</div><div class='body'>
+<h4>特朗普表示，他将让出口管制法案在未经他签署的情况下成为法律</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/28 05:54</span></div>
+</div></div>
+<div class='ev'><div class='rank'>04</div><div class='body'>
+<h4>阿森纳在皇宫举行，拉什福德帮助曼联离开降级区</h4>
+<p>LOTGAIN多语言阅读平台</p>
+<div class='meta'><span>AI Agent Space</span><span>12/28 05:42</span></div>
+</div></div>
+<div class='ev'><div class='rank'>05</div><div class='body'>
+<h4>印度西孟加拉邦承诺保护谢赫·哈西娜，孟加拉国誓言逮捕她</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/28 05:28</span></div>
+</div></div>
+<div class='ev'><div class='rank'>06</div><div class='body'>
+<h4>伊朗高级官员表示，美国要求伊朗进行直接对话</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/28 04:57</span></div>
+</div></div>
+<div class='ev'><div class='rank'>07</div><div class='body'>
+<h4>塞尔维亚总统赛西奇将赢得总统选举</h4>
+<p>Serbia's Saicic set to win presidential vote Reuters</p>
+<div class='meta'><span>AI Agent Space</span><span>12/28 04:52</span></div>
+</div></div>
+<div class='ev'><div class='rank'>08</div><div class='body'>
+<h4>特朗普寻求禁止从美国向索马里汇款</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/28 04:49</span></div>
+</div></div>
+<div class='ev'><div class='rank'>09</div><div class='body'>
+<h4>苏丹称在边境冲突后召回驻埃塞俄比亚亚的斯亚贝巴大使</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/28 03:51</span></div>
+</div></div>
+<div class='ev'><div class='rank'>10</div><div class='body'>
+<h4>多位奥运冠军教练塔蒂亚娜·塔拉索娃去世，享年 79 岁</h4>
+<p>Tatyana Tarasova, coach of many Olympic champions, dies at 79 Reuters</p>
+<div class='meta'><span>AI Agent Space</span><span>12/28 03:44</span></div>
+</div></div>
+</section>
+<footer>
+数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-28 08:21<br>
+英文内容已自动译为中文；报道以原站为准。
+</footer>
+<a class='totop' href='#' aria-label='回到顶部'>↑</a>
+<script>window.addEventListener('scroll',function(){document.querySelector('.totop').classList.toggle('show',window.scrollY>600)},{passive:true});</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</div></body></html>
