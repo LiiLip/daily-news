@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c3b2e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="简报">
+<title>每日新闻 · 12月31日</title>
+<style>
+:root{
+  --paper:#f5f4f1; --card:#fff; --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#8a8580;
+  --line:#e2ded8; --accent:#9c3b2e; --accent-soft:#f3e9e6;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.78;letter-spacing:.01em}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(64px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+
+/* 报头 */
+.masthead{padding:30px 0 18px;border-bottom:2px solid var(--ink);text-align:center}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.masthead h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:30px;line-height:1.25;font-weight:700;letter-spacing:.04em}
+.masthead .date-line{margin-top:10px;font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.masthead .stat{margin-top:14px;display:flex;justify-content:center;gap:22px;font-size:12px;color:var(--ink3)}
+.masthead .stat b{display:block;font-size:17px;color:var(--ink);font-weight:600;font-family:Georgia,serif}
+.feed-link{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--accent);
+  border:1px solid #dcc9c4;border-radius:12px;padding:3px 11px;letter-spacing:.04em}
+
+/* 导航 */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;background:rgba(245,244,241,.94);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+  margin:0 0 6px;padding:0}
+.tabs a{flex:1;text-align:center;padding:13px 0 11px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent}
+.tabs a:active{color:var(--ink)}
+.tabs span{display:block;font-size:10px;letter-spacing:.12em;margin-top:1px;color:#b3ada6}
+
+/* 区块标题 */
+.sec{padding-top:26px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-head h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:21px;font-weight:700;letter-spacing:.02em}
+.sec-head em{font-style:normal;font-size:11.5px;color:var(--ink3);letter-spacing:.08em}
+.sec-desc{font-size:12.5px;color:var(--ink3);margin:-8px 0 18px;line-height:1.6}
+
+/* 地区小标题 */
+.region{margin-top:22px}
+.region h3{margin:0 0 12px;font-size:13px;letter-spacing:.18em;color:var(--accent);
+  font-weight:600;display:flex;align-items:center;gap:10px}
+.region h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.region h3 small{letter-spacing:0;color:var(--ink3);font-weight:400;font-size:11px}
+
+/* 新闻卡 */
+article.news{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:18px 17px 15px;margin-bottom:13px}
+.tagline{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.tag{font-size:11px;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);
+  padding:2.5px 7px;border-radius:2px}
+.idx{font-family:Georgia,serif;font-size:12px;color:#c3bcb4}
+article.news h4{margin:0 0 9px;font-size:18.5px;line-height:1.5;font-weight:600;letter-spacing:.01em}
+article.news p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
+.why{margin-top:11px;padding:9px 0 9px 12px;border-left:2px solid var(--accent);
+  font-size:13.5px;color:var(--ink2);background:linear-gradient(90deg,rgba(156,59,46,.04),transparent 70%)}
+.why b{color:var(--accent);font-weight:600;letter-spacing:.04em;margin-right:6px}
+.src{margin-top:11px;font-size:11.5px;color:var(--ink3);letter-spacing:.03em}
+
+/* 热门事件 */
+.ev{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:none}
+.ev .rank{font-family:Georgia,serif;font-size:19px;color:#d6cfc7;width:24px;flex:none;
+  line-height:1.3;font-weight:700}
+.ev .body{min-width:0;flex:1}
+.ev h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ev p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.75;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ev .meta{margin-top:8px;font-size:11.5px;color:var(--ink3);display:flex;gap:10px;flex-wrap:wrap}
+.heat{color:var(--accent);font-weight:600}
+
+/* 日报条目 */
+.ai-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.ai-item:last-child{border-bottom:none}
+.ai-item .tagline{margin-bottom:6px}
+.ai-item h4{margin:0 0 7px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ai-item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+.stale{margin:18px 0 0;padding:11px 13px;background:#f6efe2;border:1px solid #e6d8c0;
+  border-left:3px solid #b08341;border-radius:2px;font-size:12.5px;line-height:1.7;color:#6b5433}
+.stale b{color:#8a5a1e;font-weight:600}
+.stale div+div{margin-top:4px}
+.dup{font-size:11px;color:#8a8580;border:1px solid var(--line);padding:1px 5px;border-radius:2px;margin-left:6px}
+
+/* 页脚 */
+.totop{opacity:0;pointer-events:none;transition:opacity .25s;position:fixed;right:16px;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;
+  background:rgba(26,26,26,.82);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;backdrop-filter:blur(6px)}
+.totop.show{opacity:1;pointer-events:auto}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink3);line-height:1.9;text-align:center}
+footer a{color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
+.note{background:#efece7;border-radius:3px;padding:12px 14px;font-size:12.5px;color:var(--ink2);
+  margin:16px 0 0;line-height:1.75}
+@media (max-width:400px){
+  .masthead h1{font-size:25px}
+  article.news h4{font-size:17px}
+  body{font-size:15.5px}
+}
+</style></head><body><div class='wrap'>
+<header class='masthead'>
+<div class='kicker'>Daily Brief</div>
+<h1>12月31日 · 周四</h1>
+<div class='date-line'>国际新闻 × AI 观潮日报</div>
+<a class='feed-link' href='live/'>实时快讯 · 每 2 小时更新 →</a>
+<div class='stat'><div><b>20</b>国际</div><div><b>20</b>AI 日报</div><div><b>10</b>热门事件</div></div>
+</header>
+<div class='stale'><div><b>今天的 AI 日报用了备用源</b>：AI观潮今日（12月31日）早报已标记发布但内容为空，自动改用 AI Agent Space 的当日 AI 新闻补齐 20 条，均带正文摘要与时间。</div><div><b>热门事件改用备用源</b>：AI观潮的榜单已停止更新，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div></div>
+<nav class='tabs'>
+<a href='#intl'>国际<span>WORLD</span></a>
+<a href='#ai'>AI 日报<span>DIGEST</span></a>
+<a href='#events'>热门事件<span>TRENDING</span></a>
+</nav>
+<section class='sec' id='intl'>
+<div class='sec-head'><h2>国际新闻</h2><em>SPYGLASS · 五分钟看世界</em></div>
+<div class='sec-desc'>按地区覆盖：亚洲主要国家、欧洲（含俄乌）、北美，共 20 条。</div>
+<div class='region'><h3>亚洲 <small>韩国 · 中国 · 朝鲜 · 中东 · 印度 · 日本 · 东南亚</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>韩国</span><span class='idx'>01</span></div>
+<h4>韩国2026年通胀达2.7% 三年来最高</h4>
+<p>根据周四公布的政府数据，韩国2026年消费者物价上涨2.7%，为三年来最大年度涨幅，12月物价年增2.9%。通胀加速使央行维持紧缩倾向，市场正观察韩国银行是否会进一步升息。
+
+此数据公布之际，全球借贷成本已在上扬，此前联准会会议纪要显示官员普遍支持进一步升息。韩国2026年的通胀速度较近年加快，反映经济中持续存在的物价压力。</p>
+<div class='why'><b>为什么重要</b> 韩国通胀加快，加上联准会立场偏鹰，凸显全球正迈向2027年时普遍转向更紧缩的货币政策。</div>
+<div class='src'>来源：Yonhap、CNA</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中国</span><span class='idx'>02</span></div>
+<h4>五角大楼报告：中国强化攻台选项</h4>
+<p>五角大楼年度评估报告指出，中国军方去年加快了在台湾周边的行动步伐，以及武力统一台湾的能力；其日益增长的能力与活动，提高了可能引发涉及美国与区域盟友危机的风险。报告也暗示，先前估计中国在2030年前拥有1,000枚核弹头的说法如今受到质疑。
+
+另方面，北京就美国一项芯片法案指责台湾背叛自身利益，称华盛顿对先进AI芯片的出口管制也将冲击台湾芯片供应链。特朗普警告该法案可能导致中国「必然」入侵台湾。</p>
+<div class='why'><b>为什么重要</b> 此评估显示台湾周边军事风险上升，以及美中在芯片问题上的紧张加剧，两者都可能影响全球供应链与安全。</div>
+<div class='src'>来源：The Korea Herald、The Japan Times、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>朝鲜</span><span class='idx'>03</span></div>
+<h4>金正恩称日本为最严重区域威胁 谴责美国空袭古巴</h4>
+<p>朝鲜领导人金正恩在最高人民会议的年终政策演说中，称日本是东北亚的「癌细胞」与区域内「最严重」的威胁，批评东京扩军。他也谴责美国空袭古巴是「野蛮」行为、侵犯主权，并表示主权遭侵犯是不可接受的。
+
+尽管如此，金正恩表示他对美国总统特朗普仍保有「良好感情」与「极佳的个人关系」，暗示若敌意结束，朝鲜仍可与华盛顿「好好相处」。他也在新年前夕誓言对俄罗斯总统普丁给予「坚定不移」的支持。</p>
+<div class='why'><b>为什么重要</b> 金正恩的演说显示朝鲜一方面对华盛顿保持沟通管道开放，一方面深化与俄罗斯的关系并抨击日本，将影响东北亚2027年的安全局势。</div>
+<div class='src'>来源：Yonhap、The Japan Times、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>04</span></div>
+<h4>以色列总统谴责种族主义 攻击阿拉伯公民事件频传</h4>
+<p>《半岛电视台》与《海峡时报》报道，以色列总统赫尔佐格在针对以色列境内巴勒斯坦裔公民的一波攻击后谴责种族主义，并告诉他们对任何形式的种族主义都「零容忍」。这波暴力事件发生在前总理纳坦雅胡选举落败、由艾森科特领导的政府宣誓就职之后。
+
+《海峡时报》指出，自三周前抗议开始以来，已有149名警察与197名公民受伤。动荡升高了以色列犹太裔与阿拉伯裔公民之间的紧张。</p>
+<div class='why'><b>为什么重要</b> 政府更迭后针对阿拉伯公民的攻击，可能损害以色列内部稳定及其与更广泛阿拉伯世界的关系。</div>
+<div class='src'>来源：Al Jazeera、The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>印度</span><span class='idx'>05</span></div>
+<h4>三井住友金融集团57亿美元 取得印度Yes Bank控制权</h4>
+<p>三井住友金融集团（SMFG）同意以57亿美元收购印度Yes Bank的控制权，交易内容包括将SMBC India的四家印度境内分行并入该行。这家日本集团视此收购为其亚洲策略的「最后一块拼图」。
+
+此交易是近期外国对印度银行最大投资之一，凸显日本银行进军快速成长的亚洲市场的态势。</p>
+<div class='why'><b>为什么重要</b> 此交易代表日本大型银行进军印度的重大扩张，凸显资金流向快速成长亚洲经济体的转变。</div>
+<div class='src'>来源：The Japan Times、Nikkei Asia</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>日本</span><span class='idx'>06</span></div>
+<h4>日圆急升 交易员警戒日本干预</h4>
+<p>《日本时报》报道，日圆在触及盘中低点162.79兑1美元后，突然急升至162.05，之后收敛部分涨幅，使交易员警戒日本当局可能干预。这类剧烈波动常被视为官方买入日圆的迹象。
+
+日圆波动之际，美元在市场预期联准会立场偏鹰下，正朝2024年以来最佳年度表现迈进。</p>
+<div class='why'><b>为什么重要</b> 日圆接近数十年低点且突然急升，提高官方干预的风险，将影响全球汇市与日本进口成本。</div>
+<div class='src'>来源：The Japan Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>东南亚</span><span class='idx'>07</span></div>
+<h4>新加坡志工跨年期间坚守自杀防治热线</h4>
+<p>新加坡撒玛利亚会（Samaritans of Singapore）在年底期间的来电与简讯通常会明显增加。两名在圣诞节期间轮值自杀防治热线的志工接受《亚洲新闻台》（CNA）访问，谈及在电话另一端陪伴求助者的感受。该慈善机构的热线服务处于危机中的人们，志工的分享凸显受过训练的倾听者在假日期间的角色，此时求助需求往往上升。这则报道于12月30日刊出，重点在志工于圣诞节接听来电的经验，而非任何单一案例。</p>
+<div class='why'><b>为什么重要</b> 自杀防治热线是第一线的危机支援服务，其员工与志工在节日期间常面临需求上升，因为此时孤立与心理困扰往往达到高峰。</div>
+<div class='src'>来源：CNA</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>韩国</span><span class='idx'>08</span></div>
+<h4>韩国监管机构封阻Naver110亿美元加密货币交易所交易</h4>
+<p>《半岛电视台》报道，韩国金融监管机构封阻Naver以110亿美元收购一家加密货币交易所的交易，称该交易将使Naver控制稳定币的发行、流通与支付。
+
+此决定对这家韩国最大科技公司之一是一大挫折，该公司原欲扩张数位资产业务。这也显示韩国对稳定币集中化的监管顾虑。</p>
+<div class='why'><b>为什么重要</b> 此否决显示监管机构不愿让单一科技公司控制稳定币基础设施，此立场可能影响亚洲最大市场之一的数位资产规则。</div>
+<div class='src'>来源：Al Jazeera</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>09</span></div>
+<h4>以色列空袭黎巴嫩北部 称打击真主党武器运输</h4>
+<p>以色列军方表示，在黎巴嫩北部打击一批运往真主党的武器，并称击中了被指载运武器的民用车辆；这是自6月以来对黎巴嫩北部的首次攻击。该地区以逊尼派穆斯林为主，且与叙利亚接壤的边境管制松散。黎巴嫩军方官员表示，现场并未发现武器。
+
+这是以色列在黎巴嫩南部与东部之外罕见的攻击；此前多数打击集中在真主党活动区。此事发生之际，黎巴嫩政府正寻求对武装团体行使权力。</p>
+<div class='why'><b>为什么重要</b> 对黎巴嫩北部的打击把以色列的行动扩大到真主党传统据点之外，可能使将武装团体纳入国家控制的努力更为复杂。</div>
+<div class='src'>来源：Al Jazeera、CNA、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东</span><span class='idx'>10</span></div>
+<h4>遭打击后伊朗仍保有七成导弹 区域局势动荡</h4>
+<p>一份情报报告指出，尽管美国与以色列发动打击，伊朗仍保有其导弹库存的70%。据报道，以色列国家安全顾问将与美国副总统范斯会面讨论伊朗问题；伊朗总统裴泽斯基安则呼吁荷姆兹海峡周边稳定，称该水道对全球经济至关重要，并警告区域动荡对任何人都不利。
+
+《海峡时报》报道，伊朗国营媒体播放一段看似由AI生成的影片，威胁射击美国总统特朗普。特朗普幕僚也开会讨论下一步对伊朗行动，总统则多次警告可能重启对伊军事行动。</p>
+<div class='why'><b>为什么重要</b> 伊朗仍保有大部分导弹，美国官员正权衡进一步行动，使该区域持续成为全球能源价格与安全的引爆点。</div>
+<div class='src'>来源：Gulf News、The Straits Times、Bloomberg 等</div>
+</article>
+</div>
+<div class='region'><h3>欧洲 <small>俄罗斯 · 中东欧 · 德国</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>俄罗斯</span><span class='idx'>11</span></div>
+<h4>俄乌交换数百战俘 新年短暂停火前仍互轰</h4>
+<p>俄罗斯与乌克兰周三交换数百名战俘，莫斯科称在贝拉鲁斯各交换350人，为开战以来最大规模换俘的最后阶段，12月累计已交换3,404人。数小时前双方仍发动致命打击：俄军一轮攻势使基辅大部分地区停电、损毁多栋高楼与一所幼儿园，至少一人死亡；乌军无人机攻击俄罗斯库斯克地区，至少18人死亡。
+
+由美国斡旋的48小时新年停火随即生效，持续至1月1日晚间。克里姆林宫表示，在普丁与特朗普通话后，1月可能由美国协调举行新一轮和平会谈，地点或为阿布达比；普丁表示要达成全面解决方案，而非仅是暂时停火。</p>
+<div class='why'><b>为什么重要</b> 这次停火只是持续战事中的短暂休止，但换俘与新一轮会谈的讨论显示，美国主导的外交在迈向2027年时或正取得进展。</div>
+<div class='src'>来源：The Straits Times、BBC、CNA 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东欧</span><span class='idx'>12</span></div>
+<h4>AI助长骇客攻击 欧亚银行加强防御</h4>
+<p>比利时与荷兰的银行因网路威胁而持续限制部分服务；义大利通报，2026年第四季针对银行、能源与IT企业的网攻较去年同期暴增十倍以上。法国总理勒柯努尔表示，法国正遭遇「前所未有」强度的网攻浪潮，并将原因归咎于人工智慧让骇客能「以工业化规模」行动；此话发表于法国国民议会网站离线数小时后。
+
+另一方面，印度在AI驱动威胁升高下要求银行模拟网攻，中国银行业则在骇客从部分企业盗走数百万人民币后加强支付管控。报道指出，亚洲银行遭四起攻击导致约2,000万美元未授权转帐，2027年客户可能面临更严格限制与更长等待时间。</p>
+<div class='why'><b>为什么重要</b> AI辅助的骇客攻击正使欧亚银行防线吃紧，可能干扰支付并促使管制趋严，影响数百万客户。</div>
+<div class='src'>来源：CNA、The Straits Times、France 24 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>俄罗斯</span><span class='idx'>13</span></div>
+<h4>美方协调的俄乌新一轮和平会谈 可能在1月举行</h4>
+<p>克里姆林宫顾问乌沙科夫周三表示，在俄罗斯总统普丁与美国总统特朗普通话后，由美国协调的俄乌新一轮和平会谈可能于下月举行。普丁告诉特朗普，他希望达成「全面」解决，而非只是暂时停火；彭博报道称会谈可能于1月在阿布达比举行。
+
+克宫此番表态之际，双方正交换战俘并准备短暂的新年停火。迄今谈判除换俘与停火外进展有限。</p>
+<div class='why'><b>为什么重要</b> 1月的会谈可能决定华盛顿能否把短暂停火转化为经谈判结束战争，此问题牵动全球能源与粮食安全。</div>
+<div class='src'>来源：CNA、Al Jazeera、CNBC 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>德国</span><span class='idx'>14</span></div>
+<h4>联合国：2026年海路偷渡 每周近90人死亡或失踪</h4>
+<p>联合国难民署表示，2026年至少有4,400人在尝试经由六条主要海上路线危险偷渡时被通报死亡或失踪，相当于每周近90人。此数字凸显移民旅程的惨重代价，尽管国际间持续努力防范。
+
+另方面，德国海上救援慈善组织Sea-Watch根据生还者说法表示，一艘载运移民的船只在中地中海沉没，超过25人失踪、恐已死亡。</p>
+<div class='why'><b>为什么重要</b> 此数字凸显非正规移民路线仍极危险，并在冲突与贫穷驱使人们出海之际，对政府与救援机构形成压力。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>中东欧</span><span class='idx'>15</span></div>
+<h4>希腊自1月1日起 禁止15岁以下使用社群媒体</h4>
+<p>希腊自1月1日起对15岁以下儿童实施社群媒体禁令，成为最新一个禁止未成年人使用平台的国家。澳洲、英国、义大利、法国与挪威等国已通过或宣布青少年社群媒体禁令。
+
+此举反映各国出于对青少年影响的担忧，正扩大限制儿童使用社群平台的国际趋势。</p>
+<div class='why'><b>为什么重要</b> 希腊加入日益增多的限制青少年使用社群媒体的国家行列，此趋势可能重塑欧洲以外的平台监管。</div>
+<div class='src'>来源：Al Jazeera</div>
+</article>
+</div>
+<div class='region'><h3>北美 <small>美国</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>16</span></div>
+<h4>美国空袭古巴引各国谴责 哈瓦那强硬回应</h4>
+<p>美国本周一轰炸古巴哈瓦那港的军事设施与船厂，称该处生产攻击型无人机、古巴构成军事威胁。古巴官员否认，总统狄亚士-卡奈称此说「完全荒谬」，表示部分被击中设施是厨房电器组装厂；古巴驻联合国大使强调哈瓦那并无攻击性武器，美方事前事后都未咨询。特朗普则为空袭辩护，称要将共产主义逐出「我们的半球」、促成「自由古巴」，国务卿卢比欧表示目标是举行民主选举。
+
+哈瓦那誓言绝不向「帝国」屈膝。联合国及联合国专家谴责空袭不合法，中国、非洲多国政府及美国法律学者亦表批评。特朗普在海湖庄园晚宴上称与古巴的会谈「极好」，但古巴驻联合国大使表示，攻击前、中、后双方都没有接触。</p>
+<div class='why'><b>为什么重要</b> 此空袭是美国与拉丁美洲关系的重大升温，已引发国际广泛批评，并使人质疑单边动武的合法性，将影响古巴经济与区域稳定。</div>
+<div class='src'>来源：Bloomberg、BBC、The Straits Times 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>17</span></div>
+<h4>联准会会议纪要显示 多数官员支持明年再升息</h4>
+<p>联准会12月8日至9日会议纪要显示，全体官员都支持该次会议升息，且几乎所有人都认为，在基准情境下基准利率可能有必要进一步上调。纪要指出部分官员甚至愿意更大幅度升息，使2027年的紧缩倾向持续。消息拖累市场：美股连三天下跌，英伟达与Meta等科技权值股走弱，那斯达克100与标普500指数各跌0.7%，美元迈向2024年以来最佳年度表现，金价则小幅下滑。
+
+韩国通胀数据亦强化紧缩氛围，2026年消费者物价上涨2.7%，为三年来最大涨幅，12月物价上涨2.9%。与此同时，规模4.6兆美元的美国市政债市场恐出现罕见年度亏损。</p>
+<div class='why'><b>为什么重要</b> 几乎所有联准会官员都支持进一步升息，意味著全球家庭、企业与政府的借贷成本将在2027年维持较高水准，影响全球成长与资产价格。</div>
+<div class='src'>来源：Bloomberg、CNBC、The National 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>18</span></div>
+<h4>Snap将付最高5亿美元 和解青少年安全指控</h4>
+<p>Snap同意支付最高5亿美元，与美国多州总检察长就青少年使用社群媒体的指控达成和解，案件涉及38州、四个属地及华盛顿特区的检察长联盟；此举发生在Meta与各州检长达成里程碑协议四个月后。该公司表示，作为和解一部分，将在部分州为青少年推出每日萤幕使用时间上限等功能。
+
+另方面，一名法官驳回Google、Meta与TikTok试图封阻加州青少年社群媒体法的声请，使该州限制得以推进。这些和解与裁决加大了大型平台因产品对儿童影响所面临的压力。</p>
+<div class='why'><b>为什么重要</b> 此和解与加州裁决显示，美国各州愈来愈愿意为未成年人规范平台设计，树立可能重塑全球社群媒体业者营运方式的先例。</div>
+<div class='src'>来源：CNA、CNBC、The National 等</div>
+</article>
+<article class='news'>
+<div class='tagline'><span class='tag'>美国</span><span class='idx'>19</span></div>
+<h4>美中稀土纷争恐生「骨牌效应」 矿业执行长示警</h4>
+<p>一家由美国国防部支持、总部设于澳洲的矿业公司执行长警告，中国若限制对美国的关键矿物供应，可能对军用与民用制造业造成重大冲击，并可能形成「骨牌效应」，说明美中稀土纷争的潜在连锁影响。
+
+另方面，Aclara Resources表示，由于需确保融资与具约束力的供应协议，该公司正推迟在智利与美国启动稀土业务的目标时程，此举是建立中国以外生产替代方案努力的一部分。延迟凸显快速建立非中国稀土供应链的难度。</p>
+<div class='why'><b>为什么重要</b> 稀土对国防、电子与洁净能源至关重要，而摆脱中国主导地位的努力正面临资金延迟与地缘政治风险升高。</div>
+<div class='src'>来源：Bloomberg</div>
+</article>
+</div>
+<div class='region'><h3>其他 <small>国际</small></h3>
+<article class='news'>
+<div class='tagline'><span class='tag'>国际</span><span class='idx'>20</span></div>
+<h4>联合国以代理秘书长与分裂局面迈入2027</h4>
+<p>《海峡时报》报道，联合国以代理秘书长与严重分裂的大国格局迈入2027年，处境前所未见。五个拥有否决权的大国之间歧见日益扩大，已引发对联合国合法性与未来的质疑。
+
+安理会常任理事国之间的分歧，使该机构更难对冲突与危机采取行动，令联合国的权威与效能受到质疑。</p>
+<div class='why'><b>为什么重要</b> 在主要大国日益对立之际，一个权威受损、群龙无首的联合国恐难以应对战争与危机。</div>
+<div class='src'>来源：The Straits Times</div>
+</article>
+</div>
+</section>
+<section class='sec' id='ai'>
+<div class='sec-head'><h2>AI 日报 · AI Agent Space</h2><em>2026/12/31</em></div>
+<div class='sec-desc'>AI观潮当日早报为空，改用备用源 AI Agent Space，共 20 条当日 AI 新闻；与上面国际新闻同一事件的标「重复」，不占 20 条名额。</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>01</span></div>
+<h4>意大利初创公司 Domyn 称将在最后一刻竞标人工智能超级工厂</h4>
+<p>据知情人士透露，意大利人工智能初创公司 Domyn SpA 在最后一刻提交了一份投标书，希望在意大利建设欧盟计划的人工智能数据中心之一。</p>
+<div class='src'>来源：Bloomberg Technology · 12-31 06:55</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>02</span></div>
+<h4>Brookfield 与 CDK 达成债务重组协议，为其提供更多时间</h4>
+<p>据知情人士透露，Brookfield Business Partners 已达成协议，将其约 12 亿美元的债务置于 CDK Global 的次级地位，以换取期限延长 2.5 年。</p>
+<div class='src'>来源：Bloomberg Technology · 12-31 06:25</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>03</span></div>
+<h4>黑客窃取 Gemini AI 代码，惊动安全专家</h4>
+<p>一名黑客攻破了云测试环境，窃取了 Google Gemini 4 Hydrogen 和 Gemini 4 Carbon 人工智能模型版本的代码副本。林恩·多恩报道。 （来源：彭博社）</p>
+<div class='src'>来源：Bloomberg Technology · 12-31 04:23</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>04</span></div>
+<h4>在用户强烈反对后，Anthropic 撤回了隐藏的跟踪代码</h4>
+<p>Anthropic PBC 在其 Claude 桌面应用程序中禁用了一个先前未公开的工具，该工具收集有关用户计算机的信息，因为该工具的发现引发了强烈反对和间谍软件指控。</p>
+<div class='src'>来源：Bloomberg Technology · 12-31 02:08</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>05</span></div>
+<h4>Palo Alto、Anthropic 和 NRG 均崛起</h4>
+<p>当今股市最大的赢家和输家。在本期股票走势中： - Palo Alto Networks (PANW) 的股票在 StoneX 因估值和收购而被削减为持有后出现波动。 - Anthropic (ANT) 股票是今天早上小幅走高的人工智能股票之一，尽管人们担心</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 23:59</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>06</span></div>
+<h4>马斯克称 SpaceX 的人类访问权在争议后已恢复</h4>
+<p>埃隆·马斯克 (Elon Musk) 表示，SpaceX 和 Anthropic PBC 已经解决了在使用 Anthropic 人工智能模型方面的分歧，并对《纽约时报》的一篇报道提出异议，该报道称马斯克的公司因使用不当而被切断与该技术的联系。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 23:58</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>07</span></div>
+<h4>意大利警告选举前网络攻击将激增十倍</h4>
+<p>政府官员表示，过去三个月意大利的网络攻击数量比去年激增十倍以上，并警告关键行业面临系统性风险。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 23:26</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>08</span></div>
+<h4>Snap 与各州就儿童伤害问题达成 5 亿美元协议</h4>
+<p>Snap Inc. 同意支付高达 5 亿美元，并为其广受欢迎的 Snapchat 社交媒体平台添加全面的新护栏，以解决数十名州总检察长提出的儿童安全索赔。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 22:27</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>09</span></div>
+<h4>法国总理表示，前所未有的网络攻击浪潮袭击了该国</h4>
+<p>法国总理塞巴斯蒂安·勒科尔努表示，该国正面临人工智能引发的规模和强度前所未有的网络攻击浪潮。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 21:41</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>10</span></div>
+<h4>中国出台新规遏制外卖补贴竞争</h4>
+<p>中国市场监管机构发布了新规定，以遏制食品配送公司之间激烈的客户补贴竞争，并在一系列调查后加深了对该行业的打击力度。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 21:23</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>11</span></div>
+<h4>Cleo Capital 的 Kunst 表示，科技行业在华盛顿面临着“艰难的旅程”</h4>
+<p>Cleo Capital 创始人兼普通合伙人 Sarah Kunst 解释了为什么她将华盛顿特区的科技发展视为未来一年该行业最值得关注的故事。她在“彭博监视”节目中发表讲话。 （来源：彭博社）</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 21:03</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>12</span></div>
+<h4>CoreWeave 为人工智能需求的又一个令人眼花缭乱的一年做好准备</h4>
+<p>随着对人工智能需求的信心不断上升和下降，新云在 2026 年经历了过山车</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 20:02</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>13</span></div>
+<h4>中国将对美国芯片限制采取有力度的报复</h4>
+<p>中国政府研究人员和顾问表示，当美国全面的芯片限制措施于本周末生效时，中国可能会采取小规模的报复措施，同时保留更大规模的反制措施。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 20:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>14</span></div>
+<h4>人工智能警告引发更换世界密码学的推动力</h4>
+<p>最近有关一些广泛使用的数字安全系统面临威胁的警告将数学和技术这个曾经小众的角落推到了聚光灯下。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 19:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>15</span></div>
+<h4>欧洲股市年终反弹连续第九天延续涨幅</h4>
+<p>欧洲股市在 2026 年最后一个完整交易日连续第九个交易日上涨，有望十多年来首次实现连续第四年上涨。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 16:29</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>16</span></div>
+<h4>尽管取消了中国合资企业，Dixon 仍保留显示器业务目标</h4>
+<p>Dixon Technologies (India) Ltd. 表示，尽管与中国 HKC Overseas Ltd 的合资企业计划失败，但其显示器制造业务的财务目标和生产时间表保持不变。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 16:07</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>17</span></div>
+<h4>Meta AI 负责人为活动中的“完全愚蠢”言论道歉</h4>
+<p>在《纽约时报》称这位人工智能首席执行官使用贬义词贬低人类智力后，Meta Platforms Inc. 的 Alexandr Wang 为其在一次科技企业家私人活动中发表的言论道歉。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 12:29</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Technology</span><span class='idx'>18</span></div>
+<h4>人工智能加剧黑客威胁，新加坡网络攻击暴露数百万条记录</h4>
+<p>新加坡正遭受一波网络攻击的冲击，这些攻击已经损害了数百万人的个人数据，暴露了世界上数字化最先进的经济体之一的脆弱性，并加剧了这个全球金融中心加强防御人工智能辅助威胁的压力。</p>
+<div class='src'>来源：Bloomberg Technology · 12-30 12:29</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>19</span></div>
+<h4>美国国家安全局警告人工智能对消息、银行等领域的加密构成威胁</h4>
+<p>官员们担心，如果不进行安全升级，黑客很快就会利用人工智能进行攻击。破解较弱的加密以窃取秘密并窃取现金。</p>
+<div class='src'>来源：New York Times Top Stories · 12-31 07:00</div>
+</div>
+<div class='ai-item'>
+<div class='tagline'><span class='tag'>Top</span><span class='idx'>20</span></div>
+<h4>经过数周的猜测，美国国家安全局发现了易受攻击的加密算法</h4>
+<p>经过数周的猜测，美国国家安全局发现了易受攻击的加密算法 路透</p>
+<div class='src'>来源：Reuters via Google News · 12-31 06:47</div>
+</div>
+</section>
+<section class='sec' id='events'>
+<div class='sec-head'><h2>热门事件</h2><em>AI Agent Space · 要闻</em></div>
+<div class='sec-desc'>AI观潮榜单停更，以下取 AI Agent Space 的今日要闻，按发布时间排列。</div>
+<div class='ev'><div class='rank'>01</div><div class='body'>
+<h4>经过数周的猜测，美国国家安全局发现了易受攻击的加密算法</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/31 06:47</span></div>
+</div></div>
+<div class='ev'><div class='rank'>02</div><div class='body'>
+<h4>俄罗斯边境库尔斯克地区州长称乌克兰无人机袭击造成18人死亡</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/31 06:09</span></div>
+</div></div>
+<div class='ev'><div class='rank'>03</div><div class='body'>
+<h4>独家：消息人士称，针对 IT 提供商的网络攻击影响了数十家意大利金融公司</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/31 06:08</span></div>
+</div></div>
+<div class='ev'><div class='rank'>04</div><div class='body'>
+<h4>胡塞武装称，沙特阿美炼油厂油轮遇袭后，他们袭击了沙特的四个地点</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/31 05:55</span></div>
+</div></div>
+<div class='ev'><div class='rank'>05</div><div class='body'>
+<h4>Snap 支付高达 5 亿美元的费用，彻底改革平台以解决美国青少年成瘾索赔</h4>
+<p>Snap 支付高达 5 亿美元的费用，彻底改革平台以和解美国青少年成瘾索赔 - LOTGAIN多语言阅读平台</p>
+<div class='meta'><span>AI Agent Space</span><span>12/31 05:36</span></div>
+</div></div>
+<div class='ev'><div class='rank'>06</div><div class='body'>
+<h4>随着人工智能不确定性的增加，股市下跌</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/31 05:24</span></div>
+</div></div>
+<div class='ev'><div class='rank'>07</div><div class='body'>
+<h4>法官拒绝对林赛·克兰西美国谋杀案重审进行陪审团隔离和粉红色服装禁令</h4>
+<p>林赛·克兰西美国谋杀案重审法官驳回陪审团隔离和粉色服装禁令 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/31 05:05</span></div>
+</div></div>
+<div class='ev'><div class='rank'>08</div><div class='body'>
+<h4>俄罗斯在新年休战前攻击乌克兰，基辅和莫斯科交换战俘</h4>
+<p>俄罗斯在新年休战前攻击乌克兰 基辅与莫斯科交换战俘 路透</p>
+<div class='meta'><span>AI Agent Space</span><span>12/31 04:55</span></div>
+</div></div>
+<div class='ev'><div class='rank'>09</div><div class='body'>
+<h4>美联储12月会议纪要显示强烈倾向于进一步加息，通胀担忧加剧</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/31 04:50</span></div>
+</div></div>
+<div class='ev'><div class='rank'>10</div><div class='body'>
+<h4>Stellantis将以8.12亿美元的价格将美国电池合资公司股权出售给三星SDI</h4>
+<div class='meta'><span>AI Agent Space</span><span>12/31 04:45</span></div>
+</div></div>
+</section>
+<footer>
+数据来源：Spyglass 国际望远镜 · AI观潮 · 生成于 2026-12-31 08:21<br>
+英文内容已自动译为中文；报道以原站为准。
+</footer>
+<a class='totop' href='#' aria-label='回到顶部'>↑</a>
+<script>window.addEventListener('scroll',function(){document.querySelector('.totop').classList.toggle('show',window.scrollY>600)},{passive:true});</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</div></body></html>
